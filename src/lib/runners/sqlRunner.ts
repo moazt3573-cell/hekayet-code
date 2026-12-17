@@ -2,15 +2,15 @@ import initSqlJs, { SqlJsStatic } from 'sql.js';
 import { CodeTestCase, SqlAssertion } from '../../types/curriculum';
 import { CodeRunner, RunnerResult, RunnerRunOptions, SqlTableOutput } from './types';
 
-let sqlPromise: Promise<SqlJsStatic> | null = null;
+let fallbackSqlPromise: Promise<SqlJsStatic> | null = null;
 
-function getSqlEngine(): Promise<SqlJsStatic> {
-  if (!sqlPromise) {
-    sqlPromise = initSqlJs({
+function getFallbackSqlEngine(): Promise<SqlJsStatic> {
+  if (!fallbackSqlPromise) {
+    fallbackSqlPromise = initSqlJs({
       locateFile: () => '/sql-wasm.wasm',
     });
   }
-  return sqlPromise;
+  return fallbackSqlPromise;
 }
 
 function normalizeCell(val: unknown): string {
@@ -84,106 +84,231 @@ function compareSqlResult(
   return { ok: true };
 }
 
+interface SqlWorkerResponse {
+  id: string;
+  ok: boolean;
+  tableOutput?: SqlTableOutput;
+  error?: string;
+}
+
 class SqlWasmRunner implements CodeRunner {
+  private worker: Worker | null = null;
+  private reqCounter = 0;
+
+  private ensureWorker(): Worker | null {
+    if (typeof Worker === 'undefined') return null;
+    if (!this.worker) {
+      this.worker = new Worker(new URL('../../workers/sqlRunner.worker.ts', import.meta.url), {
+        type: 'module',
+      });
+    }
+    return this.worker;
+  }
+
+  private resetWorker(): void {
+    if (this.worker) {
+      this.worker.terminate();
+      this.worker = null;
+    }
+  }
+
+  private execInWorkerOrFallback(
+    code: string,
+    setupSql: string | undefined,
+    timeoutMs: number,
+  ): Promise<{ ok: true; tableOutput: SqlTableOutput } | { ok: false; timedOut: boolean; error: string }> {
+    const worker = this.ensureWorker();
+    if (!worker) {
+      // Fallback for environments without Web Workers (e.g., Node tests)
+      return (async () => {
+        try {
+          const SQL = await getFallbackSqlEngine();
+          const db = new SQL.Database();
+          try {
+            if (setupSql) db.run(setupSql);
+            const results = db.exec(code);
+            const lastRes = results.length > 0 ? results[results.length - 1] : null;
+            return {
+              ok: true as const,
+              tableOutput: lastRes
+                ? {
+                    columns: lastRes.columns,
+                    rows: lastRes.values as Array<Array<string | number | null>>,
+                  }
+                : { columns: [], rows: [] },
+            };
+          } finally {
+            db.close();
+          }
+        } catch (err) {
+          return {
+            ok: false as const,
+            timedOut: false,
+            error: err instanceof Error ? err.message : String(err),
+          };
+        }
+      })();
+    }
+
+    const id = `sql_${++this.reqCounter}_${Date.now()}`;
+    return new Promise((resolve) => {
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+        this.resetWorker();
+        resolve({
+          ok: false,
+          timedOut: true,
+          error: 'SQL execution exceeded 5s timeout limit.',
+        });
+      }, timeoutMs);
+
+      const onMsg = (ev: MessageEvent<SqlWorkerResponse>) => {
+        if (!ev.data || ev.data.id !== id || settled) return;
+        settled = true;
+        clearTimeout(timer);
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+        if (ev.data.ok && ev.data.tableOutput) {
+          resolve({ ok: true, tableOutput: ev.data.tableOutput });
+        } else {
+          resolve({
+            ok: false,
+            timedOut: false,
+            error: ev.data.error || 'SQL execution failed.',
+          });
+        }
+      };
+
+      const onErr = (ev: ErrorEvent) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+        this.resetWorker();
+        resolve({
+          ok: false,
+          timedOut: false,
+          error: ev.message || 'SQL worker crashed.',
+        });
+      };
+
+      worker.addEventListener('message', onMsg);
+      worker.addEventListener('error', onErr);
+      worker.postMessage({ id, code, setupSql });
+    });
+  }
+
   async run(
     code: string,
     tests: CodeTestCase[],
     _stdin?: string,
-    _timeoutMs = 5000,
+    timeoutMs = 5000,
     options?: RunnerRunOptions,
   ): Promise<RunnerResult> {
     const isEn = typeof document !== 'undefined' && document.documentElement.lang === 'en';
-    try {
-      const SQL = await getSqlEngine();
-      const db = new SQL.Database();
+    const execResult = await this.execInWorkerOrFallback(code, options?.setupSql, timeoutMs);
 
-      try {
-        if (options?.setupSql) {
-          db.run(options.setupSql);
-        }
-
-        const results = db.exec(code);
-        const lastRes = results.length > 0 ? results[results.length - 1] : null;
-        const tableOutput: SqlTableOutput = lastRes
-          ? {
-              columns: lastRes.columns,
-              rows: lastRes.values as Array<Array<string | number | null>>,
-            }
-          : { columns: [], rows: [] };
-
-        const stdoutLines =
-          tableOutput.columns.length > 0
-            ? [
-                tableOutput.columns.join(' | '),
-                ...tableOutput.rows.map((r) => r.map(normalizeCell).join(' | ')),
-              ]
-            : [
-                isEn
-                  ? '(Query executed successfully — no rows returned)'
-                  : '(تم تنفيذ الاستعلام بنجاح — لا توجد صفوف مرجعة)',
-              ];
-
-        const sqlTests = (tests || []).filter((t) => Boolean(t.sqlAssertion));
-        if (sqlTests.length === 0) {
-          return {
-            passed: true,
-            ok: true,
-            stdout: stdoutLines.join('\n'),
-            stderr: '',
-            timedOut: false,
-            passedTests: 1,
-            totalTests: 0,
-            sqlResult: tableOutput,
-          };
-        }
-
-        let passedTests = 0;
-        let failedReason: string | undefined;
-        for (const t of sqlTests) {
-          const check = compareSqlResult(tableOutput, t.sqlAssertion!, isEn);
-          if (check.ok) {
-            passedTests++;
-          } else {
-            failedReason = check.reason;
-            break;
-          }
-        }
-
+    if (execResult.ok === false) {
+      if (execResult.timedOut) {
         return {
-          passed: passedTests === sqlTests.length,
-          ok: true,
-          stdout: stdoutLines.join('\n'),
-          stderr: failedReason || '',
-          timedOut: false,
-          passedTests,
-          totalTests: sqlTests.length,
-          failedDescription: failedReason,
-          sqlResult: tableOutput,
+          passed: false,
+          ok: false,
+          stdout: '',
+          stderr: isEn
+            ? 'SQL execution timed out (5s) — check for infinite recursive queries.'
+            : 'انتهت مهلة تنفيذ الاستعلام (5 ثوانٍ) — تأكد من عدم وجود استعلام متكرر لا نهائي.',
+          timedOut: true,
+          passedTests: 0,
+          totalTests: tests?.length || 0,
+          friendlyError: {
+            errorType: 'TimeoutError',
+            titleAr: 'انتهت مهلة تنفيذ SQL (5 ثوانٍ)',
+            explanationAr:
+              'توقف تنفيذ الاستعلام بعد 5 ثوانٍ لحماية المتصفح (مثلاً بسبب CTE تكراري بدون شرط إيقاف).',
+            titleEn: 'SQL execution timed out (5s)',
+            explanationEn:
+              'SQL execution stopped after 5 seconds to protect the browser (e.g., an unbounded recursive CTE).',
+            lineNumber: null,
+            rawTraceback: execResult.error,
+          },
         };
-      } finally {
-        db.close();
       }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
+
       return {
         passed: false,
         ok: false,
         stdout: '',
-        stderr: msg,
+        stderr: execResult.error,
         timedOut: false,
         passedTests: 0,
         totalTests: tests?.length || 0,
         friendlyError: {
           errorType: 'SqlSyntaxError',
           titleAr: 'خطأ في صيغة SQL',
-          explanationAr: msg,
+          explanationAr: execResult.error,
           titleEn: 'SQL Syntax Error',
-          explanationEn: msg,
+          explanationEn: execResult.error,
           lineNumber: null,
-          rawTraceback: msg,
+          rawTraceback: execResult.error,
         },
       };
     }
+
+    const tableOutput = execResult.tableOutput;
+    const stdoutLines =
+      tableOutput.columns.length > 0
+        ? [
+            tableOutput.columns.join(' | '),
+            ...tableOutput.rows.map((r) => r.map(normalizeCell).join(' | ')),
+          ]
+        : [
+            isEn
+              ? '(Query executed successfully — no rows returned)'
+              : '(تم تنفيذ الاستعلام بنجاح — لا توجد صفوف مرجعة)',
+          ];
+
+    const sqlTests = (tests || []).filter((t) => Boolean(t.sqlAssertion));
+    if (sqlTests.length === 0) {
+      return {
+        passed: true,
+        ok: true,
+        stdout: stdoutLines.join('\n'),
+        stderr: '',
+        timedOut: false,
+        passedTests: 1,
+        totalTests: 0,
+        sqlResult: tableOutput,
+      };
+    }
+
+    let passedTests = 0;
+    let failedReason: string | undefined;
+    for (const t of sqlTests) {
+      const check = compareSqlResult(tableOutput, t.sqlAssertion!, isEn);
+      if (check.ok) {
+        passedTests++;
+      } else {
+        failedReason = check.reason;
+        break;
+      }
+    }
+
+    return {
+      passed: passedTests === sqlTests.length,
+      ok: true,
+      stdout: stdoutLines.join('\n'),
+      stderr: failedReason || '',
+      timedOut: false,
+      passedTests,
+      totalTests: sqlTests.length,
+      failedDescription: failedReason,
+      sqlResult: tableOutput,
+    };
   }
 }
 

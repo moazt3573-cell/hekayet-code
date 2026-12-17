@@ -268,7 +268,7 @@ export function LandingPage() {
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold text-[var(--hc-text)] bg-[var(--hc-surface)] border border-[var(--hc-border)] shadow-sm hover:bg-[var(--hc-surface-2)] transition-colors whitespace-nowrap"
               >
                 <Play className="w-4 h-4 text-[var(--hc-cyan)]" aria-hidden="true" />
-                <span>{isEn ? 'Try Lesson 1.1 now' : 'جرّب أول درس مباشرة'}</span>
+                <span>{isEn ? 'Try without signing in' : 'جرّب من غير تسجيل'}</span>
               </Link>
             </div>
 

@@ -646,6 +646,7 @@ export function PlaygroundPage() {
             minHeight="280px"
             fontSize={settings.editorFontSize}
             ligatures={settings.editorLigatures}
+            problemTitle={`${selectedLang} Playground`}
           />
         </div>
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/sql-wasm.wasm",
+      "headers": [
+        { "key": "Content-Type", "value": "application/wasm" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(sw\\.js|registerSW\\.js)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api(?:/|$)|assets/|src/|sql-wasm\\.wasm|sw\\.js|registerSW\\.js|workbox-|manifest\\.webmanifest|favicon\\.svg|icon\\.svg|apple-touch-icon\\.png|pwa-|robots\\.txt).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

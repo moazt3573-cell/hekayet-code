@@ -254,6 +254,12 @@ test('Express search & AI research routes enforce validation, rate limits, groun
       researchService,
       searchRateLimiter: new SlidingWindowRateLimiter(2, 60_000),
       researchRateLimiter: new SlidingWindowRateLimiter(5, 60_000),
+      tokenVerifier: async (token) => {
+        if (token === 'valid_user_token') {
+          return { uid: 'uid_student_1', email: 'student@uni.edu', email_verified: true } as never;
+        }
+        throw new Error('Invalid token');
+      },
     }),
   );
 
@@ -265,9 +271,19 @@ test('Express search & AI research routes enforce validation, rate limits, groun
     const addr = server.address();
     assert.ok(addr && typeof addr === 'object');
     const base = `http://127.0.0.1:${addr.port}`;
+    const authHeaders = {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer valid_user_token',
+    };
+
+    // 0. Unauthenticated request rejected with 401
+    const unauthRes = await fetch(`${base}/api/search/google?q=binary+search`);
+    assert.equal(unauthRes.status, 401);
 
     // 1. Validation error (query too short)
-    const badRes = await fetch(`${base}/api/search/google?q=a`);
+    const badRes = await fetch(`${base}/api/search/google?q=a`, {
+      headers: { Authorization: 'Bearer valid_user_token' },
+    });
     assert.equal(badRes.status, 400);
     const badJson = (await badRes.json()) as { code?: string };
     assert.equal(badJson.code, 'VALIDATION_ERROR');
@@ -275,7 +291,7 @@ test('Express search & AI research routes enforce validation, rate limits, groun
     // 2. Valid Google Search
     const gRes = await fetch(`${base}/api/search/google`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders,
       body: JSON.stringify({ query: 'binary search', lang: 'en', limit: 3 }),
     });
     assert.equal(gRes.status, 200);
@@ -283,14 +299,16 @@ test('Express search & AI research routes enforce validation, rate limits, groun
     assert.equal(gJson.results.length, 1);
 
     // 3. Rate limit triggered on 3rd search call (max 2)
-    const limitedRes = await fetch(`${base}/api/search/youtube?q=graphs`);
+    const limitedRes = await fetch(`${base}/api/search/youtube?q=graphs`, {
+      headers: { Authorization: 'Bearer valid_user_token' },
+    });
     assert.equal(limitedRes.status, 429);
     assert.ok(limitedRes.headers.get('retry-after'));
 
     // 4. AI Research synthesis grounds citations strictly to SerpApi results
     const aiRes = await fetch(`${base}/api/research`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders,
       body: JSON.stringify({ query: 'binary search', lang: 'both' }),
     });
     assert.equal(aiRes.status, 200);
@@ -313,7 +331,7 @@ test('Express search & AI research routes enforce validation, rate limits, groun
     shouldFailAi = true;
     const fallbackRes = await fetch(`${base}/api/research`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: authHeaders,
       body: JSON.stringify({ query: 'binary search time complexity', lang: 'en' }),
     });
     assert.equal(fallbackRes.status, 200);

@@ -35,7 +35,7 @@ interface ResolvedCourseView {
 }
 
 export function MyCoursePage() {
-  const { user, progress, settings, activeLanguage } = useApp();
+  const { user, setAuthModalOpen, progress, settings, activeLanguage } = useApp();
   const isEn = settings.locale === 'en';
   const ForwardArrow = isEn ? ChevronRight : ChevronLeft;
 
@@ -241,6 +241,23 @@ export function MyCoursePage() {
           )}
         </div>
       </section>
+
+      {!user && (
+        <div className="rounded-2xl px-4 py-3 bg-cyan-500/10 border border-cyan-500/25 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <span className="text-[var(--hc-text)] font-medium">
+            {isEn
+              ? 'Viewing template preview. Sign in to join your university class and sync weekly progress.'
+              : 'أنت تتصفح قالب المقرر. سجّل دخولك للانضمام لفصلك الجامعي وحفظ تقدمك الأسبوعي.'}
+          </span>
+          <button
+            type="button"
+            onClick={() => setAuthModalOpen(true)}
+            className="px-4 py-2 rounded-xl hc-gradient-bg font-extrabold text-xs shrink-0"
+          >
+            {isEn ? 'Sign in' : 'تسجيل الدخول'}
+          </button>
+        </div>
+      )}
 
       {/* Status Row */}
       {courseView && (

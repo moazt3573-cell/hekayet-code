@@ -70,6 +70,14 @@ import {
   saveLessonNote,
   toggleLessonBookmark,
 } from '../../lib/studyStorage';
+import {
+  getGuestCompletedSteps,
+  getGuestLastLesson,
+  getGuestTotalXp,
+  markGuestLessonCompleted,
+  markGuestStepCompleted,
+  saveGuestLessonPosition,
+} from '../../lib/guestProgress';
 
 const VALID_LANGS: LanguageId[] = [
   'python',
@@ -162,6 +170,7 @@ export function LessonChatPage() {
   const [autoPlay, setAutoPlay] = useState(false);
   const [speed, setSpeed] = useState<AutoPlaySpeed>(settings.autoPlaySpeed);
   const [lessonCompletedNow, setLessonCompletedNow] = useState(false);
+  const [guestTotalXp, setGuestTotalXp] = useState<number>(() => getGuestTotalXp());
 
   const [completedStepIndices, setCompletedStepIndices] = useState<Set<number>>(new Set());
   const [mcqSelected, setMcqSelected] = useState<Record<number, number>>({});
@@ -212,14 +221,22 @@ export function LessonChatPage() {
     if (user && (progressLoading || !progress)) return;
 
     let initialStep = 0;
-    if (langProgress && langProgress.lastLessonId === lesson.id) {
+    let savedGuestSteps: number[] = [];
+    if (user && langProgress && langProgress.lastLessonId === lesson.id) {
       initialStep = Math.max(0, Math.min(lesson.steps.length - 1, langProgress.lastStepIndex || 0));
+    } else if (!user) {
+      const guestLast = getGuestLastLesson(langId);
+      if (guestLast && guestLast.lessonId === lesson.id) {
+        initialStep = Math.max(0, Math.min(lesson.steps.length - 1, guestLast.stepIndex || 0));
+      }
+      savedGuestSteps = getGuestCompletedSteps(langId, lesson.id);
+      setGuestTotalXp(getGuestTotalXp());
     }
 
     if (restoredLessonKeyRef.current !== lessonVisitKey) {
       restoredLessonKeyRef.current = lessonVisitKey;
       setCurrentStepIdx(initialStep);
-      const preCompleted = new Set<number>();
+      const preCompleted = new Set<number>(savedGuestSteps);
       for (let i = 0; i < initialStep; i++) {
         preCompleted.add(i);
       }
@@ -234,7 +251,7 @@ export function LessonChatPage() {
       setAutoPlay(false);
       recordActivityStreak();
     }
-  }, [lesson, lessonVisitKey, user, progress, progressLoading, langProgress, recordActivityStreak]);
+  }, [lesson, lessonVisitKey, user, progress, progressLoading, langProgress, langId, recordActivityStreak]);
 
   useEffect(() => {
     if (!lesson) {
@@ -292,10 +309,17 @@ export function LessonChatPage() {
   }, [currentStepIdx, isTyping, reactions.length, lessonCompletedNow, settings.reduceMotion]);
 
   useEffect(() => {
-    if (!lesson || !user || !progress || !langProgress || progressLoading) return;
+    if (!lesson) return;
     if (restoredLessonKeyRef.current !== lessonVisitKey) return;
     if (lessonCompletedNow) return;
     const boundedStep = Math.min(currentStepIdx, lesson.steps.length - 1);
+
+    if (!user) {
+      saveGuestLessonPosition(langId, lesson.id, boundedStep);
+      return;
+    }
+
+    if (!progress || !langProgress || progressLoading) return;
     if (
       langProgress.lastLessonId !== lesson.id ||
       langProgress.lastStepIndex !== boundedStep
@@ -374,6 +398,9 @@ export function LessonChatPage() {
         },
         true,
       );
+    } else if (!user) {
+      markGuestLessonCompleted(langId, lesson.id, BRAND.xp.lessonComplete, nextLessonId);
+      setGuestTotalXp(getGuestTotalXp());
     }
   }, [
     lesson,
@@ -485,6 +512,9 @@ export function LessonChatPage() {
       setCompletedStepIndices((prev) => new Set(prev).add(stepIdx));
       if (user) {
         saveProgress((prev) => addXpToProfile(prev, langId, 10));
+      } else if (lesson) {
+        markGuestStepCompleted(langId, lesson.id, stepIdx, 10);
+        setGuestTotalXp(getGuestTotalXp());
       }
       void markMistakeConceptFixed(user?.uid ?? null, langId, lesson?.id || '');
     } else {
@@ -510,6 +540,9 @@ export function LessonChatPage() {
       setCompletedStepIndices((prev) => new Set(prev).add(stepIdx));
       if (user) {
         saveProgress((prev) => addXpToProfile(prev, langId, 10));
+      } else if (lesson) {
+        markGuestStepCompleted(langId, lesson.id, stepIdx, 10);
+        setGuestTotalXp(getGuestTotalXp());
       }
       void markMistakeConceptFixed(user?.uid ?? null, langId, lesson?.id || '');
     } else {
@@ -612,6 +645,9 @@ export function LessonChatPage() {
               badges: nextBadges,
             };
           });
+        } else if (lesson) {
+          markGuestStepCompleted(langId, lesson.id, currentStepIdx, bonus);
+          setGuestTotalXp(getGuestTotalXp());
         }
 
         activeCodeChallenge.successMsgs.forEach((msg, i) => {
@@ -824,10 +860,18 @@ export function LessonChatPage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            {user && (
+            {user ? (
               <div className="px-3 py-1.5 rounded-xl bg-[var(--hc-surface-2)] text-xs font-bold text-[var(--hc-cyan)] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <AnimatedNumber value={totalXp} /> XP
+              </div>
+            ) : (
+              <div className="px-3 py-1.5 rounded-xl bg-[var(--hc-surface-2)] text-xs font-bold text-[var(--hc-cyan)] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <AnimatedNumber value={guestTotalXp} /> XP
+                <span className="text-[10px] text-[var(--hc-muted)] font-semibold">
+                  ({isEn ? 'Browser' : 'محلي'})
+                </span>
               </div>
             )}
 
@@ -961,6 +1005,23 @@ export function LessonChatPage() {
           />
         </div>
       </div>
+
+      {!user && (
+        <div className="rounded-xl px-4 py-2.5 mb-4 bg-cyan-500/10 border border-cyan-500/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-[var(--hc-text)] font-medium">
+            {isEn
+              ? 'Guest Trial: Your progress stays in this browser only. Sign in anytime to unlock cloud sync, Arena XP, and certificates.'
+              : 'وضع التجربة بدون تسجيل: تقدمك محفوظ في هذا المتصفح فقط. سجّل دخولك في أي وقت لحفظ تقدمك وفتح الساحة والشهادات.'}
+          </span>
+          <button
+            type="button"
+            onClick={() => setAuthModalOpen(true)}
+            className="px-3 py-1.5 rounded-lg hc-gradient-bg font-extrabold text-xs shrink-0"
+          >
+            {isEn ? 'Sign in' : 'تسجيل الدخول'}
+          </button>
+        </div>
+      )}
 
       {/* Main Workspace */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -1545,6 +1606,8 @@ export function LessonChatPage() {
                   lowDataMode={settings.lowDataMode}
                   runtimeConfirmed={runtimeConfirmed}
                   executionLocked={isExecutionLocked}
+                  problemTitle={activeCodeChallenge.title || lesson.title}
+                  onRequestSignIn={() => setAuthModalOpen(true)}
                   onConfirmRuntimeLoad={() => {
                     setRuntimeConfirmed(true);
                     if (langId === 'python') pyodideRunner.preload();

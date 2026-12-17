@@ -40,6 +40,8 @@ export type SerpApiErrorCode =
   | 'NOT_CONFIGURED'
   | 'VALIDATION_ERROR'
   | 'RATE_LIMIT'
+  | 'DAILY_USER_LIMIT'
+  | 'DAILY_GLOBAL_LIMIT'
   | 'UPSTREAM_RATE_LIMIT'
   | 'UPSTREAM_AUTH_ERROR'
   | 'UPSTREAM_TIMEOUT'
@@ -49,18 +51,23 @@ export class SerpApiServiceError extends Error {
   readonly code: SerpApiErrorCode;
   readonly status: number;
   readonly retryAfterSec?: number;
+  readonly messageAr?: string;
+  readonly messageEn?: string;
 
   constructor(
     message: string,
     code: SerpApiErrorCode,
     status: number,
     retryAfterSec?: number,
+    bilingual?: { ar?: string; en?: string },
   ) {
     super(message);
     this.name = 'SerpApiServiceError';
     this.code = code;
     this.status = status;
     this.retryAfterSec = retryAfterSec;
+    this.messageAr = bilingual?.ar;
+    this.messageEn = bilingual?.en;
   }
 }
 
@@ -89,7 +96,17 @@ export interface SerpApiServiceOptions {
   timeoutMs?: number;
 }
 
-const DEFAULT_CACHE_TTL_MS = 15 * 60 * 1000;
+export interface SearchExecutionOptions {
+  beforeUpstreamCall?: () => void;
+}
+
+export function resolveDefaultCacheTtlMs(): number {
+  const hours = Number(process.env.SERPAPI_CACHE_TTL_HOURS ?? 24);
+  const validHours = Number.isFinite(hours) && hours > 0 ? hours : 24;
+  return Math.max(60_000, Math.round(validHours * 60 * 60 * 1000));
+}
+
+const DEFAULT_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_MAX_CACHE_ENTRIES = 250;
 const DEFAULT_TIMEOUT_MS = 25_000;
 const MIN_QUERY_LEN = 2;
@@ -256,6 +273,137 @@ export class SlidingWindowRateLimiter {
   }
 }
 
+export interface DailyQuotaCheckResult {
+  allowed: boolean;
+  reason?: 'DAILY_USER_LIMIT' | 'DAILY_GLOBAL_LIMIT';
+  userUsed: number;
+  userCap: number;
+  globalUsed: number;
+  globalCap: number;
+  retryAfterSec: number;
+}
+
+export class DailySearchQuotaTracker {
+  private dayKey = '';
+  private globalCount = 0;
+  private readonly perUser = new Map<string, number>();
+  private readonly userCap: number;
+  private readonly globalCap: number;
+
+  constructor(userCap?: number, globalCap?: number) {
+    const envUser = Number(process.env.SERPAPI_DAILY_USER_CAP ?? 10);
+    const envGlobal = Number(process.env.SERPAPI_DAILY_GLOBAL_CAP ?? 30);
+    this.userCap = Math.max(
+      1,
+      Math.floor(userCap ?? (Number.isFinite(envUser) && envUser > 0 ? envUser : 10)),
+    );
+    this.globalCap = Math.max(
+      1,
+      Math.floor(globalCap ?? (Number.isFinite(envGlobal) && envGlobal > 0 ? envGlobal : 30)),
+    );
+  }
+
+  private rollDayIfNeeded(now: number): void {
+    const currentDay = new Date(now).toISOString().slice(0, 10);
+    if (currentDay !== this.dayKey) {
+      this.dayKey = currentDay;
+      this.globalCount = 0;
+      this.perUser.clear();
+    }
+  }
+
+  private secondsUntilUtcMidnight(now: number): number {
+    const d = new Date(now);
+    const nextMidnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+    return Math.max(60, Math.ceil((nextMidnight - now) / 1000));
+  }
+
+  consume(uid: string, now = Date.now()): DailyQuotaCheckResult {
+    this.rollDayIfNeeded(now);
+    const usedByUser = this.perUser.get(uid) ?? 0;
+    const retryAfterSec = this.secondsUntilUtcMidnight(now);
+
+    if (usedByUser >= this.userCap) {
+      return {
+        allowed: false,
+        reason: 'DAILY_USER_LIMIT',
+        userUsed: usedByUser,
+        userCap: this.userCap,
+        globalUsed: this.globalCount,
+        globalCap: this.globalCap,
+        retryAfterSec,
+      };
+    }
+
+    if (this.globalCount >= this.globalCap) {
+      return {
+        allowed: false,
+        reason: 'DAILY_GLOBAL_LIMIT',
+        userUsed: usedByUser,
+        userCap: this.userCap,
+        globalUsed: this.globalCount,
+        globalCap: this.globalCap,
+        retryAfterSec,
+      };
+    }
+
+    const nextUser = usedByUser + 1;
+    this.perUser.set(uid, nextUser);
+    this.globalCount += 1;
+
+    return {
+      allowed: true,
+      userUsed: nextUser,
+      userCap: this.userCap,
+      globalUsed: this.globalCount,
+      globalCap: this.globalCap,
+      retryAfterSec: 0,
+    };
+  }
+
+  peek(uid: string, now = Date.now()): DailyQuotaCheckResult {
+    this.rollDayIfNeeded(now);
+    const usedByUser = this.perUser.get(uid) ?? 0;
+    const retryAfterSec = this.secondsUntilUtcMidnight(now);
+    if (usedByUser >= this.userCap) {
+      return {
+        allowed: false,
+        reason: 'DAILY_USER_LIMIT',
+        userUsed: usedByUser,
+        userCap: this.userCap,
+        globalUsed: this.globalCount,
+        globalCap: this.globalCap,
+        retryAfterSec,
+      };
+    }
+    if (this.globalCount >= this.globalCap) {
+      return {
+        allowed: false,
+        reason: 'DAILY_GLOBAL_LIMIT',
+        userUsed: usedByUser,
+        userCap: this.userCap,
+        globalUsed: this.globalCount,
+        globalCap: this.globalCap,
+        retryAfterSec,
+      };
+    }
+    return {
+      allowed: true,
+      userUsed: usedByUser,
+      userCap: this.userCap,
+      globalUsed: this.globalCount,
+      globalCap: this.globalCap,
+      retryAfterSec: 0,
+    };
+  }
+
+  clear(): void {
+    this.dayKey = '';
+    this.globalCount = 0;
+    this.perUser.clear();
+  }
+}
+
 function getLocaleParams(lang: SearchLang): { hl: string; gl: string } {
   if (lang === 'ar') return { hl: 'ar', gl: 'eg' };
   if (lang === 'en') return { hl: 'en', gl: 'us' };
@@ -375,7 +523,7 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
   const apiKeyProvider = options.apiKeyProvider ?? (() => process.env.SERPAPI_KEY);
   const fetcher = options.fetcher ?? defaultSerpApiFetcher;
   const cache = new TtlCache<WebSearchResult[] | YouTubeSearchResult[]>(
-    options.cacheTtlMs ?? DEFAULT_CACHE_TTL_MS,
+    options.cacheTtlMs ?? resolveDefaultCacheTtlMs(),
     options.maxCacheEntries ?? DEFAULT_MAX_CACHE_ENTRIES,
   );
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
@@ -449,7 +597,10 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
     return response;
   }
 
-  async function searchGoogle(input: SearchInput): Promise<SearchResponse<WebSearchResult>> {
+  async function searchGoogle(
+    input: SearchInput,
+    execOptions: SearchExecutionOptions = {},
+  ): Promise<SearchResponse<WebSearchResult>> {
     const { query, lang, limit } = validateSearchInput(input);
     const cacheKey = `google:${lang}:${limit}:${query.toLowerCase()}`;
     const hit = cache.get(cacheKey) as WebSearchResult[] | undefined;
@@ -465,6 +616,7 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
     }
 
     const apiKey = requireApiKey();
+    execOptions.beforeUpstreamCall?.();
     const { hl, gl } = getLocaleParams(lang);
     try {
       const raw = await executeWithTimeout(
@@ -493,7 +645,10 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
     }
   }
 
-  async function searchYouTube(input: SearchInput): Promise<SearchResponse<YouTubeSearchResult>> {
+  async function searchYouTube(
+    input: SearchInput,
+    execOptions: SearchExecutionOptions = {},
+  ): Promise<SearchResponse<YouTubeSearchResult>> {
     const { query, lang, limit } = validateSearchInput(input);
     const cacheKey = `youtube:${lang}:${limit}:${query.toLowerCase()}`;
     const hit = cache.get(cacheKey) as YouTubeSearchResult[] | undefined;
@@ -509,6 +664,7 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
     }
 
     const apiKey = requireApiKey();
+    execOptions.beforeUpstreamCall?.();
     const { hl, gl } = getLocaleParams(lang);
     try {
       const raw = await executeWithTimeout(

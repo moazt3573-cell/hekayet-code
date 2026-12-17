@@ -11,10 +11,13 @@ import {
 } from 'firebase/firestore';
 import bundledConfig from '../../firebase-applet-config.json';
 
+const hasCustomEnvProject = Boolean(import.meta.env.VITE_FIREBASE_PROJECT_ID);
+
 export const FIREBASE_PROJECT_ID =
   import.meta.env.VITE_FIREBASE_PROJECT_ID || bundledConfig.projectId;
 export const FIRESTORE_DATABASE_ID =
-  import.meta.env.VITE_FIREBASE_DATABASE_ID || bundledConfig.firestoreDatabaseId;
+  import.meta.env.VITE_FIREBASE_DATABASE_ID ||
+  (hasCustomEnvProject ? '(default)' : bundledConfig.firestoreDatabaseId || '(default)');
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || bundledConfig.apiKey,
@@ -32,6 +35,10 @@ export const FIRESTORE_UPGRADE_URL = `https://console.firebase.google.com/projec
 const app = initializeApp(firebaseConfig);
 
 function createFirestoreInstance(): Firestore {
+  const dbIdArg =
+    firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+      ? firebaseConfig.firestoreDatabaseId
+      : undefined;
   try {
     return initializeFirestore(
       app,
@@ -40,10 +47,10 @@ function createFirestoreInstance(): Firestore {
           tabManager: persistentMultipleTabManager(),
         }),
       },
-      firebaseConfig.firestoreDatabaseId,
+      dbIdArg,
     );
   } catch {
-    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    return dbIdArg ? getFirestore(app, dbIdArg) : getFirestore(app);
   }
 }
 

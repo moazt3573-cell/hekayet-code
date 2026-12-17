@@ -338,6 +338,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const isEmailVerified = Boolean(user?.emailVerified);
   const dict = useMemo(() => getDict(settings.locale), [settings.locale]);
 
+  useEffect(() => {
+    const onOpenAuth = () => setAuthModalOpen(true);
+    window.addEventListener('hc:open-auth', onOpenAuth);
+    return () => window.removeEventListener('hc:open-auth', onOpenAuth);
+  }, []);
+
   // Apply theme, accent palette CSS vars, locale dir/lang, and reduceMotion to <html>
   useEffect(() => {
     const root = document.documentElement;

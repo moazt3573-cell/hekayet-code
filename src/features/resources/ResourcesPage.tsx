@@ -136,7 +136,7 @@ function parseTabParam(raw: string | null): ResourcesTab {
 }
 
 export function ResourcesPage() {
-  const { settings, dict } = useApp();
+  const { user, isEmailVerified, setAuthModalOpen, settings, dict } = useApp();
   const isEn = settings.locale === 'en';
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -180,6 +180,40 @@ export function ResourcesPage() {
   const mapFriendlyError = useCallback(
     (err: unknown) => {
       if (err instanceof ResearchClientError) {
+        if (err.code === 'AUTH_REQUIRED') {
+          return {
+            code: err.code,
+            message:
+              (isEn ? err.messageEn : err.messageAr) ||
+              dict.resources.errors.authRequired,
+          };
+        }
+        if (err.code === 'EMAIL_NOT_VERIFIED') {
+          return {
+            code: err.code,
+            message:
+              (isEn ? err.messageEn : err.messageAr) ||
+              dict.resources.errors.verifyEmail,
+          };
+        }
+        if (err.code === 'DAILY_USER_LIMIT') {
+          return {
+            code: err.code,
+            retryAfterSec: err.retryAfterSec,
+            message:
+              (isEn ? err.messageEn : err.messageAr) ||
+              dict.resources.errors.dailyUserLimit,
+          };
+        }
+        if (err.code === 'DAILY_GLOBAL_LIMIT') {
+          return {
+            code: err.code,
+            retryAfterSec: err.retryAfterSec,
+            message:
+              (isEn ? err.messageEn : err.messageAr) ||
+              dict.resources.errors.dailyGlobalLimit,
+          };
+        }
         if (err.code === 'NOT_CONFIGURED') {
           return {
             code: err.code,
@@ -212,12 +246,26 @@ export function ResourcesPage() {
         message: dict.resources.errors.networkError,
       };
     },
-    [dict.resources.errors],
+    [dict.resources.errors, isEn],
   );
 
   const executeSearch = useCallback(
     async (targetTab: ResourcesTab, rawQuery: string, searchLang: SearchLang) => {
       const cleaned = rawQuery.trim();
+      if (!user) {
+        setErrorState({
+          code: 'AUTH_REQUIRED',
+          message: dict.resources.errors.authRequired,
+        });
+        return;
+      }
+      if (!isEmailVerified) {
+        setErrorState({
+          code: 'EMAIL_NOT_VERIFIED',
+          message: dict.resources.errors.verifyEmail,
+        });
+        return;
+      }
       if (cleaned.length < 2) {
         setErrorState({
           code: 'VALIDATION_ERROR',
@@ -245,7 +293,7 @@ export function ResourcesPage() {
         setLoading(false);
       }
     },
-    [dict.resources.errors.invalidQuery, mapFriendlyError],
+    [dict.resources.errors.authRequired, dict.resources.errors.invalidQuery, dict.resources.errors.verifyEmail, isEmailVerified, mapFriendlyError, user],
   );
 
   // Sync URL query params (when jumping from Ask Siraj or ICPC Academy)
@@ -491,21 +539,55 @@ export function ResourcesPage() {
         </div>
       </motion.section>
 
+      {/* Sign-in / Verification Prompt for Protected Search */}
+      {(!user || !isEmailVerified) && (
+        <div className="rounded-2xl p-4 bg-cyan-500/10 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <p className="font-semibold text-[var(--hc-text)]">
+            {!user
+              ? dict.resources.errors.authRequired
+              : dict.resources.errors.verifyEmail}
+          </p>
+          {!user && (
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="px-4 py-2 rounded-xl hc-gradient-bg font-extrabold text-xs shrink-0"
+            >
+              {dict.nav.signIn}
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Error Banner (Dual-Coded: Icon + Label) */}
       {errorState && (
         <div
           role="alert"
-          className="rounded-2xl p-4 bg-amber-500/10 border border-amber-500/35 flex items-start gap-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200"
+          className="rounded-2xl p-4 bg-amber-500/10 border border-amber-500/35 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200"
         >
-          <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-black">
-              {errorState.code === 'RATE_LIMIT' || errorState.code === 'UPSTREAM_RATE_LIMIT'
-                ? dict.resources.errors.rateLimitTitle
-                : dict.resources.errors.noticeTitle}
-            </p>
-            <p>{errorState.message}</p>
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <p className="font-black">
+                {errorState.code === 'RATE_LIMIT' ||
+                errorState.code === 'UPSTREAM_RATE_LIMIT' ||
+                errorState.code === 'DAILY_USER_LIMIT' ||
+                errorState.code === 'DAILY_GLOBAL_LIMIT'
+                  ? dict.resources.errors.rateLimitTitle
+                  : dict.resources.errors.noticeTitle}
+              </p>
+              <p>{errorState.message}</p>
+            </div>
           </div>
+          {errorState.code === 'AUTH_REQUIRED' && !user && (
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="px-4 py-2 rounded-xl hc-gradient-bg font-extrabold text-xs shrink-0"
+            >
+              {dict.nav.signIn}
+            </button>
+          )}
         </div>
       )}
 

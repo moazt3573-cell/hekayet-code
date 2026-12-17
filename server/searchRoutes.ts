@@ -1,6 +1,12 @@
 import express, { Request, Response, Router } from 'express';
+import {
+  createFirebaseAuthMiddleware,
+  type AuthenticatedRequest,
+  type FirebaseTokenVerifier,
+} from './firebaseAuth';
 import { ResearchService } from './researchService';
 import {
+  DailySearchQuotaTracker,
   SerpApiService,
   SerpApiServiceError,
   SlidingWindowRateLimiter,
@@ -11,14 +17,8 @@ export interface SearchRouterOptions {
   researchService: ResearchService;
   searchRateLimiter?: SlidingWindowRateLimiter;
   researchRateLimiter?: SlidingWindowRateLimiter;
-}
-
-function getClientIp(req: Request): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim()) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.ip || req.socket.remoteAddress || 'local';
+  dailyQuotaTracker?: DailySearchQuotaTracker;
+  tokenVerifier?: FirebaseTokenVerifier;
 }
 
 function sendErrorResponse(res: Response, err: unknown): void {
@@ -30,6 +30,8 @@ function sendErrorResponse(res: Response, err: unknown): void {
       available: false,
       code: err.code,
       error: err.message,
+      errorAr: err.messageAr,
+      errorEn: err.messageEn,
       retryAfterSec: err.retryAfterSec,
     });
     return;
@@ -64,15 +66,66 @@ function extractParams(req: Request): {
   };
 }
 
+function buildDailyQuotaError(
+  reason: 'DAILY_USER_LIMIT' | 'DAILY_GLOBAL_LIMIT',
+  userCap: number,
+  retryAfterSec: number,
+): SerpApiServiceError {
+  if (reason === 'DAILY_USER_LIMIT') {
+    return new SerpApiServiceError(
+      `Daily search limit reached (${userCap} searches/day per user). Try again tomorrow.`,
+      'DAILY_USER_LIMIT',
+      429,
+      retryAfterSec,
+      {
+        ar: `وصلت إلى الحد اليومي للبحث (${userCap} عمليات بحث يومياً لكل طالب). يمكنك تجربة مواضيع أخرى غداً.`,
+        en: `You reached the daily search limit (${userCap} searches per user/day). Please try again tomorrow.`,
+      },
+    );
+  }
+  return new SerpApiServiceError(
+    'Platform daily search quota reached for today. Cached topics remain available, or try again tomorrow.',
+    'DAILY_GLOBAL_LIMIT',
+    429,
+    retryAfterSec,
+    {
+      ar: 'تم الوصول للحد اليومي للبحث على المنصة اليوم. الموضوعات المحفوظة لا تزال متاحة، أو حاول غداً.',
+      en: 'Daily search quota for the platform is reached today. Cached topics still work, or try again tomorrow.',
+    },
+  );
+}
+
 export function createSearchRouter(options: SearchRouterOptions): Router {
   const router = express.Router();
+  const authMiddleware = createFirebaseAuthMiddleware({
+    verifier: options.tokenVerifier,
+    requireEmailVerified: true,
+  });
   const searchLimiter =
-    options.searchRateLimiter ?? new SlidingWindowRateLimiter(24, 60_000);
+    options.searchRateLimiter ?? new SlidingWindowRateLimiter(12, 60_000);
   const researchLimiter =
-    options.researchRateLimiter ?? new SlidingWindowRateLimiter(10, 60_000);
+    options.researchRateLimiter ?? new SlidingWindowRateLimiter(6, 60_000);
+  const dailyQuota = options.dailyQuotaTracker ?? new DailySearchQuotaTracker();
 
-  const handleGoogle = async (req: Request, res: Response) => {
-    const rate = searchLimiter.consume(getClientIp(req));
+  const beforeUpstreamCallForUser = (uid: string) => {
+    const quota = dailyQuota.consume(uid);
+    if (!quota.allowed && quota.reason) {
+      throw buildDailyQuotaError(quota.reason, quota.userCap, quota.retryAfterSec);
+    }
+  };
+
+  const handleGoogle = async (req: AuthenticatedRequest, res: Response) => {
+    const uid = req.authUser?.uid;
+    if (!uid) {
+      res.status(401).json({
+        available: false,
+        code: 'AUTH_REQUIRED',
+        error: 'Sign in required.',
+      });
+      return;
+    }
+
+    const rate = searchLimiter.consume(uid);
     if (!rate.allowed) {
       sendErrorResponse(
         res,
@@ -81,21 +134,37 @@ export function createSearchRouter(options: SearchRouterOptions): Router {
           'RATE_LIMIT',
           429,
           rate.retryAfterSec,
+          {
+            ar: `طلبت عمليات بحث كثيرة سريعاً. انتظر ${rate.retryAfterSec} ثانية وحاول مجدداً.`,
+            en: `Too many search requests. Please wait ${rate.retryAfterSec}s and try again.`,
+          },
         ),
       );
       return;
     }
 
     try {
-      const result = await options.serpApiService.searchGoogle(extractParams(req));
+      const result = await options.serpApiService.searchGoogle(extractParams(req), {
+        beforeUpstreamCall: () => beforeUpstreamCallForUser(uid),
+      });
       res.json(result);
     } catch (err) {
       sendErrorResponse(res, err);
     }
   };
 
-  const handleYouTube = async (req: Request, res: Response) => {
-    const rate = searchLimiter.consume(getClientIp(req));
+  const handleYouTube = async (req: AuthenticatedRequest, res: Response) => {
+    const uid = req.authUser?.uid;
+    if (!uid) {
+      res.status(401).json({
+        available: false,
+        code: 'AUTH_REQUIRED',
+        error: 'Sign in required.',
+      });
+      return;
+    }
+
+    const rate = searchLimiter.consume(uid);
     if (!rate.allowed) {
       sendErrorResponse(
         res,
@@ -104,46 +173,72 @@ export function createSearchRouter(options: SearchRouterOptions): Router {
           'RATE_LIMIT',
           429,
           rate.retryAfterSec,
+          {
+            ar: `طلبت عمليات بحث كثيرة سريعاً. انتظر ${rate.retryAfterSec} ثانية وحاول مجدداً.`,
+            en: `Too many video search requests. Please wait ${rate.retryAfterSec}s and try again.`,
+          },
         ),
       );
       return;
     }
 
     try {
-      const result = await options.serpApiService.searchYouTube(extractParams(req));
+      const result = await options.serpApiService.searchYouTube(extractParams(req), {
+        beforeUpstreamCall: () => beforeUpstreamCallForUser(uid),
+      });
       res.json(result);
     } catch (err) {
       sendErrorResponse(res, err);
     }
   };
 
-  router.get('/api/search/google', handleGoogle);
-  router.post('/api/search/google', handleGoogle);
-  router.get('/api/search/youtube', handleYouTube);
-  router.post('/api/search/youtube', handleYouTube);
+  router.get('/api/search/google', authMiddleware, handleGoogle);
+  router.post('/api/search/google', authMiddleware, handleGoogle);
+  router.get('/api/search/youtube', authMiddleware, handleYouTube);
+  router.post('/api/search/youtube', authMiddleware, handleYouTube);
 
-  router.post('/api/research', async (req: Request, res: Response) => {
-    const rate = researchLimiter.consume(getClientIp(req));
-    if (!rate.allowed) {
-      sendErrorResponse(
-        res,
-        new SerpApiServiceError(
-          'Too many AI research requests. Please wait a moment and try again.',
-          'RATE_LIMIT',
-          429,
-          rate.retryAfterSec,
-        ),
-      );
-      return;
-    }
+  router.post(
+    '/api/research',
+    authMiddleware,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const uid = req.authUser?.uid;
+      if (!uid) {
+        res.status(401).json({
+          available: false,
+          code: 'AUTH_REQUIRED',
+          error: 'Sign in required.',
+        });
+        return;
+      }
 
-    try {
-      const result = await options.researchService.researchTopic(extractParams(req));
-      res.json(result);
-    } catch (err) {
-      sendErrorResponse(res, err);
-    }
-  });
+      const rate = researchLimiter.consume(uid);
+      if (!rate.allowed) {
+        sendErrorResponse(
+          res,
+          new SerpApiServiceError(
+            'Too many AI research requests. Please wait a moment and try again.',
+            'RATE_LIMIT',
+            429,
+            rate.retryAfterSec,
+            {
+              ar: `طلبت أبحاثاً ذكية كثيرة سريعاً. انتظر ${rate.retryAfterSec} ثانية وحاول مجدداً.`,
+              en: `Too many AI research requests. Please wait ${rate.retryAfterSec}s and try again.`,
+            },
+          ),
+        );
+        return;
+      }
+
+      try {
+        const result = await options.researchService.researchTopic(extractParams(req), {
+          beforeUpstreamCall: () => beforeUpstreamCallForUser(uid),
+        });
+        res.json(result);
+      } catch (err) {
+        sendErrorResponse(res, err);
+      }
+    },
+  );
 
   return router;
 }

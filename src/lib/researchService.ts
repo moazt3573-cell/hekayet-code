@@ -1,3 +1,5 @@
+import { auth } from './firebase';
+
 export type SearchLang = 'ar' | 'en' | 'both';
 
 export interface WebSearchResult {
@@ -57,17 +59,36 @@ export interface ResearchApiResponse {
   generatedAt: string;
 }
 
+export interface SirajFeedbackResponse {
+  available: boolean;
+  comingSoon: boolean;
+  feedback?: string;
+  message?: string;
+  messageAr?: string;
+  messageEn?: string;
+}
+
 export class ResearchClientError extends Error {
   readonly code: string;
   readonly status: number;
   readonly retryAfterSec?: number;
+  readonly messageAr?: string;
+  readonly messageEn?: string;
 
-  constructor(message: string, code: string, status: number, retryAfterSec?: number) {
+  constructor(
+    message: string,
+    code: string,
+    status: number,
+    retryAfterSec?: number,
+    bilingual?: { ar?: string; en?: string },
+  ) {
     super(message);
     this.name = 'ResearchClientError';
     this.code = code;
     this.status = status;
     this.retryAfterSec = retryAfterSec;
+    this.messageAr = bilingual?.ar;
+    this.messageEn = bilingual?.en;
   }
 }
 
@@ -107,10 +128,44 @@ function setCached<T>(key: string, data: T): void {
   clientCache.set(key, { data, expiresAt: Date.now() + CLIENT_CACHE_TTL_MS });
 }
 
+async function getVerifiedIdTokenOrThrow(): Promise<string> {
+  const currentUser = auth?.currentUser;
+  if (!currentUser) {
+    throw new ResearchClientError(
+      'Sign in required to use this feature.',
+      'AUTH_REQUIRED',
+      401,
+      undefined,
+      {
+        ar: 'يرجى تسجيل الدخول أولاً لاستخدام هذه الميزة.',
+        en: 'Please sign in first to use this feature.',
+      },
+    );
+  }
+  if (!currentUser.emailVerified) {
+    throw new ResearchClientError(
+      'Please verify your email address first.',
+      'EMAIL_NOT_VERIFIED',
+      403,
+      undefined,
+      {
+        ar: 'يرجى تأكيد بريدك الإلكتروني أولاً لاستخدام هذه الميزة.',
+        en: 'Please verify your email address first to use this feature.',
+      },
+    );
+  }
+  return currentUser.getIdToken();
+}
+
 async function postJson<T>(url: string, body: Record<string, unknown>): Promise<T> {
+  const idToken = await getVerifiedIdTokenOrThrow();
+
   const resp = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${idToken}`,
+    },
     body: JSON.stringify(body),
   });
 
@@ -129,6 +184,10 @@ async function postJson<T>(url: string, body: Record<string, unknown>): Promise<
       typeof payload.code === 'string' ? payload.code : 'REQUEST_FAILED',
       resp.status,
       typeof payload.retryAfterSec === 'number' ? payload.retryAfterSec : undefined,
+      {
+        ar: typeof payload.errorAr === 'string' ? payload.errorAr : undefined,
+        en: typeof payload.errorEn === 'string' ? payload.errorEn : undefined,
+      },
     );
   }
 
@@ -193,4 +252,16 @@ export async function runAiResearch(
     setCached(key, data);
   }
   return data;
+}
+
+export async function requestSirajFeedback(input: {
+  problemTitle: string;
+  language: string;
+  code: string;
+}): Promise<SirajFeedbackResponse> {
+  return postJson<SirajFeedbackResponse>('/api/feedback', {
+    problemTitle: input.problemTitle,
+    language: input.language,
+    code: input.code,
+  });
 }

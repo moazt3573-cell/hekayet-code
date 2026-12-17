@@ -238,6 +238,12 @@ export const en: LocaleDict = {
         'SERPAPI_KEY is not configured on the server yet. Add it to your server secrets to enable live search.',
       rateLimited:
         'Too many search requests right now. Please wait {sec}s and try again.',
+      dailyUserLimit:
+        'You reached your daily search limit (10 searches/day). Please try again tomorrow.',
+      dailyGlobalLimit:
+        'Platform daily search limit reached for today. Cached topics still work, or try again tomorrow.',
+      authRequired: 'Please sign in with a verified account to use Smart Search and AI Research.',
+      verifyEmail: 'Please verify your email address first to use Smart Search.',
       invalidQuery: 'Please enter a search query between 2 and 160 characters.',
       upstreamFailed: 'Could not fetch search results right now. Please try again shortly.',
       networkError: 'Network error while reaching the server. Please try again.',

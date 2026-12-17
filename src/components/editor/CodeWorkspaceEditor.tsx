@@ -34,12 +34,16 @@ import {
   Play,
   RotateCcw,
   Send,
+  Sparkles,
   Table2,
   Terminal,
   WrapText,
 } from 'lucide-react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { auth } from '../../lib/firebase';
+import { requestSirajFeedback, ResearchClientError } from '../../lib/researchService';
 import { isLanguageComingSoon, SIRAJ_LOCKED_EXECUTION_MSG } from '../../lib/curriculumLoader';
-import { PyodideLoadStatus } from '../../lib/pyodideRunner';
+import { pyodideRunner, PyodideLoadStatus } from '../../lib/pyodideRunner';
 import { RunnerResult } from '../../lib/runners/types';
 import { EditorMode } from '../../types/curriculum';
 import { LanguageId } from '../../types/user';
@@ -74,6 +78,9 @@ interface CodeWorkspaceEditorProps {
   onConfirmRuntimeLoad?: () => void;
   showMobileSymbols?: boolean;
   executionLocked?: boolean;
+  problemTitle?: string;
+  onRetryPythonLoad?: () => void;
+  onRequestSignIn?: () => void;
 }
 
 function getLangExtension(mode: EditorMode) {
@@ -178,6 +185,9 @@ export function CodeWorkspaceEditor({
   onConfirmRuntimeLoad,
   showMobileSymbols = true,
   executionLocked,
+  problemTitle,
+  onRetryPythonLoad,
+  onRequestSignIn,
 }: CodeWorkspaceEditorProps) {
   const activeLocale =
     locale ??
@@ -217,6 +227,108 @@ export function CodeWorkspaceEditor({
   const [localFontSize, setLocalFontSize] = useState<13 | 14 | 16>(fontSize);
   const [localRuntimeConfirmed, setLocalRuntimeConfirmed] = useState(runtimeConfirmed);
   const [isEditorFocused, setIsEditorFocused] = useState(false);
+
+  const [fbUser, setFbUser] = useState<User | null>(() => auth?.currentUser ?? null);
+  const [fbLoading, setFbLoading] = useState(false);
+  const [fbAdvice, setFbAdvice] = useState<string | null>(null);
+  const [fbComingSoon, setFbComingSoon] = useState(false);
+  const [fbError, setFbError] = useState<string | null>(null);
+  const [fbNeedsAuth, setFbNeedsAuth] = useState<'signed_out' | 'unverified' | null>(null);
+
+  useEffect(() => {
+    if (!auth) return;
+    try {
+      return onAuthStateChanged(auth, (u) => {
+        setFbUser(u);
+        if (u && u.emailVerified) {
+          setFbNeedsAuth(null);
+        }
+      });
+    } catch {
+      return undefined;
+    }
+  }, []);
+
+  useEffect(() => {
+    setFbAdvice(null);
+    setFbError(null);
+    setFbComingSoon(false);
+    setFbNeedsAuth(null);
+  }, [language, problemTitle]);
+
+  const triggerSignIn = useCallback(() => {
+    if (onRequestSignIn) {
+      onRequestSignIn();
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('hc:open-auth'));
+    }
+  }, [onRequestSignIn]);
+
+  const handleRequestAiFeedback = useCallback(async () => {
+    if (isExecutionLocked || fbLoading) return;
+    setFbError(null);
+    setFbAdvice(null);
+    setFbComingSoon(false);
+    setFbNeedsAuth(null);
+
+    if (!fbUser) {
+      setFbNeedsAuth('signed_out');
+      return;
+    }
+    if (!fbUser.emailVerified) {
+      setFbNeedsAuth('unverified');
+      return;
+    }
+    if (!code.trim()) {
+      setFbError(
+        isEn
+          ? 'Write some code first so Prof. Siraj can review it.'
+          : 'اكتب بعض الكود أولاً لكي يراجعه الأستاذ سراج.',
+      );
+      return;
+    }
+
+    setFbLoading(true);
+    try {
+      const resp = await requestSirajFeedback({
+        problemTitle: problemTitle?.trim() || file,
+        language,
+        code,
+      });
+      if (resp.comingSoon || !resp.available) {
+        setFbComingSoon(true);
+        setFbAdvice(
+          isEn
+            ? resp.messageEn || 'Coming soon — AI feedback from Prof. Siraj will be available shortly.'
+            : resp.messageAr || 'قريباً — التغذية الراجعة الذكية من الأستاذ سراج قيد التفعيل.',
+        );
+      } else if (resp.feedback) {
+        setFbAdvice(resp.feedback);
+      }
+    } catch (err) {
+      if (err instanceof ResearchClientError) {
+        if (err.code === 'AUTH_REQUIRED') {
+          setFbNeedsAuth('signed_out');
+        } else if (err.code === 'EMAIL_NOT_VERIFIED') {
+          setFbNeedsAuth('unverified');
+        } else {
+          setFbError(
+            isEn
+              ? err.messageEn || err.message
+              : err.messageAr || err.message,
+          );
+        }
+      } else {
+        setFbError(
+          isEn
+            ? 'Could not reach Prof. Siraj AI feedback right now.'
+            : 'تعذر الوصول إلى مراجعة الأستاذ سراج الآن. حاول مجدداً.',
+        );
+      }
+    } finally {
+      setFbLoading(false);
+    }
+  }, [isExecutionLocked, fbLoading, fbUser, code, isEn, problemTitle, language]);
 
   const effectiveWrap = onToggleSoftWrap ? softWrap : localWrap;
   const effectiveFontSize = onFontSizeChange ? fontSize : localFontSize;
@@ -516,7 +628,7 @@ export function CodeWorkspaceEditor({
         </div>
       )}
 
-      {/* Pyodide lazy-load banner (Python only) */}
+      {/* Pyodide lazy-load banner & error retry (Python only) */}
       {language === 'python' && pyodideStatus?.loading && (
         <div className="px-4 py-2.5 bg-cyan-500/10 border-b border-cyan-500/20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-[var(--hc-text)]">
@@ -531,6 +643,33 @@ export function CodeWorkspaceEditor({
               style={{ width: `${pyodideStatus.percent}%` }}
             />
           </div>
+        </div>
+      )}
+
+      {language === 'python' && !pyodideStatus?.loading && pyodideStatus?.error && (
+        <div
+          role="alert"
+          className="px-4 py-2.5 bg-rose-500/10 border-b border-rose-500/25 flex flex-wrap items-center justify-between gap-2.5"
+        >
+          <div className="flex items-center gap-2 text-xs text-rose-700 dark:text-rose-300 font-semibold min-w-0">
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="break-words">
+              {isEn
+                ? 'Python runtime could not finish loading. Check your connection and retry.'
+                : pyodideStatus.error}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (onRetryPythonLoad) onRetryPythonLoad();
+              else pyodideRunner.retryLoad();
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-800 dark:text-rose-200 text-xs font-extrabold transition-colors shrink-0"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{isEn ? 'Retry' : 'إعادة المحاولة'}</span>
+          </button>
         </div>
       )}
 
@@ -738,6 +877,135 @@ export function CodeWorkspaceEditor({
           )}
         </div>
       </div>
+
+      {/* Prof. Siraj AI Feedback Panel (advice only — never decides pass/fail) */}
+      {!isExecutionLocked && !readOnly && (
+        <div className="border-t border-[var(--hc-border)] bg-[var(--hc-surface-2)]/40 px-4 py-3 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs">
+              <Sparkles className="w-3.5 h-3.5 text-violet-500 shrink-0" aria-hidden="true" />
+              <span className="font-bold text-[var(--hc-text)]">
+                {isEn ? 'Prof. Siraj AI Code Feedback' : 'تغذية راجعة ذكية من الأستاذ سراج'}
+              </span>
+              <span className="text-[11px] text-[var(--hc-muted)]">
+                · {isEn ? 'Advice only' : 'نصيحة فقط'}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => void handleRequestAiFeedback()}
+              disabled={fbLoading || !code.trim()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 hover:bg-violet-500/25 disabled:opacity-50 transition-colors whitespace-nowrap"
+            >
+              {fbLoading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              <span>
+                {fbLoading
+                  ? isEn
+                    ? 'Reviewing...'
+                    : 'سراج يراجع كودك...'
+                  : fbComingSoon
+                    ? isEn
+                      ? 'Coming Soon'
+                      : 'قريباً'
+                    : isEn
+                      ? 'Get AI Feedback'
+                      : 'رأي سراج في الكود'}
+              </span>
+            </button>
+          </div>
+
+          {fbNeedsAuth && (
+            <div className="rounded-xl p-3 bg-cyan-500/10 border border-cyan-500/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="text-[var(--hc-text)] font-semibold">
+                {fbNeedsAuth === 'unverified'
+                  ? isEn
+                    ? 'Please verify your email address first to get AI feedback from Prof. Siraj.'
+                    : 'يرجى تأكيد بريدك الإلكتروني أولاً للحصول على مراجعة الأستاذ سراج.'
+                  : isEn
+                    ? 'Sign in to get personalized AI feedback from Prof. Siraj on your code.'
+                    : 'سجّل دخولك للحصول على رأي الأستاذ سراج الذكي في كودك.'}
+              </span>
+              {fbNeedsAuth === 'signed_out' && (
+                <button
+                  type="button"
+                  onClick={triggerSignIn}
+                  className="px-3 py-1.5 rounded-lg hc-gradient-bg font-extrabold text-xs shrink-0"
+                >
+                  {isEn ? 'Sign in' : 'تسجيل الدخول'}
+                </button>
+              )}
+            </div>
+          )}
+
+          {fbError && (
+            <div
+              role="alert"
+              className="rounded-xl p-3 bg-rose-500/10 border border-rose-500/25 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{fbError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleRequestAiFeedback()}
+                className="px-2.5 py-1 rounded-lg bg-rose-500/20 font-bold hover:bg-rose-500/30 shrink-0"
+              >
+                {isEn ? 'Retry' : 'حاول مجدداً'}
+              </button>
+            </div>
+          )}
+
+          {fbAdvice && (
+            <div
+              className={`rounded-xl p-3.5 border space-y-2 ${
+                fbComingSoon
+                  ? 'bg-amber-500/10 border-amber-500/25'
+                  : 'bg-[var(--hc-surface)] border-violet-500/30'
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                <CharacterAvatar
+                  who="teacher"
+                  mood={fbComingSoon ? 'happy' : 'thinking'}
+                  size={34}
+                  className="shrink-0"
+                />
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-[var(--hc-cyan)]">
+                      {isEn ? 'Prof. Siraj' : 'الأستاذ سراج'}
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                        fbComingSoon
+                          ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                          : 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                      }`}
+                    >
+                      {fbComingSoon
+                        ? isEn
+                          ? 'Coming Soon'
+                          : 'قريباً'
+                        : isEn
+                          ? 'Advice only — does not affect grading'
+                          : 'نصيحة إرشادية فقط — لا تغيّر نتيجة الاختبار'}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[var(--hc-text)] leading-relaxed whitespace-pre-line">
+                    {fbAdvice}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

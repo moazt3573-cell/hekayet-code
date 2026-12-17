@@ -33,6 +33,7 @@ export interface TestEvaluationResult {
 type LoadListener = (status: PyodideLoadStatus) => void;
 
 const EXECUTION_TIMEOUT_MS = 5000;
+const LOAD_TIMEOUT_MS = 25_000;
 
 class PyodideRunnerService {
   private worker: Worker | null = null;
@@ -45,6 +46,8 @@ class PyodideRunnerService {
   };
   private listeners = new Set<LoadListener>();
   private queue: Promise<unknown> = Promise.resolve();
+  private loadTimeoutHandle: ReturnType<typeof setTimeout> | null = null;
+  private loadFailCallbacks = new Set<(reason: string) => void>();
 
   subscribe(listener: LoadListener): () => void {
     this.listeners.add(listener);
@@ -63,6 +66,37 @@ class PyodideRunnerService {
     for (const listener of this.listeners) {
       listener(this.status);
     }
+  }
+
+  private clearLoadTimeout(): void {
+    if (this.loadTimeoutHandle) {
+      clearTimeout(this.loadTimeoutHandle);
+      this.loadTimeoutHandle = null;
+    }
+  }
+
+  private armLoadTimeout(): void {
+    if (this.status.ready || this.loadTimeoutHandle) return;
+    this.loadTimeoutHandle = setTimeout(() => {
+      this.loadTimeoutHandle = null;
+      if (this.status.ready) return;
+      if (this.worker) {
+        this.worker.terminate();
+        this.worker = null;
+      }
+      const errMsg = 'انتهت مهلة تحميل محرك بايثون. تحقق من الاتصال ثم اضغط إعادة المحاولة.';
+      this.setStatus({
+        loading: false,
+        ready: false,
+        percent: 0,
+        stage: 'تعذر تحميل محرك بايثون',
+        error: errMsg,
+      });
+      for (const cb of Array.from(this.loadFailCallbacks)) {
+        cb(errMsg);
+      }
+      this.loadFailCallbacks.clear();
+    }, LOAD_TIMEOUT_MS);
   }
 
   private createWorker(): Worker {
@@ -85,6 +119,8 @@ class PyodideRunnerService {
           error: null,
         });
       } else if (data.type === 'load_ready') {
+        this.clearLoadTimeout();
+        this.loadFailCallbacks.clear();
         this.setStatus({
           loading: false,
           ready: true,
@@ -93,6 +129,7 @@ class PyodideRunnerService {
           error: null,
         });
       } else if (data.type === 'load_error') {
+        this.clearLoadTimeout();
         this.setStatus({
           loading: false,
           ready: false,
@@ -101,6 +138,21 @@ class PyodideRunnerService {
           error: data.error ?? 'خطأ في الشبكة',
         });
       }
+    });
+    w.addEventListener('error', () => {
+      this.clearLoadTimeout();
+      const errMsg = 'حدث خطأ أثناء تحميل بيئة بايثون.';
+      this.setStatus({
+        loading: false,
+        ready: false,
+        percent: 0,
+        stage: 'تعذر تحميل محرك بايثون',
+        error: errMsg,
+      });
+      for (const cb of Array.from(this.loadFailCallbacks)) {
+        cb(errMsg);
+      }
+      this.loadFailCallbacks.clear();
     });
     return w;
   }
@@ -120,11 +172,29 @@ class PyodideRunnerService {
       stage: 'جاري تحضير محرك بايثون...',
       error: null,
     });
+    this.armLoadTimeout();
     const w = this.ensureWorker();
     w.postMessage({ type: 'preload' });
   }
 
+  retryLoad(): void {
+    this.clearLoadTimeout();
+    if (this.worker) {
+      this.worker.terminate();
+      this.worker = null;
+    }
+    this.setStatus({
+      ready: false,
+      loading: false,
+      percent: 0,
+      stage: 'جاري إعادة المحاولة...',
+      error: null,
+    });
+    this.preload();
+  }
+
   private resetWorker(): void {
+    this.clearLoadTimeout();
     if (this.worker) {
       this.worker.terminate();
       this.worker = null;
@@ -136,6 +206,7 @@ class PyodideRunnerService {
       stage: 'جاري إعادة تشغيل محرك بايثون بعد المهلة...',
       error: null,
     });
+    this.armLoadTimeout();
     const w = this.ensureWorker();
     w.postMessage({ type: 'preload' });
   }
@@ -154,16 +225,49 @@ class PyodideRunnerService {
     options: { stdinLines?: string[]; interactive?: boolean; assertion?: string },
   ): Promise<PythonRunResult> {
     return new Promise((resolve) => {
+      if (!this.status.ready && !this.status.loading) {
+        this.setStatus({
+          loading: true,
+          percent: 5,
+          stage: 'جاري تحضير محرك بايثون...',
+          error: null,
+        });
+      }
       const w = this.ensureWorker();
       const requestId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
       let finished = false;
+
+      const finishWithLoadError = (errMsg: string) => {
+        if (finished) return;
+        finished = true;
+        if (timeoutHandle) clearTimeout(timeoutHandle);
+        w.removeEventListener('message', onMessage);
+        this.loadFailCallbacks.delete(finishWithLoadError);
+        resolve({
+          ok: false,
+          stdout: '',
+          stderr: '',
+          traceback: errMsg,
+          timedOut: true,
+          friendlyError: {
+            errorType: 'LoadError',
+            titleAr: 'تعذر تحميل محرك بايثون',
+            titleEn: 'Failed to load Python runtime',
+            explanationAr: 'استغرق تحميل محرك بايثون وقتاً أطول من المتوقع. تحقق من الإنترنت ثم اضغط "إعادة المحاولة".',
+            explanationEn: 'Loading Python took too long. Check your connection and click Retry.',
+            lineNumber: null,
+            rawTraceback: errMsg,
+          },
+        });
+      };
 
       const startTimeout = () => {
         if (timeoutHandle) return;
         timeoutHandle = setTimeout(() => {
           if (finished) return;
           finished = true;
+          this.loadFailCallbacks.delete(finishWithLoadError);
           w.removeEventListener('message', onMessage);
           this.resetWorker();
           resolve({
@@ -187,10 +291,11 @@ class PyodideRunnerService {
         }, EXECUTION_TIMEOUT_MS);
       };
 
-      // If Pyodide is already ready, start the 5s execution timeout immediately.
-      // If still downloading Pyodide, start the 5s execution timer once load_ready fires!
       if (this.status.ready) {
         startTimeout();
+      } else {
+        this.loadFailCallbacks.add(finishWithLoadError);
+        this.armLoadTimeout();
       }
 
       const onMessage = (event: MessageEvent) => {
@@ -206,6 +311,7 @@ class PyodideRunnerService {
         };
 
         if (data.type === 'load_ready') {
+          this.loadFailCallbacks.delete(finishWithLoadError);
           startTimeout();
           return;
         }
@@ -214,6 +320,7 @@ class PyodideRunnerService {
           if (finished) return;
           finished = true;
           if (timeoutHandle) clearTimeout(timeoutHandle);
+          this.loadFailCallbacks.delete(finishWithLoadError);
           w.removeEventListener('message', onMessage);
           resolve({
             ok: false,
@@ -224,8 +331,8 @@ class PyodideRunnerService {
               errorType: 'LoadError',
               titleAr: 'تعذر تحميل محرك بايثون',
               titleEn: 'Failed to load Python runtime',
-              explanationAr: 'تحقق من اتصال الإنترنت ثم أعد المحاولة.',
-              explanationEn: 'Please check your internet connection and try again.',
+              explanationAr: 'تحقق من اتصال الإنترنت ثم اضغط إعادة المحاولة.',
+              explanationEn: 'Please check your internet connection and click Retry.',
               lineNumber: null,
               rawTraceback: data.error ?? 'Failed to load Pyodide',
             },

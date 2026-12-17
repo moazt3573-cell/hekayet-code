@@ -422,6 +422,8 @@ export function ArenaTaskPage() {
               minHeight="270px"
               fontSize={settings.editorFontSize}
               ligatures={settings.editorLigatures}
+              problemTitle={task.title}
+              onRequestSignIn={() => setAuthModalOpen(true)}
             />
 
             {!user && solvedNow && (

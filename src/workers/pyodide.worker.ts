@@ -20,24 +20,44 @@ let pyodideInstance: PyodideInstance | null = null;
 let loadingPromise: Promise<PyodideInstance> | null = null;
 
 const PYODIDE_CDN = 'https://cdn.jsdelivr.net/pyodide/v0.27.4/full/pyodide.mjs';
+const PYODIDE_LOAD_TIMEOUT_MS = 25_000;
 
 async function ensurePyodide(): Promise<PyodideInstance> {
   if (pyodideInstance) return pyodideInstance;
   if (loadingPromise) return loadingPromise;
 
   loadingPromise = (async () => {
-    self.postMessage({ type: 'load_progress', percent: 15, stage: 'جاري تحميل محرك بايثون...' });
-    const mod = (await import(/* @vite-ignore */ PYODIDE_CDN)) as {
-      loadPyodide: (opts: { indexURL: string }) => Promise<PyodideInstance>;
-    };
-    self.postMessage({ type: 'load_progress', percent: 55, stage: 'جاري تجهيز بيئة التشغيل...' });
-    const py = await mod.loadPyodide({
-      indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.4/full/',
-    });
-    self.postMessage({ type: 'load_progress', percent: 95, stage: 'جاهز للتشغيل!' });
-    pyodideInstance = py;
-    self.postMessage({ type: 'load_ready' });
-    return py;
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
+    try {
+      self.postMessage({ type: 'load_progress', percent: 15, stage: 'جاري تحميل محرك بايثون...' });
+      const loadTask = (async () => {
+        const mod = (await import(/* @vite-ignore */ PYODIDE_CDN)) as {
+          loadPyodide: (opts: { indexURL: string }) => Promise<PyodideInstance>;
+        };
+        self.postMessage({ type: 'load_progress', percent: 55, stage: 'جاري تجهيز بيئة التشغيل...' });
+        const py = await mod.loadPyodide({
+          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.4/full/',
+        });
+        return py;
+      })();
+
+      const timeoutTask = new Promise<never>((_resolve, reject) => {
+        timeoutHandle = setTimeout(() => {
+          reject(new Error('Pyodide load timed out after 25s'));
+        }, PYODIDE_LOAD_TIMEOUT_MS);
+      });
+
+      const py = await Promise.race([loadTask, timeoutTask]);
+      self.postMessage({ type: 'load_progress', percent: 95, stage: 'جاهز للتشغيل!' });
+      pyodideInstance = py;
+      self.postMessage({ type: 'load_ready' });
+      return py;
+    } catch (err) {
+      loadingPromise = null;
+      throw err;
+    } finally {
+      if (timeoutHandle) clearTimeout(timeoutHandle);
+    }
   })();
 
   return loadingPromise;

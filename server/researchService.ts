@@ -1,6 +1,8 @@
 import { GoogleGenAI } from '@google/genai';
 import {
+  resolveDefaultCacheTtlMs,
   sanitizeHttpUrl,
+  SearchExecutionOptions,
   SearchLang,
   SerpApiService,
   SerpApiServiceError,
@@ -61,7 +63,6 @@ export interface ResearchServiceOptions {
   maxCacheEntries?: number;
 }
 
-const DEFAULT_RESEARCH_CACHE_TTL_MS = 15 * 60 * 1000;
 const DEFAULT_RESEARCH_CACHE_MAX = 120;
 let hydrogenCooldownUntil = 0;
 
@@ -304,16 +305,19 @@ export function createResearchService(options: ResearchServiceOptions) {
     options.synthesizer ??
     createDefaultGeminiSynthesizer(options.geminiKeyProvider);
   const cache = new TtlCache<ResearchResponse>(
-    options.cacheTtlMs ?? DEFAULT_RESEARCH_CACHE_TTL_MS,
+    options.cacheTtlMs ?? resolveDefaultCacheTtlMs(),
     options.maxCacheEntries ?? DEFAULT_RESEARCH_CACHE_MAX,
   );
 
-  async function researchTopic(input: {
-    query?: unknown;
-    lang?: unknown;
-    limit?: unknown;
-    includeVideos?: unknown;
-  }): Promise<ResearchResponse> {
+  async function researchTopic(
+    input: {
+      query?: unknown;
+      lang?: unknown;
+      limit?: unknown;
+      includeVideos?: unknown;
+    },
+    execOptions: SearchExecutionOptions = {},
+  ): Promise<ResearchResponse> {
     const { query, lang, limit } = validateSearchInput({
       query: input.query,
       lang: input.lang,
@@ -336,13 +340,16 @@ export function createResearchService(options: ResearchServiceOptions) {
         : `${query} programming tutorial`;
 
     const [googleSettled, youtubeSettled] = await Promise.allSettled([
-      serpApiService.searchGoogle({ query, lang, limit }),
+      serpApiService.searchGoogle({ query, lang, limit }, execOptions),
       includeVideos
-        ? serpApiService.searchYouTube({
-            query: youtubeQuery,
-            lang,
-            limit: Math.min(4, limit),
-          })
+        ? serpApiService.searchYouTube(
+            {
+              query: youtubeQuery,
+              lang,
+              limit: Math.min(4, limit),
+            },
+            execOptions,
+          )
         : Promise.resolve(null),
     ]);
 

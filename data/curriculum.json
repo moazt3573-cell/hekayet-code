@@ -1,0 +1,381 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "level": 1,
+      "titleAr": "أول خطوة",
+      "titleEn": "Hello Python",
+      "description": "أول لقاء مع بايثون: الطباعة، النصوص، التعليقات، قراءة رسائل الأخطاء، وبناء أول مشروع عملي.",
+      "badgeId": "level_1",
+      "badgeTitle": "أول خطوة في بايثون",
+      "status": "available",
+      "lessons": [
+        {
+          "id": "1.1",
+          "order": 1,
+          "title": "أهلاً بايثون",
+          "storyHook": "كوكو فاكر إن الكمبيوتر بيفهم كلامنا العربي عادي!",
+          "concepts": ["program", "print()", "strings"],
+          "challengeIdea": "كتابة أول أمر print في بايثون",
+          "status": "available"
+        },
+        {
+          "id": "1.2",
+          "order": 2,
+          "title": "غلطة علامات التنصيص",
+          "storyHook": "كوكو كتب print(Hello) والبرنامج ضرب في وشه!",
+          "concepts": ["strings", "quotes", "SyntaxError"],
+          "challengeIdea": "تصحيح سطر ناقص علامات تنصيص",
+          "status": "available"
+        },
+        {
+          "id": "1.3",
+          "order": 3,
+          "title": "التعليقات وترتيب الكود",
+          "storyHook": "كود كوكو ملخبط ومش مفهوم حتى لكوكو نفسه بعد يومين.",
+          "concepts": ["# comments", "readability"],
+          "challengeIdea": "تنظيف كود وإضافة تعليقات واضحة",
+          "status": "available"
+        },
+        {
+          "id": "1.4",
+          "order": 4,
+          "title": "إزاي تقرأ الـ Error من غير خوف",
+          "storyHook": "تلات أخطاء ورا بعض ظهروا لكوكو وحس إنه مش نافع في البرمجة.",
+          "concepts": ["SyntaxError", "NameError", "traceback"],
+          "challengeIdea": "إصلاح تلات سطور فيها أخطاء مختلفة",
+          "status": "available"
+        },
+        {
+          "id": "1.5",
+          "order": 5,
+          "title": "اطبع زي المحترفين",
+          "storyHook": "كوكو بيحاول يطبع فاتورة كافتيريا الجامعة بشكل منظم.",
+          "concepts": ["multiple prints", "\\n", "\\t", "sep", "end"],
+          "challengeIdea": "طباعة فاتورة منسقة باستخدام sep و end و \\n",
+          "status": "available"
+        },
+        {
+          "id": "1.6",
+          "order": 6,
+          "title": "مشروع مصغر: كارت تعارف ASCII",
+          "storyHook": "الأستاذ سراج يتحدى كوكو يعمل كارت تعارف رقمي لنفسه.",
+          "concepts": ["print()", "ASCII art", "formatting"],
+          "challengeIdea": "بناء كارت تعارف مرسوم بالرموز والنصوص",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "titleAr": "الصناديق",
+      "titleEn": "Variables & Types",
+      "description": "المتغيرات كصناديق بأسماء، قواعد التسمية، أنواع البيانات، التحويل، استقبال إدخال المستخدم، و f-strings.",
+      "badgeId": "level_2",
+      "badgeTitle": "سيد الصناديق",
+      "status": "available",
+      "lessons": [
+        {
+          "id": "2.1",
+          "order": 1,
+          "title": "المتغيرات زي الصناديق",
+          "storyHook": "تخزين الاسم والعمر في متغيرات وتبديل قيمتين.",
+          "concepts": ["variables", "assignment", "swap"],
+          "challengeIdea": "تبديل قيمة متغيرين بدون ما تضيع القيمة",
+          "status": "available"
+        },
+        {
+          "id": "2.2",
+          "order": 2,
+          "title": "قواعد تسمية المتغيرات",
+          "storyHook": "بايثون رفضت اسم المتغير my name وطلعت Error.",
+          "concepts": ["snake_case", "naming rules", "keywords"],
+          "challengeIdea": "تصحيح أسماء متغيرات مخالفة لقواعد بايثون",
+          "status": "available"
+        },
+        {
+          "id": "2.3",
+          "order": 3,
+          "title": "أنواع البيانات",
+          "storyHook": "كوكو جرب \"5\" + 5 والبرنامج رفض يجمعهم!",
+          "concepts": ["int", "float", "str", "bool", "type()"],
+          "challengeIdea": "توقع نوع كل قيمة وإصلاح تعبير مختلط",
+          "status": "available"
+        },
+        {
+          "id": "2.4",
+          "order": 4,
+          "title": "التحويل بين الأنواع",
+          "storyHook": "إزاي نجمع رقم جاي من المستخدم كنص مع رقم تاني؟",
+          "concepts": ["int()", "float()", "str()", "TypeError"],
+          "challengeIdea": "حل مشكلة TypeError بتحويل الأنواع",
+          "status": "available"
+        },
+        {
+          "id": "2.5",
+          "order": 5,
+          "title": "الكلام مع المستخدم",
+          "storyHook": "بناء بوت ترحيب بيسأل الطالب عن اسمه وسنه ويرد عليه.",
+          "concepts": ["input()", "str", "int(input())"],
+          "challengeIdea": "استقبال الاسم والعمر وحساب سنة التخرج التقريبية",
+          "status": "available"
+        },
+        {
+          "id": "2.6",
+          "order": 6,
+          "title": "السحر مع f-strings",
+          "storyHook": "طباعة تاج سعر وإجمالي فاتورة من غير وجع دماغ الزائد.",
+          "concepts": ["f-strings", "expressions", ":.2f"],
+          "challengeIdea": "بناء سطر فاتورة منسق برقمين عشريين",
+          "status": "available"
+        },
+        {
+          "id": "2.7",
+          "order": 7,
+          "title": "مشروع مصغر: حاسبة البقشيش والمعدل التراكمي",
+          "storyHook": "تطبيق عملي بيحسب الفاتورة مع الخدمة والمعدل التراكمي GPA.",
+          "concepts": ["input()", "float()", "f-strings", "arithmetic"],
+          "challengeIdea": "حاسبة تفاعلية تستقبل المدخلات وتطبع النتيجة منسقة",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "titleAr": "القرارات",
+      "titleEn": "Operators & Conditions",
+      "description": "العمليات الحسابية، المقارنات، جمل الشرط if/elif/else، البوابات المنطقية، والـ Truthiness.",
+      "badgeId": "level_3",
+      "badgeTitle": "صانع القرارات",
+      "status": "available",
+      "lessons": [
+        {
+          "id": "3.1",
+          "order": 1,
+          "title": "العمليات الحسابية الكاملة",
+          "storyHook": "قسمة فاتورة القهوة وحساب الفكة الباقية.",
+          "concepts": ["+", "-", "*", "/", "//", "%", "**"],
+          "challengeIdea": "توزيع مبلغ وحساب الباقي باستخدام // و %",
+          "status": "available"
+        },
+        {
+          "id": "3.2",
+          "order": 2,
+          "title": "المقارنات وفخ = و ==",
+          "storyHook": "كوكو لخبط بين التخصيص = والمقارنة ==.",
+          "concepts": ["==", "!=", ">", "<", ">=", "<=", "bool"],
+          "challengeIdea": "إصلاح خطأ الخلط بين = و ==",
+          "status": "available"
+        },
+        {
+          "id": "3.3",
+          "order": 3,
+          "title": "لو حصل كذا: if و else",
+          "storyHook": "نظام فحص كلمة المرور للدخول لمعمل الجامعة.",
+          "concepts": ["if", "else", "indentation", ":"],
+          "challengeIdea": "كتابة فحص صلاحية دخول بكلمة سر",
+          "status": "available"
+        },
+        {
+          "id": "3.4",
+          "order": 4,
+          "title": "سلسلة الاحتمالات: elif",
+          "storyHook": "توزيع التقديرات الجامعية A / B / C / D / F.",
+          "concepts": ["elif", "order of conditions"],
+          "challengeIdea": "مصنّف تقديرات يطبع التقدير حسب الدرجة",
+          "status": "available"
+        },
+        {
+          "id": "3.5",
+          "order": 5,
+          "title": "شروط مركبة: and و or و not",
+          "storyHook": "تسعير تذكرة المترو بخصم الطلاب والسن.",
+          "concepts": ["and", "or", "not", "compound conditions"],
+          "challengeIdea": "حساب سعر التذكرة حسب العمر وحالة الطالب",
+          "status": "available"
+        },
+        {
+          "id": "3.6",
+          "order": 6,
+          "title": "مفاجأة الإدخال الفاضي: Truthiness",
+          "storyHook": "المستخدم ضغط Enter من غير ما يكتب اسمه!",
+          "concepts": ["truthy", "falsy", "nested if"],
+          "challengeIdea": "التحقق من إن الاسم غير فارغ قبل الترحيب",
+          "status": "available"
+        },
+        {
+          "id": "3.7",
+          "order": 7,
+          "title": "مشروع مصغر: لعبة تلميحات تخمين الرقم",
+          "storyHook": "تخمين رقم سري ثابت مع تلميحات أكبر أو أصغر.",
+          "concepts": ["if/elif/else", "int(input())", "comparisons"],
+          "challengeIdea": "مقارنة تخمين المستخدم برقم سري وتوجيهه",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "titleAr": "التكرار",
+      "titleEn": "Loops",
+      "description": "تكرار الأوامر بذكاء باستخدام for و range و while والتحكم بـ break و continue.",
+      "badgeId": "level_4",
+      "badgeTitle": "ماستر التكرار",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "4.1", "order": 1, "title": "حلقة for و range", "storyHook": "عد تنازلي لإطلاق صاروخ التجارب.", "concepts": ["for", "range"], "challengeIdea": "عد تنازلي من 5 إلى 1 ثم انطلاق", "status": "coming_soon" },
+        { "id": "4.2", "order": 2, "title": "الخطوات والعكس", "storyHook": "طباعة جدول الضرب بالخطوات.", "concepts": ["range(start, stop, step)"], "challengeIdea": "طابع جدول ضرب لأي رقم", "status": "coming_soon" },
+        { "id": "4.3", "order": 3, "title": "حلقة while وخطر اللانهائية", "storyHook": "إعادة محاولة كلمة المرور لحد ما تظبط.", "concepts": ["while", "infinite loop"], "challengeIdea": "منطق إعادة المحاولة بعدد محدد", "status": "coming_soon" },
+        { "id": "4.4", "order": 4, "title": "break و continue", "storyHook": "إيجاد أول رقم زوجي في قائمة.", "concepts": ["break", "continue"], "challengeIdea": "حلقة بحث تتوقف عند أول تطابق", "status": "coming_soon" },
+        { "id": "4.5", "order": 5, "title": "الحلقات المتداخلة", "storyHook": "رسم مثلث نجوم في التيرمينال.", "concepts": ["nested loops"], "challengeIdea": "طباعة نمط نجوم متزايد", "status": "coming_soon" },
+        { "id": "4.6", "order": 6, "title": "المجمّع والعداد", "storyHook": "حساب متوسط درجات الطلبة.", "concepts": ["accumulator", "counter"], "challengeIdea": "حاسبة المتوسط الحسابي", "status": "coming_soon" },
+        { "id": "4.7", "order": 7, "title": "مشروع مصغر: لعبة تخمين الرقم الكاملة", "storyHook": "لعبة تخمين متكاملة بعدة محاولات.", "concepts": ["while", "break", "if/elif"], "challengeIdea": "لعبة تخمين تفاعلية بعداد محاولات", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 5,
+      "titleAr": "النصوص",
+      "titleEn": "Strings",
+      "description": "التعامل الاحترافي مع النصوص: الفهرسة، التقطيع، الدوال النصية، والتنسيق.",
+      "badgeId": "level_5",
+      "badgeTitle": "ساحر النصوص",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "5.1", "order": 1, "title": "الفهرسة والتقطيع", "storyHook": "استخراج بيانات من رقم جامعي.", "concepts": ["indexing", "slicing"], "challengeIdea": "استخراج الكلية والسنة من الكود", "status": "coming_soon" },
+        { "id": "5.2", "order": 2, "title": "ثبات النصوص وتنظيفها", "storyHook": "تنظيف إدخال مستخدم مليان مسافات وحروف عشوائية.", "concepts": ["immutability", "upper", "lower", "strip"], "challengeIdea": "توحيد تنسيق الإدخال", "status": "coming_soon" },
+        { "id": "5.3", "order": 3, "title": "البحث والاستبدال والتقسيم", "storyHook": "تفكيك سطر بيانات CSV.", "concepts": ["find", "replace", "split", "join"], "challengeIdea": "تحليل سجل مفصول بفواصل", "status": "coming_soon" },
+        { "id": "5.4", "order": 4, "title": "التكرار على الحروف", "storyHook": "عد حروف العلة في جملة.", "concepts": ["in", "string iteration"], "challengeIdea": "عداد حروف العلة", "status": "coming_soon" },
+        { "id": "5.5", "order": 5, "title": "تنسيق الجداول المتقدم", "storyHook": "محاذاة أعمدة جدول درجات.", "concepts": ["format specs", "ljust", "rjust"], "challengeIdea": "طباعة جدول منسق المحاذاة", "status": "coming_soon" },
+        { "id": "5.6", "order": 6, "title": "مشروع مصغر: فاحص Palindrome وعداد الكلمات", "storyHook": "فحص الكلمات المتناظرة وعد الكلمات.", "concepts": ["slicing", "split", "lower"], "challengeIdea": "أداة تحليل نصي مصغرة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 6,
+      "titleAr": "القوائم",
+      "titleEn": "Lists & Tuples",
+      "description": "تخزين المجموعات المرتبة، التعديل، الفرز، فخ النسخ المرجعي، الـ Tuples، والقوائم ثنائية الأبعاد.",
+      "badgeId": "level_6",
+      "badgeTitle": "مهندس القوائم",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "6.1", "order": 1, "title": "أساسيات القوائم", "storyHook": "قائمة مشتريات الكافتيريا.", "concepts": ["list", "index", "len"], "challengeIdea": "قراءة عناصر محددة من القائمة", "status": "coming_soon" },
+        { "id": "6.2", "order": 2, "title": "الإضافة والحذف", "storyHook": "تطبيق مهام يومية للجامعة.", "concepts": ["append", "insert", "remove", "pop"], "challengeIdea": "مدير مهام To-Do", "status": "coming_soon" },
+        { "id": "6.3", "order": 3, "title": "التقطيع وفخ النسخ", "storyHook": "مشكلة تعديل قائمة بالخطأ أثر على الأصلية.", "concepts": ["slicing", "copy", "references"], "challengeIdea": "إصلاح خطأ القائمة المشتركة", "status": "coming_soon" },
+        { "id": "6.4", "order": 4, "title": "المرور على القوائم", "storyHook": "تصحيح درجات كل الطلاب.", "concepts": ["for", "enumerate"], "challengeIdea": "طباعة قائمة مرقمة", "status": "coming_soon" },
+        { "id": "6.5", "order": 5, "title": "الفرز والإحصائيات", "storyHook": "معرفة أعلى وأقل درجة.", "concepts": ["sort", "sorted", "min", "max", "sum"], "challengeIdea": "حاسبة إحصائيات الدرجات", "status": "coming_soon" },
+        { "id": "6.6", "order": 6, "title": "Tuples وفك التعبئة", "storyHook": "إحداثيات الخريطة الثابتة.", "concepts": ["tuple", "unpacking"], "challengeIdea": "تبديل وفك قيم tuple", "status": "coming_soon" },
+        { "id": "6.7", "order": 7, "title": "القوائم ثنائية الأبعاد", "storyHook": "طباعة رقعة لعبة X-O.", "concepts": ["2D lists", "nested loops"], "challengeIdea": "طباعة لوحة شبكة", "status": "coming_soon" },
+        { "id": "6.8", "order": 8, "title": "مشروع مصغر: مدير درجات الطلاب", "storyHook": "نظام مصغر لإدارة وتحليل الدرجات.", "concepts": ["lists", "loops", "stats"], "challengeIdea": "إدارة وعرض ملخص الدرجات", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 7,
+      "titleAr": "القواميس والمجموعات",
+      "titleEn": "Dictionaries & Sets",
+      "description": "الربط بالمفتاح والقيمة، الحماية من KeyError، البيانات المتداخلة، والمجموعات الفريدة.",
+      "badgeId": "level_7",
+      "badgeTitle": "حكيم البيانات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "7.1", "order": 1, "title": "أساسيات القاموس", "storyHook": "دفتر أرقام التليفون.", "concepts": ["dict", "key/value"], "challengeIdea": "بناء دليل أرقام", "status": "coming_soon" },
+        { "id": "7.2", "order": 2, "title": "البحث الآمن", "storyHook": "انهيار البرنامج بسبب KeyError.", "concepts": ["get", "in", "update", "del"], "challengeIdea": "بحث آمن بقيمة افتراضية", "status": "coming_soon" },
+        { "id": "7.3", "order": 3, "title": "التكرار على القواميس", "storyHook": "جرد مخزن اللاب.", "concepts": ["items", "keys", "values"], "challengeIdea": "تقرير جرد المخزون", "status": "coming_soon" },
+        { "id": "7.4", "order": 4, "title": "البيانات المتداخلة", "storyHook": "قاعدة بيانات طلاب الكلية.", "concepts": ["nested dicts", "list of dicts"], "challengeIdea": "الاستعلام عن سجلات الطلاب", "status": "coming_soon" },
+        { "id": "7.5", "order": 5, "title": "المجموعات Sets", "storyHook": "إزالة الأسماء المكررة من كشف الحضور.", "concepts": ["set", "union", "intersection", "difference"], "challengeIdea": "إيجاد العناصر المشتركة", "status": "coming_soon" },
+        { "id": "7.6", "order": 6, "title": "اختيار الهيكل المناسب", "storyHook": "مقارنة list و tuple و dict و set.", "concepts": ["data structure choice"], "challengeIdea": "اختيار الهيكل الأمثل لسيناريوهات واقعية", "status": "coming_soon" },
+        { "id": "7.7", "order": 7, "title": "مشروع مصغر: عداد تكرار الكلمات", "storyHook": "تحليل نص وحساب تكرار كل كلمة.", "concepts": ["dict", "split", "get"], "challengeIdea": "عداد كلمات احترافي", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 8,
+      "titleAr": "الدوال",
+      "titleEn": "Functions",
+      "description": "تنظيم الكود في دوال قابلة لإعادة الاستخدام، الفرق بين print و return، النطاق، والدوال الذاتية.",
+      "badgeId": "level_8",
+      "badgeTitle": "معماري الدوال",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "8.1", "order": 1, "title": "لماذا نحتاج الدوال؟", "storyHook": "كود متكرر في كل حتة وصعب تعديله.", "concepts": ["def", "calling"], "challengeIdea": "إعادة هيكلة كود مكرر لدالة", "status": "coming_soon" },
+        { "id": "8.2", "order": 2, "title": "المعاملات و return", "storyHook": "كوكو لخبط بين print و return.", "concepts": ["parameters", "return"], "challengeIdea": "إصلاح دالة بترجع None", "status": "coming_soon" },
+        { "id": "8.3", "order": 3, "title": "القيم الافتراضية والأسماء", "storyHook": "رسالة ترحيب مرنة بأكثر من لغة.", "concepts": ["default args", "kwargs"], "challengeIdea": "دالة قابلة للتخصيص", "status": "coming_soon" },
+        { "id": "8.4", "order": 4, "title": "نطاق المتغيرات Scope", "storyHook": "المتغير اللي اختفى بره الدالة!", "concepts": ["local", "global"], "challengeIdea": "إصلاح خطأ نطاق متغير", "status": "coming_soon" },
+        { "id": "8.5", "order": 5, "title": "*args و **kwargs", "storyHook": "آلة حاسبة بتجمع أي عدد من الأرقام.", "concepts": ["*args", "**kwargs"], "challengeIdea": "دالة جمع مرنة", "status": "coming_soon" },
+        { "id": "8.6", "order": 6, "title": "أدوات البرمجة الدالية", "storyHook": "ترتيب بيانات طلاب حسب الدرجة.", "concepts": ["lambda", "map", "filter", "sorted(key=)"], "challengeIdea": "فرز سجلات بمعيار مخصص", "status": "coming_soon" },
+        { "id": "8.7", "order": 7, "title": "الاستدعاء الذاتي Recursion", "storyHook": "حساب المضروب والعد التنازلي.", "concepts": ["recursion", "base case"], "challengeIdea": "دالة factorial ذكية", "status": "coming_soon" },
+        { "id": "8.8", "order": 8, "title": "مشروع مصغر: مكتبة أدوات صغيرة", "storyHook": "مجموعة دوال مساعدة نظيفة.", "concepts": ["functions", "return", "args"], "challengeIdea": "بناء مجموعة دوال متكاملة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 9,
+      "titleAr": "الأخطاء والملفات",
+      "titleEn": "Errors, Files & Modules",
+      "description": "حماية البرنامج من الانهيار بـ try/except، القراءة والكتابة في الملفات، JSON، وبناء الوحدات.",
+      "badgeId": "level_9",
+      "badgeTitle": "حارس الملفات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "9.1", "order": 1, "title": "الاستثناءات try / except", "storyHook": "قسمة على صفر وقفت البرنامج كله.", "concepts": ["try", "except"], "challengeIdea": "حماية عملية قسمة", "status": "coming_soon" },
+        { "id": "9.2", "order": 2, "title": "التعامل الاحترافي مع الأخطاء", "storyHook": "تأمين دالة إدخال أرقام.", "concepts": ["specific exceptions", "else", "finally", "raise"], "challengeIdea": "دالة تحقق متينة", "status": "coming_soon" },
+        { "id": "9.3", "order": 3, "title": "قراءة الملفات", "storyHook": "قراءة سجل زوار المعمل.", "concepts": ["open", "with", "read"], "challengeIdea": "عد السطور والكلمات في ملف", "status": "coming_soon" },
+        { "id": "9.4", "order": 4, "title": "كتابة الملفات", "storyHook": "حفظ ملاحظات الطالب في ملف.", "concepts": ["write", "append"], "challengeIdea": "تطبيق تدوين ملاحظات", "status": "coming_soon" },
+        { "id": "9.5", "order": 5, "title": "تخزين JSON", "storyHook": "حفظ حالة التطبيق وإعادة تحميلها.", "concepts": ["json.load", "json.dump"], "challengeIdea": "حفظ واسترجاع بيانات JSON", "status": "coming_soon" },
+        { "id": "9.6", "order": 6, "title": "المكتبات القياسية", "storyHook": "استخدام العشوائية والتواريخ والرياضيات.", "concepts": ["import", "math", "random", "datetime"], "challengeIdea": "أدوات صغيرة بالمكتبات", "status": "coming_soon" },
+        { "id": "9.7", "order": 7, "title": "بناء Module خاص بك", "storyHook": "تقسيم المشروع لأكثر من ملف.", "concepts": ["modules", "import"], "challengeIdea": "نقل دوال لوحدة مستقلة", "status": "coming_soon" },
+        { "id": "9.8", "order": 8, "title": "مشروع مصغر: متتبع المصروفات بالملفات", "storyHook": "حفظ المصروفات في نظام ملفات Pyodide الافتراضي.", "concepts": ["files", "json", "exceptions"], "challengeIdea": "متتبع مصروفات متكامل", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 10,
+      "titleAr": "البرمجة الكائنية",
+      "titleEn": "Object-Oriented Programming",
+      "description": "التفكير بالكائنات والفئات، البناء والتغليف، الوراثة وتعدد الأشكال في مشاريع حقيقية.",
+      "badgeId": "level_10",
+      "badgeTitle": "مصمم الكائنات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "10.1", "order": 1, "title": "لماذا الفئات Classes؟", "storyHook": "تمثيل سيارة حقيقية بالكود.", "concepts": ["class", "object"], "challengeIdea": "نمذجة فئة Car", "status": "coming_soon" },
+        { "id": "10.2", "order": 2, "title": "المُنشئ __init__", "storyHook": "كل كائن يبدأ ببياناته الخاصة.", "concepts": ["__init__", "attributes"], "challengeIdea": "فئة Student", "status": "coming_soon" },
+        { "id": "10.3", "order": 3, "title": "الدوال الداخلية و self", "storyHook": "إضافة سلوك وأفعال للكائن.", "concepts": ["methods", "self"], "challengeIdea": "تحديث حالة الكائن بدواله", "status": "coming_soon" },
+        { "id": "10.4", "order": 4, "title": "الدوال السحرية Dunder", "storyHook": "طباعة الكائن بشكل مقروء.", "concepts": ["__str__", "__repr__", "__eq__"], "challengeIdea": "تنسيق طباعة ومقارنة كائنين", "status": "coming_soon" },
+        { "id": "10.5", "order": 5, "title": "التغليف والحماية", "storyHook": "حماية رصيد البنك من التعديل المباشر.", "concepts": ["encapsulation", "properties"], "challengeIdea": "فئة BankAccount آمنة", "status": "coming_soon" },
+        { "id": "10.6", "order": 6, "title": "الوراثة Inheritance", "storyHook": "حساب توفير يرث من الحساب الأساسي.", "concepts": ["inheritance", "super()"], "challengeIdea": "بناء SavingsAccount", "status": "coming_soon" },
+        { "id": "10.7", "order": 7, "title": "تعدد الأشكال والتركيب", "storyHook": "أشكال هندسية مختلفة تحسب مساحتها بنفس النداء.", "concepts": ["polymorphism", "composition"], "challengeIdea": "حاسبة مساحات الأشكال", "status": "coming_soon" },
+        { "id": "10.8", "order": 8, "title": "مشروع مصغر: نظام حسابات بنكية", "storyHook": "نظام بنكي متكامل بـ OOP.", "concepts": ["OOP", "inheritance", "encapsulation"], "challengeIdea": "إدارة حسابات وعمليات إيداع وسحب", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 11,
+      "titleAr": "بايثون باحتراف",
+      "titleEn": "Pythonic Mastery",
+      "description": "كتابة بايثون أنيقة وعالية الأداء: Comprehensions، المولدات، Decorators، والاختبارات.",
+      "badgeId": "level_11",
+      "badgeTitle": "محترف بايثون",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "11.1", "order": 1, "title": "Comprehensions المختصرة", "storyHook": "اختصار حلقات طويلة في سطر واحد أنيق.", "concepts": ["list/dict/set comprehension"], "challengeIdea": "تحويل حلقات إلى comprehensions", "status": "coming_soon" },
+        { "id": "11.2", "order": 2, "title": "المولدات Generators", "storyHook": "معالجة بيانات ضخمة بذاكرة صغيرة.", "concepts": ["yield", "generator expressions"], "challengeIdea": "متتالية كسولة بـ yield", "status": "coming_soon" },
+        { "id": "11.3", "order": 3, "title": "المُزخرفات Decorators", "storyHook": "قياس زمن تنفيذ أي دالة تلقائياً.", "concepts": ["decorators", "wrappers"], "challengeIdea": "بناء timer decorator", "status": "coming_soon" },
+        { "id": "11.4", "order": 4, "title": "مديرو السياق Context Managers", "storyHook": "ضمان إغلاق الموارد دائماً.", "concepts": ["with", "__enter__", "__exit__"], "challengeIdea": "مدير سياق مخصص", "status": "coming_soon" },
+        { "id": "11.5", "order": 5, "title": "تلميحات الأنواع والتوثيق", "storyHook": "كود يشرح نفسه لزملائك.", "concepts": ["type hints", "docstrings"], "challengeIdea": "توثيق وتوصيف دوال", "status": "coming_soon" },
+        { "id": "11.6", "order": 6, "title": "أساسيات الاختبار Testing", "storyHook": "إثبات إن الكود شغال بدون تخمين.", "concepts": ["assert", "unit tests"], "challengeIdea": "كتابة اختبارات لدوالك", "status": "coming_soon" },
+        { "id": "11.7", "order": 7, "title": "الكود النظيف PEP 8", "storyHook": "مراجعة مشروع كوكو الملخبط.", "concepts": ["PEP 8", "refactoring"], "challengeIdea": "تحدي إعادة هيكلة", "status": "coming_soon" },
+        { "id": "11.8", "order": 8, "title": "استراتيجيات تصحيح الأخطاء", "storyHook": "صيد خطأ غامض لا يظهر بوضوح.", "concepts": ["debugging", "bisecting", "tracebacks"], "challengeIdea": "اصطياد الخطأ الخفي", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 12,
+      "titleAr": "مشاريع التخرج",
+      "titleEn": "Capstone Projects",
+      "description": "ثلاثة مشاريع تخرج حقيقية وامتحان نهائي شامل يختتم بالشهادة المعتمدة من حكاية كود.",
+      "badgeId": "graduate",
+      "badgeTitle": "خريج حكاية كود",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "12.1", "order": 1, "title": "المشروع الأول: محرك مغامرات نصية", "storyHook": "لعبة اختيارات تفاعلية كاملة.", "concepts": ["functions", "dicts", "loops"], "challengeIdea": "بناء محرك القصة التفاعلي", "status": "coming_soon" },
+        { "id": "12.2", "order": 2, "title": "المشروع الثاني: دفتر جهات اتصال بـ OOP", "storyHook": "دمج الفئات مع حفظ الملفات.", "concepts": ["OOP", "files", "JSON"], "challengeIdea": "تطبيق جهات اتصال متكامل", "status": "coming_soon" },
+        { "id": "12.3", "order": 3, "title": "المشروع الثالث: محلل بيانات CSV", "storyHook": "تحليل بيانات جامعية واستخراج تقارير.", "concepts": ["strings", "comprehensions", "dicts"], "challengeIdea": "محلل بيانات في الذاكرة", "status": "coming_soon" },
+        { "id": "12.4", "order": 4, "title": "الامتحان النهائي والشهادة", "storyHook": "20 سؤالاً شاملاً وشهادة تخرج باسمك.", "concepts": ["cumulative python"], "challengeIdea": "اجتياز الامتحان وإصدار الشهادة", "status": "coming_soon" }
+      ]
+    }
+  ]
+}

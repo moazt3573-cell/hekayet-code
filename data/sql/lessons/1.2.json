@@ -1,0 +1,65 @@
+{
+  "id": "1.2",
+  "language": "sql",
+  "level": 1,
+  "order": 2,
+  "title": "التصفية الدقيقة بـ WHERE",
+  "estMinutes": 6,
+  "concepts": ["WHERE", "=", ">", "AND"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "الجدول فيه آلاف الطلاب، وأنا عايز طلاب قسم ICT اللي معدلهم التراكمي فوق 3.5 بس!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "بنضيف جملة WHERE بعد FROM! وخلي بالك في SQL المساواة علامة واحدة = (مش ==)، والنصوص دايماً بين علامتي تنصيص مفردة 'ICT'. وكمان تقدر تربط شرطين بـ AND.",
+      "codeSnippet": "SELECT name, gpa FROM students\nWHERE dept = 'ICT' AND gpa >= 3.5;"
+    },
+    {
+      "type": "mcq",
+      "question": "أي علامة تنصيص تُستخدم للنصوص في استعلامات SQL القياسية؟",
+      "options": ["علامات مفردة 'text'", "أقواس مربعة [text]", "علامات تعجب !text!", "بدون علامات"],
+      "correctIndex": 0,
+      "explanation": "النصوص (Strings) في SQL تُكتب بين علامتي تنصيص مفردة 'ICT'."
+    },
+    {
+      "type": "code_challenge",
+      "title": "تصفية حسب القسم والمعدل",
+      "prompt": "استخرج name و gpa من جدول students للطلاب الذين قسمهم dept = 'ICT' ومعدلهم gpa > 3.5.",
+      "starterCode": "SELECT name, gpa FROM students\n-- أضف شرط WHERE هنا\n",
+      "solutionCode": "SELECT name, gpa FROM students WHERE dept = 'ICT' AND gpa > 3.5;",
+      "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, gpa REAL); INSERT INTO students VALUES (1, 'Omar', 'ICT', 3.7), (2, 'Salma', 'Mechatronics', 3.9), (3, 'Youssef', 'ICT', 3.4), (4, 'Nour', 'ICT', 3.8);",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["name", "gpa"],
+            "expectedRows": [
+              ["Omar", 3.7],
+              ["Nour", 3.8]
+            ],
+            "orderSensitive": false,
+            "description": "طلاب ICT بمعدل أكبر من 3.5"
+          }
+        }
+      ],
+      "hints": [
+        "استخدم WHERE dept = 'ICT'",
+        "اربط الشرط الثاني بـ AND gpa > 3.5",
+        "SELECT name, gpa FROM students WHERE dept = 'ICT' AND gpa > 3.5;"
+      ],
+      "successMsgs": [
+        "كوكو: تمام! طلع لنا عمر ونور بس لأن معدلهم فوق 3.5 وفي قسم ICT!",
+        "الأستاذ سراج: ممتاز، التصفية بـ WHERE بتوفر وقت ومجهود رهيب."
+      ],
+      "failMsgs": [
+        "كوكو: راجع الشرطين: dept = 'ICT' و gpa > 3.5 (أكبر من وليس يساوي).",
+        "الأستاذ سراج: تأكد من علامات التنصيص المفردة حول 'ICT'."
+      ]
+    }
+  ]
+}

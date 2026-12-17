@@ -1,0 +1,77 @@
+{
+  "id": "1.1",
+  "language": "cpp",
+  "level": 1,
+  "order": 1,
+  "title": "أول برنامج C++",
+  "estMinutes": 6,
+  "concepts": ["main()", "cout", "iostream"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "أهلاً يا أستاذ سراج! سمعت إن لغة C++ هي ملكة السرعة في المسابقات وبرمجة الأنظمة المدمجة. ممكن أبدأ أتعرف على شكلها من دلوقتي؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "أهلاً بيك يا كوكو! أكيد، تقدر تستكشف الحكاية وتقرأ شكل الكود خطوة بخطوة. في C++ كل برنامج بيبدأ من دالة اسمها main()، وعشان نطبع على الشاشة بنستدعي مكتبة <iostream> ونستخدم std::cout."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "شوف شكل أول برنامج C++ مرتب وسريع إزاي:",
+      "codeSnippet": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello C++!\" << std::endl;\n    return 0;\n}"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يعني علامة << بتوجه الكلام ناحية cout عشان يظهر على الشاشة، والسطر لازم ينتهي بفاصلة منقوطة ; صح؟"
+    },
+    {
+      "type": "mcq",
+      "question": "من أين يبدأ تنفيذ أي برنامج بلغة C++؟",
+      "options": [
+        "من السطر الأول في الملف مباشرة بدون دالة",
+        "من دالة main()",
+        "من مكتبة <iostream> نفسها"
+      ],
+      "correctIndex": 1,
+      "explanation": "أحسنت! المترجم (Compiler) يبدأ تنفيذ البرنامج دائماً من نقطة الدخول int main()."
+    },
+    {
+      "type": "code_challenge",
+      "title": "معاينة محرر C++",
+      "prompt": "راجع شكل كود الطباعة في محرر C++ — سيتم تفعيل التشغيل والتصحيح الفوري لـ C++ قريباً في الخطة المدفوعة.",
+      "starterCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello C++!\" << endl;\n    return 0;\n}\n",
+      "solutionCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello C++!\" << endl;\n    return 0;\n}\n",
+      "tests": [
+        {
+          "expectedStdout": "Hello C++!",
+          "description": "معاينة طباعة رسالة الترحيب"
+        }
+      ],
+      "hints": [
+        "ابدأ بتضمين #include <iostream>.",
+        "اكتب جملة الطباعة داخل int main().",
+        "لا تنسَ الفاصلة المنقوطة ; في نهاية السطر."
+      ],
+      "successMsgs": [
+        "الأستاذ سراج: ممتاز! كده عرفت البنية الأساسية لأول برنامج C++."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: راجع الفاصلة المنقوطة ; وعلامات << بعد cout."
+      ]
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "celebrating",
+      "text": "ممتاز يا كوكو! انتهت معاينة الدرس الأول لـ C++. اضغط «أعلمني عند التوفر» عشان يوصلك تنبيه أول ما يتفعل محرك التشغيل السحابي!"
+    }
+  ]
+}

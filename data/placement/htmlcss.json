@@ -1,0 +1,191 @@
+{
+  "language": "htmlcss",
+  "maxLevel": 6,
+  "questions": [
+    {
+      "id": "hc_p_1",
+      "level": 1,
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "prompt": "أي وسم HTML يمثل العنوان الرئيسي الأكبر في الصفحة؟",
+      "options": ["<h6>", "<header>", "<h1>", "<title>"],
+      "correctIndex": 2,
+      "explanation": "وسم <h1> يمثل العنوان الرئيسي الأعلى أهمية في محتوى الصفحة."
+    },
+    {
+      "id": "hc_p_2",
+      "level": 1,
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "prompt": "ما الخاصية الضرورية داخل وسم <img> لوصف الصورة للقارئات الصوتية وإذا لم تُحمّل؟",
+      "options": ["src", "alt", "title", "href"],
+      "correctIndex": 1,
+      "explanation": "الخاصية alt تصف الصورة للإتاحة (accessibility) وتظهر إذا فشل التحميل."
+    },
+    {
+      "id": "hc_p_3",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "في CSS Box Model، ما الترتيب الصحيح من الداخل للخارج؟",
+      "options": [
+        "Margin -> Border -> Padding -> Content",
+        "Content -> Padding -> Border -> Margin",
+        "Content -> Margin -> Border -> Padding",
+        "Border -> Content -> Padding -> Margin"
+      ],
+      "correctIndex": 1,
+      "explanation": "المحتوى في المركز، يليه padding ثم border وأخيراً margin من الخارج."
+    },
+    {
+      "id": "hc_p_4",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "أي محدد CSS يستهدف عنصراً يحمل id=\"hero\"؟",
+      "options": [".hero", "#hero", "hero", "*hero"],
+      "correctIndex": 1,
+      "explanation": "الرمز # يستهدف id بينما النقطة . تستهدف class."
+    },
+    {
+      "id": "hc_p_5",
+      "level": 3,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "أي قيمة لـ display تحوّل الحاوية إلى Flexbox؟",
+      "options": ["display: grid;", "display: inline;", "display: flex;", "display: float;"],
+      "correctIndex": 2,
+      "explanation": "display: flex تفعّل تخطيط Flexbox المرن."
+    },
+    {
+      "id": "hc_p_6",
+      "level": 3,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "في Flexbox أفقي (flex-direction: row)، أي خاصية توّسط العناصر عمودياً؟",
+      "options": [
+        "justify-content: center",
+        "align-items: center",
+        "text-align: center",
+        "margin: auto"
+      ],
+      "correctIndex": 1,
+      "explanation": "align-items تتحكم بالمحاذاة على المحور العمودي المتقاطع."
+    },
+    {
+      "id": "hc_p_7",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ما فائدة box-sizing: border-box؛ في CSS؟",
+      "options": [
+        "تخفي الحدود",
+        "تجعل الـ padding و border محسوبين ضمن width/height المحددين",
+        "تضيف ظلاً للصندوق",
+        "توسّط العنصر"
+      ],
+      "correctIndex": 1,
+      "explanation": "border-box تمنع زيادة حجم العنصر الإجمالي عند إضافة padding أو border."
+    },
+    {
+      "id": "hc_p_8",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أي قاعدة CSS Grid تنشئ 3 أعمدة متساوية؟",
+      "options": [
+        "grid-columns: 3;",
+        "grid-template-columns: repeat(3, 1fr);",
+        "flex-wrap: 3;",
+        "grid-auto: 3;"
+      ],
+      "correctIndex": 1,
+      "explanation": "repeat(3, 1fr) تقسم المساحة لثلاثة أعمدة متساوية."
+    },
+    {
+      "id": "hc_p_9",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ما أفضل عنصر HTML دلالي (Semantic) لقائمة روابط التنقل الرئيسية؟",
+      "options": ["<div class=\"nav\">", "<nav>", "<section>", "<aside>"],
+      "correctIndex": 1,
+      "explanation": "<nav> مخصص لقوائم التنقل ويساعد محركات البحث وقارئات الشاشة."
+    },
+    {
+      "id": "hc_p_10",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "كيف نطبق تنسيقاً للشاشات بعرض 640px أو أقل في CSS؟",
+      "options": [
+        "@screen (width < 640px)",
+        "@media (max-width: 640px)",
+        "@responsive 640px",
+        "@viewport (min: 640px)"
+      ],
+      "correctIndex": 1,
+      "explanation": "@media (max-width: 640px) تستهدف الشاشات حتى عرض 640 بكسل."
+    },
+    {
+      "id": "hc_p_11",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أيهما له أولوية Specificity أعلى في CSS؟",
+      "options": ["p { color: red; }", ".card p { color: blue; }", "#main p { color: green; }", "* { color: black; }"],
+      "correctIndex": 2,
+      "explanation": "محدد ID (#main) يملك Specificity أعلى من الـ class والوسم."
+    },
+    {
+      "id": "hc_p_12",
+      "level": 6,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "كيف نعرّف متغير CSS مخصص على مستوى المستند بالكامل؟",
+      "options": [
+        "body { $primary: #22D3EE; }",
+        ":root { --primary: #22D3EE; }",
+        "html { var(primary): #22D3EE; }",
+        "@var primary = #22D3EE;"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُعرّف متغيرات CSS بشرطتين -- داخل :root وتُستخدم عبر var(--primary)."
+    },
+    {
+      "id": "hc_p_13",
+      "level": 6,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أي وحدة قياس CSS تعتمد على حجم خط الجذر (html) وتُفضّل للتصميم المتجاوب؟",
+      "options": ["px", "rem", "pt", "cm"],
+      "correctIndex": 1,
+      "explanation": "rem تعني Root EM وتقيس نسبة لحجم خط العنصر الجذري."
+    },
+    {
+      "id": "hc_p_14",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "أي خاصية تجعل العنصر يلتصق بأعلى الشاشة أثناء التمرير داخل حاويته؟",
+      "options": ["position: static;", "position: sticky; top: 0;", "position: relative;", "float: top;"],
+      "correctIndex": 1,
+      "explanation": "position: sticky مع top: 0 تثبت العنصر عند الوصول لأعلى النافذة."
+    },
+    {
+      "id": "hc_p_15",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "أي وسم يفتح رابطاً في تبويب جديد مع حماية أمان أساسية؟",
+      "options": [
+        "<a href=\"...\" target=\"_blank\" rel=\"noopener noreferrer\">",
+        "<a href=\"...\" open=\"new\">",
+        "<link href=\"...\" tab=\"new\">",
+        "<a src=\"...\" target=\"_top\">"
+      ],
+      "correctIndex": 0,
+      "explanation": "target=\"_blank\" تفتح تبويباً جديداً وrel=\"noopener noreferrer\" تحمي الصفحة."
+    }
+  ]
+}

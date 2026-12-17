@@ -1,0 +1,53 @@
+{
+  "id": "2.2",
+  "language": "javascript",
+  "level": 2,
+  "order": 2,
+  "title": "الحلقات التكرارية for & while",
+  "estMinutes": 6,
+  "concepts": ["for", "while", "accumulator"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "أستاذ سراج، إزاي أعد من 1 لـ 5 في JavaScript من غير range() بتاعة بايثون؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "في JS حلقة for التقليدية بتاخد 3 أجزاء: البداية، الشرط، والزيادة. ده بيديك تحكم كامل في خطوة العداد!",
+      "codeSnippet": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}"
+    },
+    {
+      "type": "predict_output",
+      "code": "let sum = 0;\nfor (let i = 2; i <= 6; i += 2) {\n  sum += i;\n}\nconsole.log(sum);",
+      "expected": "12",
+      "explanation": "الأرقام الزوجية هي 2 + 4 + 6 = 12."
+    },
+    {
+      "type": "code_challenge",
+      "title": "مجموع الأعداد الفردية",
+      "prompt": "استخدم حلقة for لحساب وطباعة مجموع الأعداد الفردية من 1 إلى 9 (1 + 3 + 5 + 7 + 9).",
+      "starterCode": "let sum = 0;\n// اكتب حلقة for هنا\n\nconsole.log(sum);\n",
+      "solutionCode": "let sum = 0;\nfor (let i = 1; i <= 9; i += 2) {\n  sum += i;\n}\nconsole.log(sum);",
+      "tests": [
+        { "expectedStdout": "25", "description": "مجموع 1+3+5+7+9 = 25" }
+      ],
+      "hints": [
+        "ابدأ بـ let i = 1 واستمر طالما i <= 9.",
+        "زود i بمقدار 2 في كل لفة: i += 2.",
+        "جوه الحلقة اكتب sum += i; ثم اطبع sum."
+      ],
+      "successMsgs": [
+        "كوكو: 25 بالتمام والكمال!",
+        "الأستاذ سراج: ممتاز، كده بتتحكم في خطوة العداد بسهولة."
+      ],
+      "failMsgs": [
+        "كوكو: راجع شرط التوقف <= 9 ومقدار الزيادة += 2.",
+        "الأستاذ سراج: تأكد إن sum بتبدأ من 0 والحلقة بتشمل 9."
+      ]
+    }
+  ]
+}

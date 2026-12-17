@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "level": 1,
+      "titleAr": "البداية مع C# و .NET",
+      "titleEn": "C# Hello World & .NET",
+      "description": "تركيب البرنامج الأساسي، Console.WriteLine، والمتغيرات القوية.",
+      "badgeId": "csharp_level_1",
+      "badgeTitle": "بداية C#",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "1.1",
+          "order": 1,
+          "title": "أول برنامج C#",
+          "storyHook": "كيف تفكر منصة .NET من أول سطر؟",
+          "concepts": ["Main()", "Console.WriteLine", "string"],
+          "challengeIdea": "طباعة رسالة ترحيب جامعية",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "titleAr": "الأنواع، var، و String Interpolation",
+      "titleEn": "Types, var & Strings",
+      "description": "int، double، bool، وتنسيق النصوص باستخدام $\"...\".",
+      "badgeId": "csharp_level_2",
+      "badgeTitle": "تنسيق C#",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "2.1",
+          "order": 1,
+          "title": "var وتنسيق النصوص",
+          "storyHook": "توفير الوقت بدون فقدان أمان الأنواع",
+          "concepts": ["var", "interpolation", "int"],
+          "challengeIdea": "بطاقة طالب منسقة",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "titleAr": "الشروط والحلقات و switch الحديثة",
+      "titleEn": "Control Flow & Pattern Matching",
+      "description": "if/else، switch expressions، و foreach.",
+      "badgeId": "csharp_level_3",
+      "badgeTitle": "تدفق C#",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "3.1",
+          "order": 1,
+          "title": "حلقات foreach و switch",
+          "storyHook": "تحليل تقديرات الطلاب بأسلوب C# الحديث",
+          "concepts": ["foreach", "switch", "if"],
+          "challengeIdea": "حاسبة التقدير الجامعي",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "titleAr": "الدوال، List<T>، و Dictionary",
+      "titleEn": "Methods & Generic Collections",
+      "description": "استخدام القوائم والقواميس بأمان تام للأنواع.",
+      "badgeId": "csharp_level_4",
+      "badgeTitle": "مجموعات .NET",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "4.1",
+          "order": 1,
+          "title": "أساسيات List<T> و Dictionary",
+          "storyHook": "فهرسة بيانات المعمل بسرعة فائقة",
+          "concepts": ["List<T>", "Dictionary", "Methods"],
+          "challengeIdea": "سجل حضور المعمل",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "titleAr": "البرمجة الكائنية OOP والخصائص Properties",
+      "titleEn": "OOP, Classes & Properties",
+      "description": "بناء Classes، get/set properties، و Records.",
+      "badgeId": "csharp_level_5",
+      "badgeTitle": "مهندس الكائنات C#",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "5.1",
+          "order": 1,
+          "title": "Properties و Records",
+          "storyHook": "كتابة كلاسات أنيقة في سطور قليلة",
+          "concepts": ["class", "property", "record"],
+          "challengeIdea": "تمثيل كورس جامعي",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "titleAr": "الواجهات Interfaces و LINQ",
+      "titleEn": "Interfaces & LINQ Queries",
+      "description": "استعلام البيانات داخل المصفوفات باستخدام Where و Select.",
+      "badgeId": "csharp_level_6",
+      "badgeTitle": "ساحر LINQ",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "6.1",
+          "order": 1,
+          "title": "قوة LINQ في C#",
+          "storyHook": "استعلامات تشبه SQL داخل كود C#",
+          "concepts": ["Where", "Select", "OrderBy"],
+          "challengeIdea": "تصفية أوائل الدفعة",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "titleAr": "البرمجة غير المتزامنة async / await",
+      "titleEn": "Async / Await & Tasks",
+      "description": "كتابة كود متزامن نظيف لطلبات الشبكة والملفات.",
+      "badgeId": "csharp_level_7",
+      "badgeTitle": "خبير Async",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "7.1",
+          "order": 1,
+          "title": "مقدمة إلى Task و async",
+          "storyHook": "تجنب تجميد الواجهة أثناء تحميل البيانات",
+          "concepts": ["Task", "async", "await"],
+          "challengeIdea": "محاكاة جلب بيانات طالب",
+          "status": "coming_soon"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "titleAr": "مشروع C# التطبيقي (.NET API / Game Logic)",
+      "titleEn": "C# Capstone Project",
+      "description": "تصميم نواة نظام إدارة مهام أو محرك ألعاب مبسط.",
+      "badgeId": "csharp_level_8",
+      "badgeTitle": "مهندس C#",
+      "status": "coming_soon",
+      "lessons": [
+        {
+          "id": "8.1",
+          "order": 1,
+          "title": "نظام إدارة المشاريع الطلابية",
+          "storyHook": "دمج OOP و LINQ و Async في تطبيق متكامل",
+          "concepts": ["OOP", "LINQ", "Architecture"],
+          "challengeIdea": "نواة إدارة الفرق",
+          "status": "coming_soon"
+        }
+      ]
+    }
+  ]
+}

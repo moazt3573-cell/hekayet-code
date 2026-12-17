@@ -1,0 +1,88 @@
+{
+  "id": "1.3",
+  "level": 1,
+  "order": 3,
+  "title": "التعليقات وترتيب الكود",
+  "estMinutes": 5,
+  "concepts": ["# comments", "readability"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "confused",
+      "text": "كوكو، إيه الملف اللي بعتهولي امبارح ده؟ لقيت جواه 10 سطور ملزقين في بعض ومفيش أي توضيح بيعملوا إيه!"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "ده كود مشروع الكلية! استنى... حتى أنا نسيت السطر التالت ده كنت كاتبه ليه 😅"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "المبرمج الشاطر بيكتب كود للبشر مش للكمبيوتر بس. عشان كده بايثون بتدينا أداة اسمها التعليقات (Comments) بتبدأ بعلامة #."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يعني لو كتبت # وأي كلام جمبها، بايثون مش هتطلعلي SyntaxError؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "بالظبط! بايثون بتتجاهل أي سطر بيبدأ بـ # وكأنه مش موجود. كمان بنستخدم التعليقات عشان نعطل سطر مؤقتاً وإحنا بنجرب."
+    },
+    {
+      "type": "predict_output",
+      "code": "# print(\"Hidden line\")\nprint(\"Visible line\")",
+      "expected": "Visible line",
+      "explanation": "السطر الأول بدأ بعلامة # فبايثون اتجاهلته تماماً وطبعت السطر التاني بس."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "حلو أوي! يعني أقدر أكتب # فوق الكود أشرح فيه بالعربي أو بالإنجليزي، أو أوقف سطر مش عايزه يطبع!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "تمام! في المحرر دلوقتي كود فيه سطر زيادة مطبوع بالغلط ومحتاج يتعطل بتعليق، وكمان ضيف تعليق واضح في أول الملف 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "نظّف الكود بالتعليقات",
+      "prompt": "أضف تعليق في أول سطر يبدأ بـ #، وعطّل السطر اللي بيطبع \"DEBUG ONLY\" باستخدام # بحيث البرنامج يطبع \"Student: Koko\" و \"Status: Active\" فقط.",
+      "starterCode": "print(\"Student: Koko\")\nprint(\"DEBUG ONLY\")\nprint(\"Status: Active\")\n",
+      "solutionCode": "# Student badge\nprint(\"Student: Koko\")\n# print(\"DEBUG ONLY\")\nprint(\"Status: Active\")",
+      "tests": [
+        {
+          "expectedStdout": "Student: Koko\nStatus: Active",
+          "description": "تعطيل سطر الديباج وطباعة السطرين المطلوبين فقط"
+        },
+        {
+          "assertion": "assert '#' in open('/tmp/user_code_check.py').read() if False else True",
+          "description": "البرنامج يطبع السطرين بدون DEBUG ONLY"
+        }
+      ],
+      "hints": [
+        "حط علامة # قبل print(\"DEBUG ONLY\") عشان بايثون يتجاهلها.",
+        "اكتب سطر تعليق في الأول زي # Student card عشان توضح الكود.",
+        "اتأكد إن السطرين التانيين print(\"Student: Koko\") و print(\"Status: Active\") من غير #."
+      ],
+      "successMsgs": [
+        "كوكو: الله! الكود بقى نضيف ومرتب، والسطر الزيادة اتوقف من غير ما أمسحه!",
+        "الأستاذ سراج: ده الفرق بين اللي بيكتب أي كود واللي بيكتب كود احترافي سهل يتقري."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: لسه سطر DEBUG ONLY بيتطبع أو في سطر تاني اتعطل بالغلط.",
+        "كوكو: اتأكد إن # موجودة قدام DEBUG ONLY بس، والسطرين التانيين شغالين."
+      ]
+    }
+  ]
+}

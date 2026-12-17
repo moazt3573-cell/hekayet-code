@@ -1,0 +1,48 @@
+{
+  "level": 2,
+  "title": "اختبار المستوى الثاني — CSS والـ Box Model",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "hc_t2_1",
+      "type": "mcq",
+      "question": "أي محدد CSS يستهدف العناصر حسب الـ class؟",
+      "options": ["#name", ".name", "@name", "$name"],
+      "correctIndex": 1,
+      "explanation": "النقطة (.) تستهدف class، بينما (#) يستهدف id."
+    },
+    {
+      "id": "hc_t2_2",
+      "type": "mcq",
+      "question": "أي خاصية تتحكم في المسافة الخارجية حول الصندوق؟",
+      "options": ["padding", "margin", "border-radius", "gap"],
+      "correctIndex": 1,
+      "explanation": "margin تتحكم في الهامش الخارجي بين العنصر والعناصر المجاورة."
+    },
+    {
+      "id": "hc_t2_3",
+      "type": "mcq",
+      "question": "ما الترتيب الصحيح من الأقل إلى الأعلى في الأولوية (Specificity)؟",
+      "options": ["#id < .class < element", "element < .class < #id", ".class < element < #id", "الكل متساوي"],
+      "correctIndex": 1,
+      "explanation": "الوسم أضعف من الكلاس، والكلاس أضعف من المعرّف (#id)."
+    },
+    {
+      "id": "hc_t2_4",
+      "type": "code_challenge",
+      "prompt": "نسّق .banner بـ background-color: #0b1020 و padding: 20px و border-radius: 16px.",
+      "starterCode": "<style>\n  .banner {\n    color: #ffffff;\n  }\n</style>\n<div class=\"banner\">Tech University</div>\n",
+      "solutionCode": "<style>\n  .banner {\n    color: #ffffff;\n    background-color: #0b1020;\n    padding: 20px;\n    border-radius: 16px;\n  }\n</style>\n<div class=\"banner\">Tech University</div>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": ".banner", "exists": true, "styleProp": "background-color", "styleEquals": "#0b1020", "description": "خلفية #0b1020" },
+            { "selector": ".banner", "exists": true, "styleProp": "padding-top", "styleEquals": "20px", "description": "padding 20px" },
+            { "selector": ".banner", "exists": true, "styleProp": "border-top-left-radius", "styleEquals": "16px", "description": "border-radius 16px" }
+          ]
+        }
+      ],
+      "explanation": "أضف background-color: #0b1020; padding: 20px; border-radius: 16px; داخل .banner."
+    }
+  ]
+}

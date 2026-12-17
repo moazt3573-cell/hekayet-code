@@ -1,0 +1,65 @@
+{
+  "id": "1.1",
+  "language": "javascript",
+  "level": 1,
+  "order": 1,
+  "title": "أهلاً بجافاسكريبت",
+  "estMinutes": 5,
+  "concepts": ["console.log", "strings"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يا أستاذ سراج! إحنا خلصنا بايثون ودخلنا على JavaScript! هل لسه بنستخدم print() هنا كمان؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً يا بطل! لا، كل لغة وليها أدواتها. في JavaScript بنطبع في شاشة المطورين (Console) بأمر اسمه console.log() وكمان بنختم السطر بـ ; اختيارية بس مفضلة.",
+      "codeSnippet": "console.log(\"Hello from JS!\");"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يعني بدل print(\"Koko\") أكتب console.log(\"Koko\"); صح؟"
+    },
+    {
+      "type": "mcq",
+      "question": "أي أمر يطبع كلمة Cairo في JavaScript؟",
+      "options": [
+        "print(\"Cairo\")",
+        "console.log(\"Cairo\");",
+        "echo \"Cairo\";",
+        "log.console(\"Cairo\");"
+      ],
+      "correctIndex": 1,
+      "explanation": "أمر console.log() هو المستخدم للطباعة في JavaScript."
+    },
+    {
+      "type": "code_challenge",
+      "title": "أول رسالة JavaScript",
+      "prompt": "استخدم console.log() لطباعة الجملة التالية بالضبط: Welcome to JS",
+      "starterCode": "// اطبع الجملة المطلوبة هنا\nconsole.log(\"\");\n",
+      "solutionCode": "console.log(\"Welcome to JS\");",
+      "tests": [
+        { "expectedStdout": "Welcome to JS", "description": "طباعة Welcome to JS" }
+      ],
+      "hints": [
+        "اكتب النص جوه علامتي التنصيص داخل console.log().",
+        "تأكد من الحروف الكبيرة والصغيرة: Welcome to JS",
+        "console.log(\"Welcome to JS\");"
+      ],
+      "successMsgs": [
+        "كوكو: يا سلام! المحرك شغّل السطر في لحظة!",
+        "الأستاذ سراج: عاش يا بطل، كده بدأت رحلتك في JavaScript صح."
+      ],
+      "failMsgs": [
+        "كوكو: النتيجة مش مطابقة لسه، راجع الحروف جوه console.log()!",
+        "الأستاذ سراج: تأكد إن الجملة مكتوبة بالإنجليزي بالضبط: Welcome to JS"
+      ]
+    }
+  ]
+}

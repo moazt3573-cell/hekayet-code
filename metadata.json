@@ -1,0 +1,6 @@
+{
+  "name": "حكاية كود — Hekayet Code",
+  "description": "منصة عربية تفاعلية لتعلّم بايثون من الصفر للاحتراف بالحكاية والتجربة العملية مع الأستاذ سراج وكوكو.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

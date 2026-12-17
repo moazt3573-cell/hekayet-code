@@ -1,0 +1,34 @@
+{
+  "id": "cs102-oop-ds",
+  "title": "برمجة 2 (OOP + هياكل البيانات الأساسية)",
+  "titleEn": "Programming 2 (OOP & Basic Data Structures) - 14 Weeks",
+  "courseName": "برمجة 2 — البرمجة الكائنية وهياكل البيانات",
+  "courseNameEn": "CS102 — OOP & Data Structures",
+  "language": "python",
+  "description": "خطة 14 أسبوع للانتقال من الأساسيات إلى التفكير الكائني وهياكل البيانات والخوارزميات العملية.",
+  "descriptionEn": "14-week university plan bridging core logic, algorithmic problem solving, OOP design, and basic data structures.",
+  "weeks": [
+    { "week": 1, "title": "مراجعة سريعة للمتغيرات والأنواع", "titleEn": "Review of Variables & Casting", "topics": ["variables", "types", "input"], "lessonIds": ["2.3", "2.5"], "arenaTaskIds": ["py_ar_05"], "lectureNotes": "تمهيد وتنشيط لمهارات الفصل الأول." },
+    { "week": 2, "title": "المنطق الشرطي وحالات الحافة", "titleEn": "Conditional Logic & Edge Cases", "topics": ["if/elif/else", "boolean logic"], "lessonIds": ["3.4", "3.5"], "arenaTaskIds": ["py_ar_10"], "lectureNotes": "التحقق من صحة المدخلات في الأنظمة الواقعية." },
+    { "week": 3, "title": "تجزئة المشكلات وتكرار الخطوات", "titleEn": "Problem Decomposition", "topics": ["algorithms", "decomposition"], "lessonIds": ["3.6"], "arenaTaskIds": ["py_ar_11", "py_ar_12"], "lectureNotes": "تحويل مسألة كلامية إلى خطوات خوارزمية واضحة." },
+    { "week": 4, "title": "أنماط البيانات والتجميع", "titleEn": "Aggregating & Transforming Data", "topics": ["aggregation", "filtering"], "lessonIds": ["3.7"], "arenaTaskIds": ["py_ar_13"], "lectureNotes": "تمثيل قوائم الطلاب وسجلات الدرجات." },
+    { "week": 5, "title": "البحث والترتيب الأساسي", "titleEn": "Basic Search & Sorting", "topics": ["search", "comparisons"], "lessonIds": [], "arenaTaskIds": ["py_ar_14", "py_ar_15"], "lectureNotes": "مقارنة البحث الخطي وأهمية الفرز." },
+    { "week": 6, "title": "القواميس والربط بالمفاتيح", "titleEn": "Key-Value Mapping Concepts", "topics": ["lookup", "KeyError prevention"], "lessonIds": [], "arenaTaskIds": ["py_ar_16"], "lectureNotes": "تطبيق فهرس سريع للطلاب باستخدام المفتاح والقيمة." },
+    { "week": 7, "title": "الدوال وتقسيم الكود", "titleEn": "Functions & Modular Design", "topics": ["functions", "parameters", "return"], "lessonIds": [], "arenaTaskIds": ["py_ar_17"], "quizId": "3", "lectureNotes": "مراجعة منتصف الفصل وبناء دوال قابلة لإعادة الاستخدام." },
+    { "week": 8, "title": "مدخل إلى الكائنات والفئات (Classes)", "titleEn": "Intro to Classes & Objects", "topics": ["class", "__init__", "attributes"], "lessonIds": [], "arenaTaskIds": ["py_ar_18"], "lectureNotes": "نمذجة طالب ومادة دراسية ككائنات برمجية." },
+    { "week": 9, "title": "التغليف والسلوكيات (Encapsulation & Methods)", "titleEn": "Encapsulation & Methods", "topics": ["methods", "state safety"], "lessonIds": [], "arenaTaskIds": ["py_ar_19"], "lectureNotes": "حماية البيانات ومنع التعديل المباشر غير السليم." },
+    { "week": 10, "title": "الوراثة وتعدد الأشكال (Inheritance & Polymorphism)", "titleEn": "Inheritance & Polymorphism", "topics": ["inheritance", "overriding"], "lessonIds": [], "arenaTaskIds": ["py_ar_20"], "lectureNotes": "بناء تسلسل هرمي لأعضاء الكلية (طالب، معيد، أستاذ)." },
+    { "week": 11, "title": "المكدس والصف (Stack & Queue)", "titleEn": "Stacks & Queues", "topics": ["LIFO", "FIFO"], "lessonIds": [], "arenaTaskIds": ["py_ar_21", "py_ar_22"], "lectureNotes": "محاكاة التراجع Undo وطابور شئون الطلاب." },
+    { "week": 12, "title": "التكرار الذاتي والتعقيد الزمني", "titleEn": "Recursion & Complexity", "topics": ["Big-O", "recursion"], "lessonIds": [], "arenaTaskIds": ["py_ar_23"], "lectureNotes": "قياس كفاءة الخوارزمية ومقارنة O(n) و O(n^2)." },
+    { "week": 13, "title": "إدارة الأخطاء ومعالجة الحوادث", "titleEn": "Error Handling & Incidents", "topics": ["debugging", "robustness"], "lessonIds": [], "arenaTaskIds": ["py_ar_24"], "lectureNotes": "تدريب عملي على إصلاح أعطال الإنتاج في الساحة." },
+    { "week": 14, "title": "مشروع وتحدي ختام المقرر", "titleEn": "Course Capstone & Final Prep", "topics": ["capstone", "oop + ds review"], "lessonIds": [], "arenaTaskIds": ["py_ar_25"], "lectureNotes": "تطبيق شامل على تصميم نظام وتقييم الأداء." }
+  ],
+  "finalExam": {
+    "title": "الامتحان النهائي لمقرر برمجة 2",
+    "titleEn": "CS102 Final Practical Exam",
+    "durationMin": 60,
+    "passPercent": 70,
+    "questionCount": 8,
+    "lessonRefs": ["2.7", "3.5", "3.7"]
+  }
+}

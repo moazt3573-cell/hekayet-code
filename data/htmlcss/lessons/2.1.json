@@ -1,0 +1,59 @@
+{
+  "id": "2.1",
+  "language": "htmlcss",
+  "level": 2,
+  "order": 1,
+  "title": "المحددات والألوان",
+  "estMinutes": 6,
+  "concepts": ["class selector", "color", "background-color"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "صفحتنا بقى فيها هيكل حلو بس كلها أبيض وأسود! إزاي نلونها بـ CSS؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "بنضيف وسم <style> وبنستهدف العناصر بالوسم زي p أو بالكلاس بنقطة .card. خاصية color بتلون النص، و background-color بتلون الخلفية.",
+      "codeSnippet": "<style>\n  .btn {\n    background-color: #22d3ee;\n    color: #0f172a;\n  }\n</style>\n<button class=\"btn\">Start</button>"
+    },
+    {
+      "type": "mcq",
+      "question": "كيف نكتب محدد CSS يستهدف عنصر له class=\"badge\"؟",
+      "options": ["#badge", ".badge", "badge", "*badge"],
+      "correctIndex": 1,
+      "explanation": "النقطة (.) قبل الاسم تشير إلى class في CSS، بينما (#) يشير إلى id."
+    },
+    {
+      "type": "code_challenge",
+      "title": "تنسيق بطاقة ملونة",
+      "prompt": "أضف كود CSS داخل <style> يجعل العنصر الذي له class=\"card\" خلفيته #121933 ولون نصه #ffffff.",
+      "starterCode": "<style>\n  /* اكتب تنسيق .card هنا */\n</style>\n<div class=\"card\">Hekayet Code Card</div>\n",
+      "solutionCode": "<style>\n  .card {\n    background-color: #121933;\n    color: #ffffff;\n  }\n</style>\n<div class=\"card\">Hekayet Code Card</div>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": ".card", "exists": true, "styleProp": "background-color", "styleEquals": "#121933", "description": "خلفية .card تساوي #121933" },
+            { "selector": ".card", "exists": true, "styleProp": "color", "styleEquals": "#ffffff", "description": "لون نص .card يساوي #ffffff" }
+          ]
+        }
+      ],
+      "hints": [
+        "اكتب .card { ... } داخل وسم <style>.",
+        "استخدم background-color: #121933;",
+        "أضف color: #ffffff; داخل نفس القوسين."
+      ],
+      "successMsgs": [
+        "كوكو: واو! البطاقة بقت كحلي أنيق والخط أبيض واضح!",
+        "الأستاذ سراج: ألوان متناسقة وتباين ممتاز."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إنك استخدمت .card بالنقطة وإن اللونين #121933 و #ffffff.",
+        "الأستاذ سراج: افتكر علامة الفاصلة المنقوطة ; بعد كل خاصية CSS."
+      ]
+    }
+  ]
+}

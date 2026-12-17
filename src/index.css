@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --hc-bg: #F6F8FC;
+    --hc-surface: #FFFFFF;
+    --hc-surface-2: #EBF0FA;
+    --hc-text: #0B132B;
+    --hc-muted: #475569;
+    --hc-border: rgba(15, 23, 42, 0.09);
+    --hc-cyan: #0891B2;
+    --hc-violet: #7C3AED;
+    --hc-magenta: #C026D3;
+    --hc-success: #059669;
+    --hc-warning: #D97706;
+    --hc-danger: #E11D48;
+    --hc-on-gradient: #FFFFFF;
+    --hc-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.09), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  }
+
+  .dark {
+    --hc-bg: #0B1020;
+    --hc-surface: #121933;
+    --hc-surface-2: #1A2347;
+    --hc-text: #E8ECFF;
+    --hc-muted: #94A3B8;
+    --hc-border: rgba(232, 236, 255, 0.10);
+    --hc-cyan: #22D3EE;
+    --hc-violet: #8B5CF6;
+    --hc-magenta: #D946EF;
+    --hc-success: #34D399;
+    --hc-warning: #FBBF24;
+    --hc-danger: #FB7185;
+    --hc-on-gradient: #07101E;
+    --hc-shadow: 0 18px 42px -18px rgba(2, 6, 23, 0.65);
+  }
+
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--hc-bg);
+    color: var(--hc-text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--hc-bg);
+    color: var(--hc-text);
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  button, a, [role="button"], input, select, textarea {
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hc-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-glass {
+  background-color: color-mix(in srgb, var(--hc-surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--hc-border);
+  box-shadow: var(--hc-shadow);
+}
+
+.hc-gradient-text {
+  background: linear-gradient(135deg, var(--hc-cyan) 0%, var(--hc-violet) 55%, var(--hc-magenta) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hc-gradient-bg {
+  background: linear-gradient(135deg, var(--hc-cyan) 0%, var(--hc-violet) 100%);
+  color: var(--hc-on-gradient);
+}
+
+.hc-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.hc-card-hover:hover {
+  transform: translateY(-2px);
+}
+
+.hc-gradient-border {
+  position: relative;
+  background: var(--hc-surface);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: var(--hc-shadow);
+}
+
+.hc-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--hc-cyan) 55%, transparent),
+    color-mix(in srgb, var(--hc-violet) 55%, transparent),
+    color-mix(in srgb, var(--hc-magenta) 45%, transparent)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes hc-mesh-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, 2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hc-mesh-animate {
+  animation: hc-mesh-drift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-mesh-animate {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}

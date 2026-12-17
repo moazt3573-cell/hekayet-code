@@ -1,0 +1,90 @@
+{
+  "id": "1.2",
+  "level": 1,
+  "order": 2,
+  "title": "غلطة علامات التنصيص",
+  "estMinutes": 5,
+  "concepts": ["strings", "quotes", "SyntaxError"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "يا أستاذ أنا كتبت print(Hello) وطلعلي Error! 😭 هو الكمبيوتر زعل مني ليه؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "ههه ولا يهمك يا كوكو! الكمبيوتر ما بيزعلش، هو بس افتكر إن Hello ده اسم حاجة سرية متخزنة عنده مش نص عادي."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يعني إيه؟ مش أنا قولتله يطبع كلمة Hello؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "thinking",
+      "text": "بايثون بتفهم النص (String) بس لما يبقى محبوس بين علامتي تنصيص: يا إما \"Hello\" أو 'Hello'. من غيرهم بايثون تفتكر إنه اسم متغير أو أمر وتديك NameError أو SyntaxError."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "آه يعني علامات التنصيص زي السياج اللي بيقول لبايثون: خد الكلام ده زي ما هو ولا تدور على معناه!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "تشبيه عبقري! وكمان افتكر لو بدأت بعلامة \" لازم تقفل بـ \"، ولو بدأت بـ ' تقفل بـ '."
+    },
+    {
+      "type": "predict_output",
+      "code": "print('Salam Ya Koko')",
+      "expected": "Salam Ya Koko",
+      "explanation": "علامات التنصيص المفردة '' بتعمل String زي المزدوجة \"\" بالظبط، فبايثون هتطبع Salam Ya Koko."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "دلوقتي دورك يا بطل! كوكو كتب سطرين مكسورين في المحرر، صلحهم عشان البرنامج يشتغل من غير Error 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "صلّح علامات التنصيص",
+      "prompt": "السطرين اللي في المحرر فيهم أخطاء تنصيص. صلحهم عشان يطبعوا Welcome to Hekayet Code و Python is fun كل جملة في سطر.",
+      "starterCode": "print(Welcome to Hekayet Code)\nprint(\"Python is fun')\n",
+      "solutionCode": "print(\"Welcome to Hekayet Code\")\nprint(\"Python is fun\")",
+      "tests": [
+        {
+          "expectedStdout": "Welcome to Hekayet Code\nPython is fun",
+          "description": "طباعة السطرين بشكل صحيح"
+        }
+      ],
+      "hints": [
+        "السطر الأول مفيهوش علامات تنصيص خالص حوالين الجملة.",
+        "السطر التاني بدأ بعلامة تنصيص مزدوجة \" وقفل بمفردة ' — لازم الاتنين يكونوا من نفس النوع.",
+        "خلي السطرين print(\"...\") وبنفس النص المطلوب بالظبط."
+      ],
+      "successMsgs": [
+        "كوكو: ياااه! الإيرور اختفى في لحظة! علامات التنصيص دي طلعت مهمة أوي!",
+        "الأستاذ سراج: بالظبط! أي نص لازم يتحط جوه نفس نوع علامات التنصيص من الأول للآخر."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: لسه في علامة تنصيص ناقصة أو مش متطابقة. بص على السطر اللي ظهر فيه الخطأ.",
+        "كوكو: اتأكد إن البداية والنهاية في كل سطر بنفس العلامة، وإن الحروف مطابقة تماماً."
+      ]
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "celebrating",
+      "text": "فهمت اللعبة! بعد كده عمري ما هنسى علامات التنصيص... غالباً يعني 😄"
+    }
+  ]
+}

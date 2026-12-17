@@ -1,0 +1,71 @@
+{
+  "id": "1.1",
+  "language": "sql",
+  "level": 1,
+  "order": 1,
+  "title": "أول استعلام SELECT",
+  "estMinutes": 5,
+  "concepts": ["SELECT", "FROM"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يا أستاذ سراج! بيانات طلاب الجامعة التكنولوجية متخزنة في جداول SQL. إزاي أقرأها بدل ما أفتح ملف إكسل ضخم؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً بك في عالم قواعد البيانات! في SQL كل استعلام قراءة بيبدأ بكلمتين سحريتين: SELECT (اختار الأعمدة) و FROM (من أي جدول). لو عايز كل الأعمدة نكتب * ولو عايز أعمدة محددة نكتب أسماءها.",
+      "codeSnippet": "SELECT name, gpa FROM students;"
+    },
+    {
+      "type": "mcq",
+      "question": "أي استعلام يجلب عمودي title و credits فقط من جدول courses؟",
+      "options": [
+        "GET title, credits FROM courses;",
+        "SELECT title, credits FROM courses;",
+        "FROM courses SELECT *;",
+        "SHOW title, credits IN courses;"
+      ],
+      "correctIndex": 1,
+      "explanation": "الصيغة القياسية هي SELECT العمود1, العمود2 FROM اسم_الجدول;"
+    },
+    {
+      "type": "code_challenge",
+      "title": "جلب أسماء الطلاب",
+      "prompt": "جدول students يحتوي على الأعمدة (id, name, dept, gpa). اكتب استعلام SQL يجلب عمودي name و gpa فقط لكل الطلاب.",
+      "starterCode": "-- اكتب استعلام SELECT هنا\n",
+      "solutionCode": "SELECT name, gpa FROM students;",
+      "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, gpa REAL); INSERT INTO students VALUES (1, 'Omar', 'ICT', 3.7), (2, 'Salma', 'Mechatronics', 3.9), (3, 'Youssef', 'ICT', 3.4);",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["name", "gpa"],
+            "expectedRows": [
+              ["Omar", 3.7],
+              ["Salma", 3.9],
+              ["Youssef", 3.4]
+            ],
+            "orderSensitive": false,
+            "description": "عرض عمودي name و gpa لكل الطلاب"
+          }
+        }
+      ],
+      "hints": [
+        "ابدأ بكلمة SELECT ثم اسما العمودين بينهم فاصلة.",
+        "حدّد الجدول بعد كلمة FROM: FROM students;",
+        "SELECT name, gpa FROM students;"
+      ],
+      "successMsgs": [
+        "كوكو: يا سلام! الجدول طلع مرتب وفي لحظة!",
+        "الأستاذ سراج: عاش يا بطل، كده عملت أول استعلام SQL حقيقي."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إنك اخترت عمودي name و gpa بالترتيب ده من جدول students.",
+        "الأستاذ سراج: لو كتبت SELECT * هيرجع أعمدة زيادة، المطلوب name, gpa بس."
+      ]
+    }
+  ]
+}

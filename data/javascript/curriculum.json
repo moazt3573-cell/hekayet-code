@@ -1,0 +1,131 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "level": 1,
+      "titleAr": "أساسيات JavaScript والطباعة",
+      "titleEn": "JS Basics & Console",
+      "description": "التعرف على محرك المتصفح، المتغيرات const و let، وأنواع البيانات الأساسية.",
+      "badgeId": "js_level_1",
+      "badgeTitle": "بداية الويب",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "1.1", "order": 1, "title": "أهلاً بجافاسكريبت", "storyHook": "كوكو يطبع أول رسالة في Console", "concepts": ["console.log", "strings"], "challengeIdea": "اطبع اسم مشروعك في Console", "status": "coming_soon" },
+        { "id": "1.2", "order": 2, "title": "المتغيرات: const vs let", "storyHook": "لماذا تمنع const الأخطاء؟", "concepts": ["const", "let", "reassignment"], "challengeIdea": "عرف متغيرات واطبعها", "status": "coming_soon" },
+        { "id": "1.3", "order": 3, "title": "القوالب النصية Template Literals", "storyHook": "تنسيق الجمل بسرعة بـ backticks", "concepts": ["template literals", "${}"], "challengeIdea": "دمج الاسم والمجموع في جملة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 2,
+      "titleAr": "الشروط والمقارنات الصارمة",
+      "titleEn": "Strict Conditions & Loops",
+      "description": "الفرق بين === و ==، الشروط، والحلقات التكرارية في JS.",
+      "badgeId": "js_level_2",
+      "badgeTitle": "حارس === الصارم",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "2.1", "order": 1, "title": "لغز == و ===", "storyHook": "مفاجأة '5' == 5 لكوكو!", "concepts": ["===", "!==", "type coercion"], "challengeIdea": "تحقق من تطابق القيمة والنوع", "status": "coming_soon" },
+        { "id": "2.2", "order": 2, "title": "الحلقات التكرارية for & while", "storyHook": "عدّ عناصر الطلبات تلقائياً", "concepts": ["for", "while", "accumulator"], "challengeIdea": "اجمع الأعداد الفردية", "status": "coming_soon" },
+        { "id": "2.3", "order": 3, "title": "الدوال السهمية Arrow Functions", "storyHook": "كتابة دوال أنيقة ومختصرة", "concepts": ["function", "arrow functions", "return"], "challengeIdea": "دالة لحساب الخصم", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 3,
+      "titleAr": "المصفوفات و map / filter",
+      "titleEn": "Arrays & Functional Methods",
+      "description": "التعامل الاحترافي مع قوائم البيانات باستخدام map و filter و reduce.",
+      "badgeId": "js_level_3",
+      "badgeTitle": "ساحر المصفوفات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "3.1", "order": 1, "title": "إنشاء وتعديل المصفوفات", "storyHook": "إدارة قائمة المهام", "concepts": ["arrays", "push", "length"], "challengeIdea": "إضافة وفرز عناصر", "status": "coming_soon" },
+        { "id": "3.2", "order": 2, "title": "تحويل العناصر بـ map و filter", "storyHook": "تصفية درجات الطلاب الناجحين", "concepts": ["map", "filter"], "challengeIdea": "تصفية ومضاعفة قائمة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 4,
+      "titleAr": "الكائنات والتفكيك Objects",
+      "titleEn": "Objects & Destructuring",
+      "description": "تنظيم البيانات داخل Objects واستخراج الخصائص بـ Destructuring و Spread.",
+      "badgeId": "js_level_4",
+      "badgeTitle": "منظم الكائنات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "4.1", "order": 1, "title": "الخصائص والطرق", "storyHook": "بطاقة طالب جامعي", "concepts": ["objects", "methods"], "challengeIdea": "بناء كائن طالب", "status": "coming_soon" },
+        { "id": "4.2", "order": 2, "title": "Destructuring & Spread", "storyHook": "نسخ الكائنات دون تعديل الأصل", "concepts": ["destructuring", "...spread"], "challengeIdea": "دمج إعدادات التطبيق", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 5,
+      "titleAr": "التعامل مع JSON والنصوص",
+      "titleEn": "JSON & String APIs",
+      "description": "تحويل البيانات بين JSON وكائنات JS ومعالجة النصوص.",
+      "badgeId": "js_level_5",
+      "badgeTitle": "مترجم JSON",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "5.1", "order": 1, "title": "JSON.parse و JSON.stringify", "storyHook": "استلام بيانات من API", "concepts": ["JSON.parse", "JSON.stringify"], "challengeIdea": "تحليل استجابة JSON", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 6,
+      "titleAr": "البرمجة غير المتزامنة Async/Await",
+      "titleEn": "Promises & Async/Await",
+      "description": "فهم الـ Promises والتعامل مع العمليات المتأخرة والأخطاء.",
+      "badgeId": "js_level_6",
+      "badgeTitle": "قائد الـ Async",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "6.1", "order": 1, "title": "Promises و try/catch", "storyHook": "لماذا لا تتجمد الصفحة أثناء التحميل؟", "concepts": ["Promise", "async", "await"], "challengeIdea": "دالة async آمنة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 7,
+      "titleAr": "هياكل البيانات الحديثة Set & Map",
+      "titleEn": "Modern Collections",
+      "description": "إزالة التكرار بسرعة باستخدام Set و Map.",
+      "badgeId": "js_level_7",
+      "badgeTitle": "باحث سريع",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "7.1", "order": 1, "title": "Set و Map", "storyHook": "عد الكلمات الفريدة", "concepts": ["Set", "Map"], "challengeIdea": "حذف المكرر", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 8,
+      "titleAr": "النطاق والإغلاق Closures",
+      "titleEn": "Scope, Hoisting & Closures",
+      "description": "فهم عميق لكيفية عمل الذاكرة والنطاق في محرك JS.",
+      "badgeId": "js_level_8",
+      "badgeTitle": "فهم المحرك",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "8.1", "order": 1, "title": "سر الـ Closures", "storyHook": "عدّاد خاص لا يعبث به أحد", "concepts": ["scope", "closure"], "challengeIdea": "إنشاء عداد مغلق", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 9,
+      "titleAr": "معالجة الأخطاء والاختبارات",
+      "titleEn": "Error Handling & Patterns",
+      "description": "كتابة شيفرة موثوقة واختبارات وحدات مصغرة.",
+      "badgeId": "js_level_9",
+      "badgeTitle": "مدافع الجودة",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "9.1", "order": 1, "title": "Custom Errors", "storyHook": "رسائل خطأ واضحة للمستخدم", "concepts": ["throw", "Error", "try/catch"], "challengeIdea": "تحقق من المدخلات", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 10,
+      "titleAr": "مشروع تخرج JavaScript",
+      "titleEn": "JS Capstone Project",
+      "description": "بناء محرك إدارة مهام ومتجر مصغر متكامل بالمنطق البرمجي.",
+      "badgeId": "js_level_10",
+      "badgeTitle": "مطور JS معتمد",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "10.1", "order": 1, "title": "محرك عربة التسوق", "storyHook": "حساب الفاتورة والخصومات والضريبة", "concepts": ["architecture", "reduce"], "challengeIdea": "منظومة سلة كاملة", "status": "coming_soon" }
+      ]
+    }
+  ]
+}

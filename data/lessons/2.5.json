@@ -1,0 +1,83 @@
+{
+  "id": "2.5",
+  "level": 2,
+  "order": 5,
+  "title": "الكلام مع المستخدم",
+  "estMinutes": 6,
+  "concepts": ["input()", "str", "int(input())"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يا أستاذ سراج، كل برامجنا لحد دلوقتي بياناتها مكتوبة جوه الكود. عايز برنامجي يسأل الطالب عن اسمه وسنه وهو اللي يكتب!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً بدالة input()! لما تكتب name = input() البرنامج بيستنى المستخدم يكتب حاجة ويدوس Enter، وبعدين يخزنها جوه المتغير name."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "ثانية واحدة! جربت آخد العمر بـ age = input() وبعدين أعمل age + 1... وطلع TypeError تاني! 😵"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "خد بالك من الفخ الأشهر في بايثون: دالة input() دايماً بترجع نص (str) حتى لو المستخدم كتب أرقام! عشان كده لو عايز رقم بتكتب int(input())."
+    },
+    {
+      "type": "mcq",
+      "question": "إذا كتب المستخدم الرقم 20 لـ x = input()، فما قيمة x * 2؟",
+      "options": [
+        "40",
+        "\"2020\"",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "لأن input() بترجع نص \"20\"، وضرب النص في 2 بيكرر النص مرتين ليصبح \"2020\"!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "يلا اعمل بوت ترحيب بياخد الاسم (من input الأول) والعمر (من input التاني كـ int) ويطبع الاسم والعمر بعد سنة 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "بوت الترحيب التفاعلي",
+      "prompt": "اقرأ اسم المستخدم من input() الأول، واقرأ عمره من input() التاني وحوله لـ int. ثم اطبع في السطر الأول: Hello <name> وفي السطر التاني: Next year you will be <age + 1>",
+      "starterCode": "name = input()\nage = input()\n# اطبع الرسالتين هنا\n",
+      "solutionCode": "name = input()\nage = int(input())\nprint(\"Hello \" + name)\nprint(\"Next year you will be \" + str(age + 1))",
+      "tests": [
+        {
+          "stdin": "Omar\n19\n",
+          "expectedStdout": "Hello Omar\nNext year you will be 20",
+          "description": "اختبار بالإدخال Omar و 19"
+        },
+        {
+          "stdin": "Nour\n21\n",
+          "expectedStdout": "Hello Nour\nNext year you will be 22",
+          "description": "اختبار خفي بالإدخال Nour و 21"
+        }
+      ],
+      "hints": [
+        "حول الإدخال التاني لرقم صحيح بـ age = int(input()).",
+        "في السطر الأول اطبع Hello وبعدها مسافة ثم name.",
+        "في السطر التاني اطبع Next year you will be وبعدها مسافة ثم str(age + 1)."
+      ],
+      "successMsgs": [
+        "كوكو: البرنامج كلمني وخد بياناتي وحسب عمري السنة الجاية! ده سحر!",
+        "الأستاذ سراج: برافو! وافتكر دايماً: input() بترجع نص، فحوّلها بـ int() أو float() لو هتعمل حسابات."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: اتأكد إنك بتستخدم input() من غير نص طويل جواها لو الاختبار بيتحقق من السطرين فقط، وإن age متحول بـ int().",
+        "كوكو: راجع المسافات بعد Hello وبعد be."
+      ]
+    }
+  ]
+}

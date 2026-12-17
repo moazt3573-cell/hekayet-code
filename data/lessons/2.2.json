@@ -1,0 +1,93 @@
+{
+  "id": "2.2",
+  "level": 2,
+  "order": 2,
+  "title": "قواعد تسمية المتغيرات",
+  "estMinutes": 5,
+  "concepts": ["snake_case", "naming rules", "keywords"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "أستاذ سراج! بايثون رافض يشتغل تاني! كتبت my name = \"Koko\" و 1st_score = 100 وطلعلي SyntaxError!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "ههه عشان اسم الصندوق في بايثون ليه 4 قوانين صارمة: مفيش مسافات، ما يبدأش برقم، مفيش رموز غريبة زي - أو @، وما ينفعش يكون كلمة محجوزة زي print أو class."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "طب لو الاسم فيه كلمتين زي student name، أفصل بينهم بإيه؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "بنستخدم شرطة سفلية (_) وكل الحروف صغيرة: student_name. الأسلوب ده في بايثون اسمه snake_case!"
+    },
+    {
+      "type": "mcq",
+      "question": "أنهي اسم متغير من دول سليم 100% ومقبول في بايثون؟",
+      "options": [
+        "2nd_level",
+        "student-gpa",
+        "student_gpa",
+        "my age"
+      ],
+      "correctIndex": 2,
+      "explanation": "student_gpa مكتوب بأسلوب snake_case، مفيهوش مسافات ولا شرطات، ومش بيبدأ برقم."
+    },
+    {
+      "type": "koko_repeats_mistake",
+      "concept": "naming rules",
+      "sirajIntro": "ده نفس الغلط اللي وقعت فيه قبل كده — خلي بالك من تسمية المتغيرات ومسافات البداية قبل ما تكتب التحدي الجاي!",
+      "fallbackStep": {
+        "type": "msg",
+        "who": "student",
+        "mood": "confused",
+        "text": "أوبس! كنت لسه هكتب user-name بالشرطة (-) بدل (_) تاني... كويس إني افتكرت!"
+      }
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "جرب بقى تصلح أسماء المتغيرات المخالفة في المحرر وتطبعهم صح 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "صلّح أسماء المتغيرات",
+      "prompt": "صلح أسماء المتغيرات المخالفة لتكون snake_case (استخدم student_name و first_grade و is_active) واطبعهم في 3 سطور.",
+      "starterCode": "student name = \"Sara\"\n1st_grade = 95\nis-active = \"Yes\"\n\nprint(student name)\nprint(1st_grade)\nprint(is-active)\n",
+      "solutionCode": "student_name = \"Sara\"\nfirst_grade = 95\nis_active = \"Yes\"\n\nprint(student_name)\nprint(first_grade)\nprint(is_active)",
+      "tests": [
+        {
+          "expectedStdout": "Sara\n95\nYes",
+          "description": "التحقق من طباعة القيم بعد تصحيح الأسماء"
+        },
+        {
+          "assertion": "assert student_name == 'Sara' and first_grade == 95 and is_active == 'Yes'",
+          "description": "التحقق من استخدام الأسماء الصحيحة"
+        }
+      ],
+      "hints": [
+        "غيّر المسافة في student name إلى _ لتصبح student_name.",
+        "ما ينفعش اسم يبدأ برقم، فغيّر 1st_grade إلى first_grade.",
+        "الشرطة - علامة طرح في بايثون، فغيّر is-active إلى is_active في التعريف وفي الـ print."
+      ],
+      "successMsgs": [
+        "كوكو: خلاص كده! snake_case بقى أسلوب حياتي!",
+        "الأستاذ سراج: ممتاز! الكود الواضح بيبدأ بأسماء متغيرات نضيفة ومعبرة."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: اتأكد إنك غيرت الأسماء في سطور التعريف وكمان جوه الـ print.",
+        "كوكو: استخدم الأسماء المطلوبة: student_name و first_grade و is_active."
+      ]
+    }
+  ]
+}

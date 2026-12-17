@@ -1,0 +1,201 @@
+{
+  "language": "sql",
+  "maxLevel": 8,
+  "questions": [
+    {
+      "id": "sql_p_1",
+      "level": 1,
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "prompt": "أي أمر SQL يُستخدم لجلب بيانات من جدول؟",
+      "options": ["GET", "SELECT", "FETCH", "PULL"],
+      "correctIndex": 1,
+      "explanation": "جملة SELECT هي الأساسية لقراءة البيانات في SQL."
+    },
+    {
+      "id": "sql_p_2",
+      "level": 1,
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "prompt": "أي جملة تحدد شروط تصفية الصفوف في استعلام SELECT؟",
+      "options": ["FILTER", "WHEN", "WHERE", "IF"],
+      "correctIndex": 2,
+      "explanation": "WHERE تُصفّي الصفوف قبل التجميع."
+    },
+    {
+      "id": "sql_p_3",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "كيف نرتب نتائج استعلام من الأكبر للأصغر حسب العمود score؟",
+      "options": [
+        "SORT BY score DESC",
+        "ORDER BY score DESC",
+        "ORDER score HIGH",
+        "GROUP BY score DESC"
+      ],
+      "correctIndex": 1,
+      "explanation": "ORDER BY score DESC ترتب تنازلياً من الأعلى للأقل."
+    },
+    {
+      "id": "sql_p_4",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "أي كلمة تمنع تكرار القيم في عمود النتيجة؟",
+      "options": ["UNIQUE", "DISTINCT", "SINGLE", "ONLY"],
+      "correctIndex": 1,
+      "explanation": "SELECT DISTINCT ترجع القيم الفريدة بدون تكرار."
+    },
+    {
+      "id": "sql_p_5",
+      "level": 3,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أي دالة تحسب عدد الصفوف في SQL؟",
+      "options": ["SUM(*)", "TOTAL(*)", "COUNT(*)", "LEN(*)"],
+      "correctIndex": 2,
+      "explanation": "COUNT(*) تعد جميع الصفوف المطابقة للاستعلام."
+    },
+    {
+      "id": "sql_p_6",
+      "level": 3,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ما الفرق بين WHERE و HAVING؟",
+      "options": [
+        "لا يوجد فرق",
+        "WHERE تصفّي الصفوف قبل GROUP BY، بينما HAVING تصفّي المجموعات بعد GROUP BY",
+        "HAVING أسرع فقط",
+        "WHERE تعمل مع الأرقام فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "HAVING تُستخدم لتصفية نتائج دوال التجميع مثل COUNT و AVG."
+    },
+    {
+      "id": "sql_p_7",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أي نوع JOIN يرجع كل الصفوف من الجدول الأيسر حتى لو لم يوجد تطابق في الأيمن؟",
+      "options": ["INNER JOIN", "LEFT JOIN", "CROSS JOIN", "SELF JOIN"],
+      "correctIndex": 1,
+      "explanation": "LEFT JOIN يحافظ على كل صفوف الجدول الأيسر ويعبئ المفقود بـ NULL."
+    },
+    {
+      "id": "sql_p_8",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "كيف نفحص أن قيمة العمود email فارغة (NULL)؟",
+      "options": ["email = NULL", "email == NULL", "email IS NULL", "email = ''"],
+      "correctIndex": 2,
+      "explanation": "NULL لا تُقارن بـ = في SQL، بل نستخدم IS NULL أو IS NOT NULL."
+    },
+    {
+      "id": "sql_p_9",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ما وظيفة المفتاح الأجنبي FOREIGN KEY؟",
+      "options": [
+        "تشفير الصفوف",
+        "ربط جدول بجدول آخر وضمان سلامة المرجع بينهما",
+        "ترتيب الجدول أبجدياً",
+        "حذف التكرار تلقائياً"
+      ],
+      "correctIndex": 1,
+      "explanation": "Foreign Key يربط صفاً بمفتاح أساسي في جدول آخر ويمنع المراجع اليتيمة."
+    },
+    {
+      "id": "sql_p_10",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أي جملة تضيف صفاً جديداً إلى جدول students؟",
+      "options": [
+        "ADD INTO students ...",
+        "INSERT INTO students (...) VALUES (...);",
+        "UPDATE students ADD ...",
+        "CREATE ROW IN students ..."
+      ],
+      "correctIndex": 1,
+      "explanation": "INSERT INTO ... VALUES ... هي جملة الإدراج القياسية."
+    },
+    {
+      "id": "sql_p_11",
+      "level": 6,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ماذا يحدث لو نفّذت DELETE FROM users; بدون WHERE؟",
+      "options": [
+        "يرفض SQL الأمر",
+        "يحذف أول صف فقط",
+        "يحذف جميع صفوف الجدول!",
+        "يحذف الجدول نفسه"
+      ],
+      "correctIndex": 2,
+      "explanation": "غياب WHERE مع DELETE أو UPDATE يطبّق العملية على كل الصفوف."
+    },
+    {
+      "id": "sql_p_12",
+      "level": 6,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "أي استعلام فرعي (Subquery) يعرض الطلاب الحاصلين على درجة أعلى من المتوسط؟",
+      "options": [
+        "WHERE gpa > AVG(gpa)",
+        "WHERE gpa > (SELECT AVG(gpa) FROM students)",
+        "HAVING gpa > MEAN(gpa)",
+        "GROUP BY AVG(gpa)"
+      ],
+      "correctIndex": 1,
+      "explanation": "لا يمكن وضع AVG مباشرة في WHERE لذا نستخدم Subquery."
+    },
+    {
+      "id": "sql_p_13",
+      "level": 7,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "لماذا ننشئ Index على عمود نبحث به كثيراً؟",
+      "options": [
+        "لتقليل حجم قاعدة البيانات",
+        "لتسريع استعلامات البحث والتصفية على هذا العمود",
+        "لإخفاء العمود عن المستخدمين",
+        "لتحويل النص لأرقام"
+      ],
+      "correctIndex": 1,
+      "explanation": "الفهارس (Indexes) تسرّع البحث باستخدام هياكل مثل B-Tree."
+    },
+    {
+      "id": "sql_p_14",
+      "level": 7,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "ما الغرض من Transactions (BEGIN / COMMIT / ROLLBACK)؟",
+      "options": [
+        "تنسيق شكل الجداول",
+        "تنفيذ مجموعة عمليات كوحدة واحدة تكتمل كلها أو تُلغى كلها",
+        "نسخ الجدول احتياطياً يومياً",
+        "دمج قاعدتي بيانات"
+      ],
+      "correctIndex": 1,
+      "explanation": "Transactions تضمن خاصية Atomicity وسلامة البيانات عند الفشل."
+    },
+    {
+      "id": "sql_p_15",
+      "level": 8,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "ما وظيفة دالة النافذة ROW_NUMBER() OVER (ORDER BY score DESC)؟",
+      "options": [
+        "تحذف الصفوف المكررة",
+        "ترقم كل صف حسب الترتيب دون دمج الصفوف مثل GROUP BY",
+        "تحسب مجموع الجدول فقط",
+        "تغيّر المفتاح الأساسي"
+      ],
+      "correctIndex": 1,
+      "explanation": "Window Functions تحسب قيماً عبر نافذة من الصفوف مع الحفاظ على كل صف."
+    }
+  ]
+}

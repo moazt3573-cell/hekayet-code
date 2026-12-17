@@ -1,0 +1,83 @@
+{
+  "id": "2.3",
+  "level": 2,
+  "order": 3,
+  "title": "أنواع البيانات",
+  "estMinutes": 6,
+  "concepts": ["int", "float", "str", "bool", "type()"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يا أستاذ سراج، كتبت \"5\" + 5 عشان أحسب المجموع، فبايثون طلعتلي TypeError! إزاي مش عارف يجمع 5 + 5؟!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "عشان انت حطيت علامات تنصيص حوالين أول 5! فبايثون شافتها كنص (str) مش رقم (int). وبايثون ما بتجمعش نص على رقم."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "آه يعني في أنواع مختلفة جوه الصناديق دي؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "بالظبط! عندنا 4 أنواع أساسية: int للأرقام الصحيحة (زي 5)، float للأرقام العشرية (زي 3.14)، str للنصوص (زي \"5\")، و bool للمنطق (True أو False). ولو عايز تعرف نوع أي متغير اسأل دالة type()!"
+    },
+    {
+      "type": "predict_output",
+      "code": "x = 10.5\nprint(type(x))",
+      "expected": "<class 'float'>",
+      "explanation": "أي رقم فيه علامة عشرية نوعه float."
+    },
+    {
+      "type": "mcq",
+      "question": "لو كتبنا passed = True (من غير علامات تنصيص)، نوع المتغير passed هيكون إيه؟",
+      "options": [
+        "str",
+        "int",
+        "bool"
+      ],
+      "correctIndex": 2,
+      "explanation": "True و False (بحرف أول كبير ومن غير تنصيص) هما قيم منطقية من نوع bool."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "صلّح كود كوكو في المحرر عشان يجمع الرقمين صح ويطبع الناتج والنوع 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "أنواع المتغيرات والجمع",
+      "prompt": "في الكود التالي المتغير a مكتوب كنص \"15\" فبيعمل خطأ عند جمعه مع b = 5. خلّي a رقم صحيح int، وبعدين اطبع مجموعهم (total) ثم اطبع type(total).",
+      "starterCode": "a = \"15\"\nb = 5\ntotal = a + b\nprint(total)\nprint(type(total))\n",
+      "solutionCode": "a = 15\nb = 5\ntotal = a + b\nprint(total)\nprint(type(total))",
+      "tests": [
+        {
+          "expectedStdout": "20\n<class 'int'>",
+          "description": "جمع رقمين صحيحين وطباعة المجموع ونوعه"
+        }
+      ],
+      "hints": [
+        "شيل علامات التنصيص من حوالين 15 عشان تبقى رقم صحيح int.",
+        "السطر total = a + b هيجمع 15 + 5 ويدي 20.",
+        "سيب print(total) و print(type(total)) زي ما هما."
+      ],
+      "successMsgs": [
+        "كوكو: أيوه كده! 20 و <class 'int'>! الفرق بين \"5\" و 5 وضح تماماً.",
+        "الأستاذ سراج: ممتاز! التمييز بين str و int و float و bool هيمنع نص أخطاء المبتدئين."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: لسه في TypeError؟ اتأكد إنك شيلت علامات التنصيص من حوالين 15.",
+        "كوكو: بص على الناتج المطلوب: 20 في سطر، و <class 'int'> في السطر التاني."
+      ]
+    }
+  ]
+}

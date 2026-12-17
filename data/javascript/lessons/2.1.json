@@ -1,0 +1,53 @@
+{
+  "id": "2.1",
+  "language": "javascript",
+  "level": 2,
+  "order": 1,
+  "title": "لغز == و ===",
+  "estMinutes": 6,
+  "concepts": ["===", "!==", "type coercion"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "يا أستاذ سراج! جربت console.log(\"5\" == 5) وطلعلي true!! إزاي نص يساوي رقم؟!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "ههه ده أشهر فخ في JavaScript! العلامة == بتعمل تحويل ضمني (Type Coercion) قبل المقارنة. عشان كده المبرمجين دايماً بيستخدموا === و !== اللي بتقارن القيمة والنوع مع بعض.",
+      "codeSnippet": "console.log(\"5\" == 5);  // true\nconsole.log(\"5\" === 5); // false"
+    },
+    {
+      "type": "predict_output",
+      "code": "const a = 10;\nconst b = \"10\";\nconsole.log(a === b);",
+      "expected": "false",
+      "explanation": "10 رقم و \"10\" نص، ومع === النتيجة false."
+    },
+    {
+      "type": "code_challenge",
+      "title": "حارس البوابة الصارم",
+      "prompt": "المتغير code قيمته \"123\" (نص). اكتب شرط if يقارن code مع الرقم 123 باستخدام ===، ولو مش متساويين اطبع Invalid type",
+      "starterCode": "const code = \"123\";\n// اكتب شرط المقارنة الصارمة ===\n",
+      "solutionCode": "const code = \"123\";\nif (code === 123) {\n  console.log(\"Valid\");\n} else {\n  console.log(\"Invalid type\");\n}",
+      "tests": [
+        { "expectedStdout": "Invalid type", "description": "رفض النص عند المقارنة بالرقم بـ ===" }
+      ],
+      "hints": [
+        "استخدم if (code === 123) { ... } else { ... }",
+        "بما إن code نص و 123 رقم، الشرط هيروح لفرع else.",
+        "اطبع Invalid type داخل فرع else."
+      ],
+      "successMsgs": [
+        "كوكو: كده محدش هيقدر يضحك على البرنامج بنص مكان رقم!",
+        "الأستاذ سراج: برافو! القاعدة دايماً: استخدم === و !==."
+      ],
+      "failMsgs": [
+        "كوكو: لو استخدمت == هيدخل فرع true بالغلط!",
+        "الأستاذ سراج: تأكد من طباعة Invalid type بحروف مطابقة."
+      ]
+    }
+  ]
+}

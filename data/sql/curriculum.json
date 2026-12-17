@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "level": 1,
+      "titleAr": "استعلامات SELECT والتصفية",
+      "titleEn": "SELECT & Filtering",
+      "description": "قراءة البيانات من الجداول، اختيار الأعمدة، وتصفية النتائج بـ WHERE.",
+      "badgeId": "sql_level_1",
+      "badgeTitle": "صياد البيانات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "1.1", "order": 1, "title": "أول استعلام SELECT", "storyHook": "كوكو يستخرج قائمة طلاب الدفعة", "concepts": ["SELECT", "FROM"], "challengeIdea": "جلب أسماء الطلاب", "status": "coming_soon" },
+        { "id": "1.2", "order": 2, "title": "التصفية الدقيقة بـ WHERE", "storyHook": "البحث عن طلاب قسم ICT فقط", "concepts": ["WHERE", "=", ">", "AND"], "challengeIdea": "تصفية حسب القسم والمعدل", "status": "coming_soon" },
+        { "id": "1.3", "order": 3, "title": "LIKE و IN و NULL", "storyHook": "التعامل مع البيانات الناقصة والبحث النصي", "concepts": ["LIKE", "IN", "IS NULL"], "challengeIdea": "استعلام بحث مرن", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 2,
+      "titleAr": "الترتيب والتجميع GROUP BY",
+      "titleEn": "Sorting & Aggregations",
+      "description": "ترتيب النتائج، الحدود LIMIT، ودوال التجميع COUNT و AVG و SUM.",
+      "badgeId": "sql_level_2",
+      "badgeTitle": "محلل الإحصائيات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "2.1", "order": 1, "title": "الترتيب ORDER BY و LIMIT", "storyHook": "استخراج أوائل الدفعة الـ 3", "concepts": ["ORDER BY", "DESC", "LIMIT"], "challengeIdea": "أعلى 3 درجات", "status": "coming_soon" },
+        { "id": "2.2", "order": 2, "title": "دوال التجميع COUNT و AVG", "storyHook": "حساب متوسط درجات كل قسم", "concepts": ["COUNT", "AVG", "SUM", "MIN", "MAX"], "challengeIdea": "إحصائية سريعة", "status": "coming_soon" },
+        { "id": "2.3", "order": 3, "title": "GROUP BY و HAVING", "storyHook": "تقارير الأقسام الكبيرة فقط", "concepts": ["GROUP BY", "HAVING"], "challengeIdea": "تقرير تجميعي بشرط", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 3,
+      "titleAr": "ربط الجداول JOINs",
+      "titleEn": "Relational JOINs",
+      "description": "الربط بين الجداول باستخدام INNER JOIN و LEFT JOIN.",
+      "badgeId": "sql_level_3",
+      "badgeTitle": "رابط العلاقات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "3.1", "order": 1, "title": "INNER JOIN و LEFT JOIN", "storyHook": "ربط الطلاب بمشاريع التخرج", "concepts": ["INNER JOIN", "LEFT JOIN", "ON"], "challengeIdea": "تقرير الطلاب والمشاريع", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 4,
+      "titleAr": "تصميم الجداول وتعديل البيانات",
+      "titleEn": "DDL & DML Operations",
+      "description": "إنشاء الجداول، المفاتيح الأساسية والأجنبية، و INSERT/UPDATE/DELETE.",
+      "badgeId": "sql_level_4",
+      "badgeTitle": "مصمم الجداول",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "4.1", "order": 1, "title": "CREATE TABLE و المفاتيح", "storyHook": "بناء قاعدة بيانات المكتبة", "concepts": ["PRIMARY KEY", "FOREIGN KEY", "NOT NULL"], "challengeIdea": "تصميم جدول كتب", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 5,
+      "titleAr": "الاستعلامات الفرعية Subqueries",
+      "titleEn": "Subqueries & CTEs",
+      "description": "كتابة استعلامات متداخلة ومنظمة بـ WITH.",
+      "badgeId": "sql_level_5",
+      "badgeTitle": "مهندس الاستعلامات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "5.1", "order": 1, "title": "Subqueries و WITH CTE", "storyHook": "مقارنة كل طالب بمتوسط جامعته", "concepts": ["Subquery", "WITH"], "challengeIdea": "أعلى من المتوسط", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 6,
+      "titleAr": "الفهارس والأداء Indexes",
+      "titleEn": "Indexes & Query Tuning",
+      "description": "تسريع الاستعلامات البطيئة وفهم EXPLAIN.",
+      "badgeId": "sql_level_6",
+      "badgeTitle": "مسرّع القواعد",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "6.1", "order": 1, "title": "متى ننشئ Index؟", "storyHook": "بحث في مليون سجل في لحظة", "concepts": ["CREATE INDEX", "EXPLAIN"], "challengeIdea": "تحسين جدول بحث", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 7,
+      "titleAr": "المعاملات Transactions",
+      "titleEn": "Transactions & ACID",
+      "description": "ضمان سلامة التحويلات البنكية والبيانات الحساسة.",
+      "badgeId": "sql_level_7",
+      "badgeTitle": "حارس ACID",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "7.1", "order": 1, "title": "BEGIN, COMMIT, ROLLBACK", "storyHook": "تحويل نقاط آمن بين حسابين", "concepts": ["TRANSACTION", "ROLLBACK"], "challengeIdea": "عملية متكاملة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 8,
+      "titleAr": "دوال النوافذ Window Functions",
+      "titleEn": "Window Functions & Analytics",
+      "description": "ترتيب الصفوف وحساب التراكمات بـ ROW_NUMBER و RANK.",
+      "badgeId": "sql_level_8",
+      "badgeTitle": "خبير SQL",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "8.1", "order": 1, "title": "RANK و ROW_NUMBER", "storyHook": "لوحة صدارة بالـ SQL", "concepts": ["OVER", "PARTITION BY", "RANK()"], "challengeIdea": "ترتيب داخل كل جامعة", "status": "coming_soon" }
+      ]
+    }
+  ]
+}

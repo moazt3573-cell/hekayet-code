@@ -1,0 +1,181 @@
+{
+  "language": "javascript",
+  "maxLevel": 8,
+  "questions": [
+    {
+      "id": "js_p_1",
+      "level": 1,
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "prompt": "أي كلمة مفتاحية نستخدمها لتعريف قيمة ثابتة لا يُعاد إسنادها في JavaScript؟",
+      "options": ["var", "let", "const", "fixed"],
+      "correctIndex": 2,
+      "explanation": "const تمنع إعادة إسناد المتغير وتساعد على تجنب الأخطاء."
+    },
+    {
+      "id": "js_p_2",
+      "level": 1,
+      "type": "predict_output",
+      "timeLimitSec": 35,
+      "prompt": "توقع ما سيطبعه console.log:",
+      "code": "console.log(typeof \"42\");",
+      "expected": "string",
+      "explanation": "أي قيمة بين علامتي تنصيص نوعها string."
+    },
+    {
+      "id": "js_p_3",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "ما الفرق الأساسي بين === و == في JavaScript؟",
+      "options": [
+        "لا يوجد فرق",
+        "=== تقارن القيمة والنوع معاً بدون تحويل ضمني",
+        "== أسرع دائماً",
+        "=== تستخدم مع النصوص فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "=== تمنع الـ type coercion وتتحقق من تطابق النوع والقيمة."
+    },
+    {
+      "id": "js_p_4",
+      "level": 2,
+      "type": "predict_output",
+      "timeLimitSec": 40,
+      "prompt": "ما ناتج الكود التالي؟",
+      "code": "const x = 5;\nconsole.log(x === \"5\");",
+      "expected": "false",
+      "explanation": "الرقم 5 لا يساوي النص \"5\" عند المقارنة بـ ===."
+    },
+    {
+      "id": "js_p_5",
+      "level": 3,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "ما الناتج؟",
+      "code": "let sum = 0;\nfor (let i = 1; i <= 4; i++) sum += i;\nconsole.log(sum);",
+      "expected": "10",
+      "explanation": "1 + 2 + 3 + 4 = 10."
+    },
+    {
+      "id": "js_p_6",
+      "level": 3,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "أي دالة مصفوفة ترجع مصفوفة جديدة بعد تحويل كل عنصر؟",
+      "options": ["forEach()", "map()", "push()", "find()"],
+      "correctIndex": 1,
+      "explanation": "map() تنشئ مصفوفة جديدة بنفس الطول بنتيجة الدالة."
+    },
+    {
+      "id": "js_p_7",
+      "level": 4,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "توقع الناتج:",
+      "code": "const nums = [2, 5, 8, 1];\nconsole.log(nums.filter(n => n > 3).length);",
+      "expected": "2",
+      "explanation": "الأرقام الأكبر من 3 هي 5 و 8، وطولها 2."
+    },
+    {
+      "id": "js_p_8",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ما نتيجة Destructuring التالي: const { name } = { name: 'Koko', age: 2 }؛ قيمة name هي؟",
+      "options": ["undefined", "'Koko'", "{ name: 'Koko' }", "Error"],
+      "correctIndex": 1,
+      "explanation": "الـ Object destructuring يستخرج الخاصية بالاسم مباشرة."
+    },
+    {
+      "id": "js_p_9",
+      "level": 5,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "ما ناتج دمج المصفوفتين بـ spread operator؟",
+      "code": "const a = [1, 2];\nconst b = [...a, 3];\nconsole.log(b.join(\"-\"));",
+      "expected": "1-2-3",
+      "explanation": "Spread operator ينشر عناصر a داخل b فتصبح [1, 2, 3]."
+    },
+    {
+      "id": "js_p_10",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ماذا تعيد الدالة Arrow function: const add = (a, b) => a + b؛ عند استدعاء add(3, 4)؟",
+      "options": ["undefined", "7", "\"34\"", "NaN"],
+      "correctIndex": 1,
+      "explanation": "بدون أقواس معقوفة ترجع arrow function التعبير مباشرة: 7."
+    },
+    {
+      "id": "js_p_11",
+      "level": 6,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "لماذا نستخدم try / catch مع async / await؟",
+      "options": [
+        "لتسريع الشبكة",
+        "لالتقاط أخطاء الـ Promise المرفوضة بأمان",
+        "لتحويل JSON إلى CSS",
+        "لإيقاف المتصفح"
+      ],
+      "correctIndex": 1,
+      "explanation": "catch تلتقط أي rejected promise داخل دالة async."
+    },
+    {
+      "id": "js_p_12",
+      "level": 6,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "توقع الناتج:",
+      "code": "const user = { profile: { city: \"Cairo\" } };\nconsole.log(user?.address?.city ?? \"Unknown\");",
+      "expected": "Unknown",
+      "explanation": "Optional chaining يرجع undefined و ?? يعوض بالقيمة Unknown."
+    },
+    {
+      "id": "js_p_13",
+      "level": 7,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "أي طريقة تحول نص JSON إلى كائن JavaScript؟",
+      "options": ["JSON.stringify()", "JSON.parse()", "JSON.decode()", "Object.fromJSON()"],
+      "correctIndex": 1,
+      "explanation": "JSON.parse() تحول النص إلى كائن بينما stringify() تفعل العكس."
+    },
+    {
+      "id": "js_p_14",
+      "level": 7,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "ما ناتج Set التالي؟",
+      "code": "const s = new Set([1, 2, 2, 3, 1]);\nconsole.log(s.size);",
+      "expected": "3",
+      "explanation": "Set تحتفظ بالقيم الفريدة فقط (1, 2, 3) فالحجم 3."
+    },
+    {
+      "id": "js_p_15",
+      "level": 8,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "في Event Loop، أيهما يُنفذ أولاً بعد انتهاء Call Stack الحالي؟",
+      "options": [
+        "setTimeout(..., 0)",
+        "Microtasks مثل Promise.then()",
+        "setInterval",
+        "requestAnimationFrame بعد ثانية"
+      ],
+      "correctIndex": 1,
+      "explanation": "طابور Microtasks (مثل Promise callbacks) له أولوية قبل Macrotasks مثل setTimeout."
+    },
+    {
+      "id": "js_p_16",
+      "level": 8,
+      "type": "predict_output",
+      "timeLimitSec": 50,
+      "prompt": "ما ناتج Closure التالي؟",
+      "code": "function makeCounter() {\n  let c = 0;\n  return () => ++c;\n}\nconst inc = makeCounter();\ninc();\nconsole.log(inc());",
+      "expected": "2",
+      "explanation": "الدالة الداخلية تحتفظ بالمرجع للمتغير c بين الاستدعاءات، فتطبع 2."
+    }
+  ]
+}

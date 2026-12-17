@@ -1,0 +1,285 @@
+[
+  {
+    "id": "js_ar_01",
+    "language": "javascript",
+    "title": "تنسيق رسالة ترحيب باستخدام Template Literals",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "real_world",
+    "tags": ["strings", "functions", "template-literals"],
+    "scenario": "تذكرة واجهة المستخدم #201: اكتب دالة formatBadge(name, track) ترجع النص بصيغة \"[TRACK] name\" مع تحويل track لأحرف كبيرة.",
+    "sirajIntro": "تذكرة JS الأولى! استخدم Template Literals مع toUpperCase() عشان الشارة تطلع موحدة دايماً.",
+    "kokoComment": "يعني formatBadge(\"Omar\", \"web\") ترجع \"[WEB] Omar\"!",
+    "examples": [{ "input": "formatBadge('Omar', 'web')", "output": "[WEB] Omar" }],
+    "constraints": ["أرجع النص من الدالة formatBadge ولا تعتمد على console.log فقط"],
+    "starterCode": "function formatBadge(name, track) {\n  // اكتب الحل هنا\n}\n",
+    "solutionCode": "function formatBadge(name, track) {\n  return `[${String(track).toUpperCase()}] ${name.trim()}`;\n}",
+    "visibleTests": [
+      { "assertion": "formatBadge('Omar', 'web') === '[WEB] Omar'", "description": "formatBadge('Omar', 'web')" }
+    ],
+    "hiddenTests": [
+      { "assertion": "formatBadge(' Salma ', 'ai') === '[AI] Salma'", "description": "تنظيف المسافات وتحويل Track" }
+    ],
+    "hints": [
+      "استخدم track.toUpperCase() لتحويل المسار لحروف كبيرة.",
+      "استخدم name.trim() لتنظيف المسافات.",
+      "return `[${track.toUpperCase()}] ${name.trim()}`;"
+    ],
+    "explanation": "تنظيف المدخلات النصية مع Template Literals يمنح تنسيقاً ثابتاً ومقروءاً في مكونات الواجهة."
+  },
+  {
+    "id": "js_ar_02",
+    "language": "javascript",
+    "title": "إصلاح خطأ == vs ===",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "bug_hunt",
+    "tags": ["equality", "types", "debugging"],
+    "scenario": "الدالة isAuthorized(pin) تسمح للمستخدم بالدخول لو كتب \"0\" أو false بسبب المقارنة المرنة ==! أصلحها لتقبل الرقم 0 أو 1234 فقط كأرقام صالحة، أي تتحقق من === 1234.",
+    "sirajIntro": "تذكرة أمنية #202: في JavaScript المقارنة بـ == بتعمل تحويل تلقائي خطير للأنواع! استخدم === دائماً.",
+    "kokoComment": "يعني \"1234\" كنص لازم يطلع false والرقم 1234 بس هو اللي يطلع true!",
+    "examples": [
+      { "input": "isAuthorized(1234)", "output": "true" },
+      { "input": "isAuthorized('1234')", "output": "false" }
+    ],
+    "constraints": ["تحقق من النوع والقيمة معاً"],
+    "starterCode": "function isAuthorized(pin) {\n  return pin == 1234;\n}\n",
+    "solutionCode": "function isAuthorized(pin) {\n  return pin === 1234;\n}",
+    "visibleTests": [
+      { "assertion": "isAuthorized(1234) === true && isAuthorized('1234') === false", "description": "رفض النص وقبول الرقم 1234" }
+    ],
+    "hiddenTests": [
+      { "assertion": "isAuthorized(null) === false && isAuthorized(0) === false", "description": "رفض القيم الأخرى" }
+    ],
+    "hints": [
+      "استبدل معامل المقارنة == بمعامل المطابقة الصارمة ===.",
+      "=== تفحص القيمة والنوع معاً دون تحويل تلقائي.",
+      "return pin === 1234;"
+    ],
+    "explanation": "المقارنة الصارمة === تمنع ثغرات Type Coercion الشائعة في JavaScript."
+  },
+  {
+    "id": "js_ar_03",
+    "language": "javascript",
+    "title": "حساب فاتورة السلة مع الضريبة",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "real_world",
+    "tags": ["arrays", "reduce", "math"],
+    "scenario": "اكتب دالة calcTotal(items) تستقبل مصفوفة كائنات { price, qty } وتحسب إجمالي السعر بعد إضافة ضريبة 14% مقرباً لأقرب رقمين عشريين (كـ Number).",
+    "sirajIntro": "تذكرة #203: استخدم reduce() أو حلقة for لحساب المجموع ثم اضرب في 1.14.",
+    "kokoComment": "وعشان التقريب الرقمي بستخدم Number(total.toFixed(2))!",
+    "examples": [{ "input": "calcTotal([{price: 50, qty: 2}])", "output": "114" }],
+    "constraints": ["ترجع 0 للمصفوفة الفارغة"],
+    "starterCode": "function calcTotal(items) {\n  // احسب المجموع * 1.14\n}\n",
+    "solutionCode": "function calcTotal(items) {\n  const sub = items.reduce((acc, it) => acc + it.price * it.qty, 0);\n  return Number((sub * 1.14).toFixed(2));\n}",
+    "visibleTests": [
+      { "assertion": "calcTotal([{price: 50, qty: 2}]) === 114", "description": "عنصر واحد بكمية 2" }
+    ],
+    "hiddenTests": [
+      { "assertion": "calcTotal([]) === 0 && calcTotal([{price: 10, qty: 1}, {price: 20, qty: 2}]) === 57", "description": "فراغ وعناصر متعددة" }
+    ],
+    "hints": [
+      "استعمل items.reduce((sum, item) => sum + item.price * item.qty, 0).",
+      "اضرب المجموع في 1.14 لإضافة ضريبة 14%.",
+      "قرّب الناتج بـ Number((sub * 1.14).toFixed(2))."
+    ],
+    "explanation": "الدمج بين reduce و toFixed(2) ثم التحويل إلى Number يتجنب أخطاء الفاصلة العائمة مثل 113.999999999."
+  },
+  {
+    "id": "js_ar_04",
+    "language": "javascript",
+    "title": "تصفية وترتيب الطلاب الناجحين",
+    "difficulty": "medium",
+    "minLevel": 2,
+    "category": "data_wrangling",
+    "tags": ["filter", "map", "sort"],
+    "scenario": "اكتب دالة getTopNames(students) تستقبل مصفوفة { name, score } وترجع مصفوفة أسماء الطلاب الذين درجتهم >= 60 مرتبين تنازلياً حسب الدرجة.",
+    "sirajIntro": "تذكرة #204: خلي بالك إن sort() بتعدل المصفوفة الأصلية! انسخها بـ [...arr] أو اعمل filter() الأول.",
+    "kokoComment": "filter() بترجع مصفوفة جديدة بالفعل، فـ filter ثم sort ثم map حل أنيق جداً!",
+    "examples": [{ "input": "[{name:'A',score:50},{name:'B',score:80},{name:'C',score:90}]", "output": "['C','B']" }],
+    "constraints": ["لا تعدّل المصفوفة الأصلية"],
+    "starterCode": "function getTopNames(students) {\n  // filter -> sort -> map\n}\n",
+    "solutionCode": "function getTopNames(students) {\n  return students\n    .filter((s) => s.score >= 60)\n    .sort((a, b) => b.score - a.score)\n    .map((s) => s.name);\n}",
+    "visibleTests": [
+      { "assertion": "JSON.stringify(getTopNames([{name:'A',score:50},{name:'B',score:80},{name:'C',score:90}])) === JSON.stringify(['C','B'])", "description": "تصفية وترتيب الأسماء" }
+    ],
+    "hiddenTests": [
+      { "assertion": "JSON.stringify(getTopNames([{name:'X',score:60}])) === JSON.stringify(['X']) && JSON.stringify(getTopNames([{name:'Y',score:59}])) === '[]'", "description": "حدود 60 و 59" }
+    ],
+    "hints": [
+      "استعمل students.filter(s => s.score >= 60).",
+      "رتّب تنازلياً بـ .sort((a, b) => b.score - a.score).",
+      "حوّل للأسماء بـ .map(s => s.name)."
+    ],
+    "explanation": "تسلسل filter -> sort -> map هو نمط برمجي وظيفي نظيف لا يشوّه البيانات الأصلية."
+  },
+  {
+    "id": "js_ar_05",
+    "language": "javascript",
+    "title": "اكتشاف خطأ مرجع الكائن (Mutation Bug)",
+    "difficulty": "medium",
+    "minLevel": 2,
+    "category": "bug_hunt",
+    "tags": ["objects", "spread", "immutability"],
+    "scenario": "الدالة applyBonus(user, extra) بتزود نقاط user القديم نفسه بدل ما ترجع نسخة جديدة محدثة! أصلحها لترجع كائناً جديداً بزيادة extra على xp بدون تغيير الكائن الأصلي.",
+    "sirajIntro": "تذكرة #205: في React و JS الحديثة تعديل الكائنات مباشرة يسبب أخطاء خفية. استخدم { ...user }!",
+    "kokoComment": "يعني أرجع { ...user, xp: user.xp + extra } فيفضل user الأصلي سليم!",
+    "examples": [{ "input": "applyBonus({name:'Ali', xp:10}, 5)", "output": "{name:'Ali', xp:15}" }],
+    "constraints": ["الكائن الأصلي لا يتغير"],
+    "starterCode": "function applyBonus(user, extra) {\n  user.xp += extra;\n  return user;\n}\n",
+    "solutionCode": "function applyBonus(user, extra) {\n  return { ...user, xp: user.xp + extra };\n}",
+    "visibleTests": [
+      { "assertion": "((u) => { const r = applyBonus(u, 5); return r.xp === 15 && u.xp === 10; })({name:'Ali', xp:10})", "description": "عدم تعديل الكائن الأصلي" }
+    ],
+    "hiddenTests": [
+      { "assertion": "((u) => { const r = applyBonus(u, 20); return r !== u && r.xp === 20 && u.xp === 0; })({id:1, xp:0})", "description": "مرجع جديد تماماً" }
+    ],
+    "hints": [
+      "تجنب user.xp += extra لأنها تعدل الكائن الممرر.",
+      "انسخ خصائص الكائن بمعامل الانتشار ...user.",
+      "return { ...user, xp: user.xp + extra };"
+    ],
+    "explanation": "معامل الانتشار Spread Operator ينشئ نسخة سطحية جديدة مع تحديث الحقل المطلوب فقط (Immutability)."
+  },
+  {
+    "id": "js_ar_06",
+    "language": "javascript",
+    "title": "منع انهيار القيم المفقودة Nullish Safety",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "production_incident",
+    "tags": ["optional-chaining", "nullish", "edge-cases"],
+    "scenario": "الواجهة تنهار بـ TypeError لما بروفايل الطالب مافيهوش profile.university.name أو profile يكون null! اكتب دالة getUniName(profile) ترجع اسم الجامعة أو \"غير محدد\" بأمان، مع المحافظة على النص الفارغ لو غير موجود فقط عند null/undefined.",
+    "sirajIntro": "تذكرة طوارئ #206: استخدم Optional Chaining (?.) و Nullish Coalescing (??).",
+    "kokoComment": "profile?.university?.name ?? 'غير محدد' — مختصرة وآمنة 100%!",
+    "examples": [{ "input": "getUniName(null)", "output": "غير محدد" }],
+    "constraints": ["لا ترمي أي خطأ عند null أو undefined"],
+    "starterCode": "function getUniName(profile) {\n  return profile.university.name;\n}\n",
+    "solutionCode": "function getUniName(profile) {\n  return profile?.university?.name ?? 'غير محدد';\n}",
+    "visibleTests": [
+      { "assertion": "getUniName(null) === 'غير محدد' && getUniName({university:{name:'NCTU'}}) === 'NCTU'", "description": "قراءة آمنة لاسم الجامعة" }
+    ],
+    "hiddenTests": [
+      { "assertion": "getUniName({}) === 'غير محدد' && getUniName({university:{}}) === 'غير محدد'", "description": "كائنات ناقصة" }
+    ],
+    "hints": [
+      "استعمل ?. قبل الوصول إلى university ثم قبل name.",
+      "استعمل ?? 'غير محدد' كقيمة بديلة.",
+      "return profile?.university?.name ?? 'غير محدد';"
+    ],
+    "explanation": "الدمج بين ?. و ?? يحمي التطبيق من أخطاء Cannot read properties of null/undefined."
+  },
+  {
+    "id": "js_ar_07",
+    "language": "javascript",
+    "title": "تجميع العناصر حسب الفئة (Group By)",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "data_wrangling",
+    "tags": ["objects", "arrays", "grouping"],
+    "scenario": "اكتب دالة countByLang(submissions) تستقبل مصفوفة نصوص مثل ['py','js','py'] وترجع كائناً بعدد كل لغة { py: 2, js: 1 }.",
+    "sirajIntro": "تذكرة #207: عدّ التكرارات في Object بكفاءة O(n) هو أساس تقارير التحليلات.",
+    "kokoComment": "لكل عنصر lang أعمل acc[lang] = (acc[lang] ?? 0) + 1!",
+    "examples": [{ "input": "['py','js','py']", "output": "{py:2, js:1}" }],
+    "constraints": ["المصفوفة قد تكون فارغة"],
+    "starterCode": "function countByLang(submissions) {\n  // اكتب الحل هنا\n}\n",
+    "solutionCode": "function countByLang(submissions) {\n  const counts = {};\n  for (const lang of submissions) {\n    counts[lang] = (counts[lang] ?? 0) + 1;\n  }\n  return counts;\n}",
+    "visibleTests": [
+      { "assertion": "((r) => r.py === 2 && r.js === 1)(countByLang(['py','js','py']))", "description": "عدّ اللغات" }
+    ],
+    "hiddenTests": [
+      { "assertion": "Object.keys(countByLang([])).length === 0", "description": "مصفوفة فارغة" }
+    ],
+    "hints": [
+      "أنشئ كائناً فارغاً const counts = {}.",
+      "مرّ على submissions وحدّث counts[lang] = (counts[lang] ?? 0) + 1.",
+      "أرجع counts."
+    ],
+    "explanation": "بناء قاموس التكرارات في مرور واحد أسرع وأوضح من الفلترة المتكررة لكل فئة."
+  },
+  {
+    "id": "js_ar_08",
+    "language": "javascript",
+    "title": "حذف التكرار بـ Set وتسطيح المصفوفات",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "refactor",
+    "tags": ["set", "flat", "arrays"],
+    "scenario": "اكتب دالة mergeUniqueTags(groups) تستقبل مصفوفة من المصفوفات مثل [['js','web'],['web','css']] وترجع مصفوفة واحدة بدون تكرار بنفس ترتيب أول ظهور.",
+    "sirajIntro": "تذكرة #208: Array.prototype.flat() مع Set في ES2022 يخلصوا المهمة في سطر!",
+    "kokoComment": "[...new Set(groups.flat())] — يا سلام على البساطة!",
+    "examples": [{ "input": "[['js','web'],['web','css']]", "output": "['js','web','css']" }],
+    "constraints": ["حافظ على الترتيب"],
+    "starterCode": "function mergeUniqueTags(groups) {\n  // اكتب الحل هنا\n}\n",
+    "solutionCode": "function mergeUniqueTags(groups) {\n  return [...new Set(groups.flat())];\n}",
+    "visibleTests": [
+      { "assertion": "JSON.stringify(mergeUniqueTags([['js','web'],['web','css']])) === JSON.stringify(['js','web','css'])", "description": "تسطيح وحذف المكرر" }
+    ],
+    "hiddenTests": [
+      { "assertion": "JSON.stringify(mergeUniqueTags([[], ['a','a']])) === JSON.stringify(['a'])", "description": "مصفوفة فارغة ومكررة" }
+    ],
+    "hints": [
+      "ادمج المصفوفات المتداخلة بـ groups.flat().",
+      "مررها إلى new Set(...) لحذف المكرر مع الحفاظ على الترتيب.",
+      "حوّل الـ Set لمصفوفة بـ [...new Set(groups.flat())]."
+    ],
+    "explanation": "Set في JavaScript تحفظ ترتيب الإدراج قياسياً، وبدمجها مع flat() تحصل على كود نظيف ومختصر."
+  },
+  {
+    "id": "js_ar_09",
+    "language": "javascript",
+    "title": "التحقق من الجناس (Anagram Checker)",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "algorithms",
+    "tags": ["strings", "hashing", "edge-cases"],
+    "scenario": "اكتب دالة isAnagram(a, b) ترجع true إذا كانت الكلمتان تحتويان على نفس الحروف بنفس العدد (تجاهل حالة الأحرف والمسافات)، وإلا false.",
+    "sirajIntro": "تذكرة #209: تجاهل المسافات وحالة الأحرف ثم قارن تكرار كل حرف!",
+    "kokoComment": "أقدر أنظف النص بـ toLowerCase().replace(/\\s+/g, '') وبعدين أرتب الحروف أو أعدها!",
+    "examples": [{ "input": "isAnagram('Listen', 'Silent')", "output": "true" }],
+    "constraints": ["تجاهل المسافات وحالة الأحرف"],
+    "starterCode": "function isAnagram(a, b) {\n  // اكتب الحل هنا\n}\n",
+    "solutionCode": "function isAnagram(a, b) {\n  const norm = (s) => s.toLowerCase().replace(/\\s+/g, '').split('').sort().join('');\n  return norm(a) === norm(b);\n}",
+    "visibleTests": [
+      { "assertion": "isAnagram('Listen', 'Silent') === true && isAnagram('Code', 'Node') === false", "description": "حالة صحيحة وخاطئة" }
+    ],
+    "hiddenTests": [
+      { "assertion": "isAnagram('Dormitory', 'Dirty room') === true", "description": "تجاهل المسافات" }
+    ],
+    "hints": [
+      "حوّل كل نص إلى lowercase واحذف المسافات.",
+      "قسّم النص لمصفوفة حروف ثم رتبها وادمجها.",
+      "قارن الناتجين."
+    ],
+    "explanation": "التطبيع Normalization قبل المقارنة يضمن دقة الخوارزمية أمام اختلاف المسافات وحالة الأحرف."
+  },
+  {
+    "id": "js_ar_10",
+    "language": "javascript",
+    "title": "دالة Memoize لتسريع الحسابات",
+    "difficulty": "hard",
+    "minLevel": 4,
+    "category": "performance",
+    "tags": ["closures", "map", "caching"],
+    "scenario": "اكتب دالة memoize(fn) تستقبل دالة من معامل واحد وتُرجع دالة تخزّن نتائج الاستدعاءات السابقة في Map فلا تُستدعى fn مرة ثانية لنفس المدخل.",
+    "sirajIntro": "تذكرة #210: الـ Closures مع Map في JavaScript سر أساسي في تحسين الأداء!",
+    "kokoComment": "أخزن cache = new Map() جوه memoize وأتحقق بـ cache.has(arg)!",
+    "examples": [{ "input": "const m = memoize(x => x*2); m(5); m(5);", "output": "10 (fn runs once)" }],
+    "constraints": ["احفظ النتيجة حتى لو كانت 0 أو false أو undefined"],
+    "starterCode": "function memoize(fn) {\n  // اكتب الحل هنا باستخدام Map\n}\n",
+    "solutionCode": "function memoize(fn) {\n  const cache = new Map();\n  return function (arg) {\n    if (cache.has(arg)) return cache.get(arg);\n    const val = fn(arg);\n    cache.set(arg, val);\n    return val;\n  };\n}",
+    "visibleTests": [
+      { "assertion": "(() => { let calls = 0; const sq = memoize(x => { calls++; return x * x; }); const a = sq(4); const b = sq(4); return a === 16 && b === 16 && calls === 1; })()", "description": "استدعاء واحد فقط لنفس المدخل" }
+    ],
+    "hiddenTests": [
+      { "assertion": "(() => { let c = 0; const z = memoize(() => { c++; return 0; }); z(1); z(1); return c === 1 && z(1) === 0; })()", "description": "التعامل الصحيح مع القيمة 0 في الكاش" }
+    ],
+    "hints": [
+      "استعمل cache.has(arg) وليس if (cache.get(arg)) حتى لا تفشل مع القيمة 0.",
+      "خزّن النتيجة بـ cache.set(arg, val).",
+      "أرجع القيمة المخزنة عند التكرار."
+    ],
+    "explanation": "فحص cache.has(key) ضروري لأن القيمة المخزنة قد تكون falsy مثل 0 أو false، والـ Closure تحفظ الـ Map بين الاستدعاءات."
+  }
+]

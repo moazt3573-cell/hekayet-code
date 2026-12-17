@@ -1,0 +1,59 @@
+{
+  "id": "2.2",
+  "language": "htmlcss",
+  "level": 2,
+  "order": 2,
+  "title": "سر الصندوق: Padding و Margin",
+  "estMinutes": 7,
+  "concepts": ["padding", "margin", "border", "border-radius"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "يا أستاذ سراج! النص في البطاقة لازق في الحافة أوي وشكلها مضغوط. أوسعه من جوه إزاي؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "ده سر الـ CSS Box Model! padding هي المسافة الداخلية بين المحتوى والإطار، و margin هي المسافة الخارجية بين العنصر واللي جنبه. و border-radius بتدور الزوايا.",
+      "codeSnippet": ".box {\n  padding: 20px;\n  margin: 16px;\n  border-radius: 12px;\n}"
+    },
+    {
+      "type": "mcq",
+      "question": "أي خاصية تضيف مساحة داخلية بين النص وحدود الصندوق؟",
+      "options": ["margin", "padding", "spacing", "border-width"],
+      "correctIndex": 1,
+      "explanation": "padding تصنع فراغاً داخلياً حول المحتوى داخل حدود العنصر."
+    },
+    {
+      "type": "code_challenge",
+      "title": "صندوق أنيق بحدود دائرية",
+      "prompt": "نسّق العنصر .box بحيث يكون له padding يساوي 16px و border-radius يساوي 12px.",
+      "starterCode": "<style>\n  .box {\n    background-color: #1e293b;\n    color: #f8fafc;\n  }\n</style>\n<div class=\"box\">Clean Box Model</div>\n",
+      "solutionCode": "<style>\n  .box {\n    background-color: #1e293b;\n    color: #f8fafc;\n    padding: 16px;\n    border-radius: 12px;\n  }\n</style>\n<div class=\"box\">Clean Box Model</div>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": ".box", "exists": true, "styleProp": "padding-top", "styleEquals": "16px", "description": "padding يساوي 16px" },
+            { "selector": ".box", "exists": true, "styleProp": "border-top-left-radius", "styleEquals": "12px", "description": "border-radius يساوي 12px" }
+          ]
+        }
+      ],
+      "hints": [
+        "أضف سطر padding: 16px; داخل .box.",
+        "أضف سطر border-radius: 12px; داخل .box.",
+        "تأكد إن وحدة px مكتوبة بدون مسافة بين الرقم و px."
+      ],
+      "successMsgs": [
+        "كوكو: فرق السما والأرض! الزوايا الدائرية والمساحة الداخلية خلّت الصندوق احترافي!",
+        "الأستاذ سراج: فهمك للـ Box Model هيوفرلك ساعات في تنسيق أي موقع."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إن padding: 16px و border-radius: 12px مكتوبين جوه .box.",
+        "الأستاذ سراج: راجع اسم الخاصيتين والفاصلة المنقوطة ;."
+      ]
+    }
+  ]
+}

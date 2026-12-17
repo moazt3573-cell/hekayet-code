@@ -1,0 +1,72 @@
+{
+  "id": "2.4",
+  "level": 2,
+  "order": 4,
+  "title": "التحويل بين الأنواع",
+  "estMinutes": 6,
+  "concepts": ["int()", "float()", "str()", "TypeError"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يا أستاذ، طب لو جالي رقم كنص من ملف أو من موقع، زي price_text = \"45\"، أتصرف إزاي وأنا مقدرش أشيل علامات التنصيص بإيدي؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "سؤال معلم! بايثون بتديك أدوات تحويل سحرية (Type Casting): دالة int() بتحول النص لرقم صحيح، و float() لرقم عشري، و str() بتحول الرقم لنص!"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يعني int(\"45\") تديني 45 كرقم أقدر أجمعه وأطرحه؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "تمام! وكمان لو عايز تلزق رقم جوه جملة نصية بالـ + لازم تحوله بـ str(number) الأول عشان ما يطلعش TypeError."
+    },
+    {
+      "type": "predict_output",
+      "code": "x = \"12\"\ny = int(x) + 8\nprint(y)",
+      "expected": "20",
+      "explanation": "int(\"12\") حولت النص \"12\" للرقم 12، وبعدين اتجمع مع 8 فطبع 20."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "في المحرر عندنا سعر كرسين كنصوص وضريبة كرقم عشري. حوّل النصوص لرقم عشري باستخدام float() واحسب الإجمالي 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "حول واحسب الإجمالي",
+      "prompt": "حوّل price_str و tax_str من نصوص لأرقام عشرية باستخدام float()، احسب total، واطبع: Total: <total> باستخدام str(total).",
+      "starterCode": "price_str = \"120.5\"\ntax_str = \"14.5\"\n# حوّلهم واحسب المجموع هنا\ntotal = price_str + tax_str\nprint(\"Total: \" + total)\n",
+      "solutionCode": "price_str = \"120.5\"\ntax_str = \"14.5\"\ntotal = float(price_str) + float(tax_str)\nprint(\"Total: \" + str(total))",
+      "tests": [
+        {
+          "expectedStdout": "Total: 135.0",
+          "description": "التحويل بـ float() و str() وطباعة Total: 135.0"
+        }
+      ],
+      "hints": [
+        "استخدم float(price_str) و float(tax_str) بدل جمع النصوص.",
+        "تأكد إن عند الطباعة بالـ + حولت total لنص باستخدام str(total).",
+        "الناتج المتوقع هو Total: 135.0."
+      ],
+      "successMsgs": [
+        "كوكو: الله! بقى عندي 135.0 بدل ما كان بيلزقهم جمب بعض \"120.514.5\"!",
+        "الأستاذ سراج: لاحظت الفرق المهم ده؟ جمع النصوص بيلزقهم، أما بعد float() بيجمعهم حسابياً."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: لو طلعلك 120.514.5 يبقى لسه بتجمع نصوص! استخدم float() على المتغيرين.",
+        "كوكو: ولو طلعلك TypeError في الـ print، افتكر تحول total بـ str(total)."
+      ]
+    }
+  ]
+}

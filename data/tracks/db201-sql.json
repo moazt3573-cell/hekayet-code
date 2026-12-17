@@ -1,0 +1,34 @@
+{
+  "id": "db201-sql",
+  "title": "قواعد البيانات (SQL) - 14 أسبوع",
+  "titleEn": "Database Systems (SQL) - 14 Weeks",
+  "courseName": "قواعد البيانات العلائقية ولغة SQL",
+  "courseNameEn": "DB201 — Relational Databases & SQL",
+  "language": "sql",
+  "description": "خطة 14 أسبوع لتعلم الاستعلامات، الفلترة، التجميع، الربط بين الجداول JOIN، وبناء التقارير الجامعية.",
+  "descriptionEn": "14-week database track covering SELECT, WHERE, sorting, aggregates, GROUP BY, JOINs, and query labs.",
+  "weeks": [
+    { "week": 1, "title": "مقدمة قواعد البيانات والجداول", "titleEn": "Intro to Relational Tables", "topics": ["tables", "rows", "columns"], "lessonIds": ["1.1"], "arenaTaskIds": ["sql_ar_01"], "lectureNotes": "تمثيل سجلات الجامعة في جداول وعلاقات." },
+    { "week": 2, "title": "الاستعلام الأساسي SELECT و FROM", "titleEn": "SELECT & FROM Queries", "topics": ["SELECT", "FROM", "aliases"], "lessonIds": ["1.1", "1.2"], "arenaTaskIds": ["sql_ar_02"], "lectureNotes": "استرجاع أعمدة محددة وتجنب قراءة بيانات زائدة." },
+    { "week": 3, "title": "الفلترة بالشروط المنطقية WHERE", "titleEn": "Filtering with WHERE", "topics": ["WHERE", "AND", "OR", "LIKE"], "lessonIds": ["1.2"], "arenaTaskIds": ["sql_ar_03"], "lectureNotes": "استخراج الطلاب المتفوقين أو حسب القسم." },
+    { "week": 4, "title": "الترتيب وتحديد عدد النتائج", "titleEn": "ORDER BY & LIMIT", "topics": ["ORDER BY", "ASC", "DESC", "LIMIT"], "lessonIds": ["1.3"], "arenaTaskIds": ["sql_ar_04"], "quizId": "1", "lectureNotes": "ترتيب أوائل الدفعة وتطبيق التصفح Pagination." },
+    { "week": 5, "title": "القيم الفريدة والبحث النصي", "titleEn": "DISTINCT & Pattern Matching", "topics": ["DISTINCT", "IN", "BETWEEN"], "lessonIds": ["1.3"], "arenaTaskIds": ["sql_ar_05"], "lectureNotes": "إزالة التكرار وبناء فلاتر البحث." },
+    { "week": 6, "title": "معمل الاستعلامات المتوسطة", "titleEn": "Intermediate Query Lab", "topics": ["multi-filter", "sorting"], "lessonIds": ["1.2", "1.3"], "arenaTaskIds": ["sql_ar_05"], "quizId": "1", "lectureNotes": "مراجعة شاملة قبل اختبار منتصف الفصل." },
+    { "week": 7, "title": "دوال التجميع الحسابية", "titleEn": "Aggregate Functions", "topics": ["COUNT", "SUM", "AVG", "MIN", "MAX"], "lessonIds": ["2.1"], "arenaTaskIds": ["sql_ar_06"], "lectureNotes": "حساب متوسط التقديرات وإحصائيات الحضور." },
+    { "week": 8, "title": "التجميع حسب الفئات GROUP BY", "titleEn": "Grouping with GROUP BY", "topics": ["GROUP BY", "COUNT per group"], "lessonIds": ["2.1", "2.2"], "arenaTaskIds": ["sql_ar_07"], "lectureNotes": "تقارير عدد الطلاب ومعدل النجاح لكل قسم." },
+    { "week": 9, "title": "تصفية المجموعات HAVING", "titleEn": "Filtering Aggregates with HAVING", "topics": ["HAVING vs WHERE"], "lessonIds": ["2.2"], "arenaTaskIds": ["sql_ar_08"], "lectureNotes": "الفرق الجوهري بين WHERE قبل التجميع و HAVING بعده." },
+    { "week": 10, "title": "ربط الجداول INNER JOIN", "titleEn": "Combining Tables with INNER JOIN", "topics": ["PRIMARY KEY", "FOREIGN KEY", "INNER JOIN"], "lessonIds": ["2.3"], "arenaTaskIds": ["sql_ar_09"], "lectureNotes": "ربط جدول الطلاب بجدول المقررات والأقسام." },
+    { "week": 11, "title": "الربط الخارجي LEFT JOIN", "titleEn": "LEFT JOIN & Unmatched Rows", "topics": ["LEFT JOIN", "IS NULL"], "lessonIds": ["2.3"], "arenaTaskIds": ["sql_ar_10"], "lectureNotes": "اكتشاف الطلاب الذين لم يسجلوا مواداً بعد." },
+    { "week": 12, "title": "الربط متعدد الجداول والتقارير", "titleEn": "Multi-Table Reporting Queries", "topics": ["multi-join", "aliases"], "lessonIds": ["2.2", "2.3"], "arenaTaskIds": ["sql_ar_09", "sql_ar_10"], "quizId": "2", "lectureNotes": "بناء لوحة تقارير كاملة من 3 جداول." },
+    { "week": 13, "title": "تحسين الاستعلامات وتفادي أخطاء JOIN", "titleEn": "Query Hygiene & Cartesian Traps", "topics": ["ON clause", "SQL debugging"], "lessonIds": ["2.3"], "arenaTaskIds": ["sql_ar_08", "sql_ar_10"], "lectureNotes": "حل مشاكل تكرار الصفوف بسبب شروط الربط." },
+    { "week": 14, "title": "المشروع النهائي والاستعداد للامتحان", "titleEn": "Database Final Project & Review", "topics": ["full SQL review"], "lessonIds": ["2.1", "2.2", "2.3"], "arenaTaskIds": ["sql_ar_10"], "quizId": "2", "lectureNotes": "مراجعة شاملة وحل استعلامات عملية بوقت محدد." }
+  ],
+  "finalExam": {
+    "title": "الامتحان العملي النهائي لقواعد البيانات (SQL)",
+    "titleEn": "DB201 SQL Final Exam",
+    "durationMin": 45,
+    "passPercent": 70,
+    "questionCount": 6,
+    "lessonRefs": ["1.3", "2.1", "2.3"]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "level": 1,
+  "title": "اختبار المستوى الأول: أول خطوة",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "l1-q1",
+      "type": "mcq",
+      "question": "أي سطر من دول مكتوب صح في بايثون ومش هيطلع Error؟",
+      "options": [
+        "print(Hello World)",
+        "Print(\"Hello World\")",
+        "print(\"Hello World\")",
+        "print(\"Hello World')"
+      ],
+      "correctIndex": 2,
+      "explanation": "كلمة print لازم تكون حروف صغيرة، والنص لازم يبدأ وينتهي بنفس نوع علامة التنصيص."
+    },
+    {
+      "id": "l1-q2",
+      "type": "mcq",
+      "question": "لو نسيت تقفل القوس في print(\"Hi\"، إيه نوع الخطأ اللي بايثون هيطلعه؟",
+      "options": [
+        "NameError",
+        "SyntaxError",
+        "CommentError",
+        "MathError"
+      ],
+      "correctIndex": 1,
+      "explanation": "نسيان الأقواس أو علامات التنصيص هو خطأ في قواعد الكتابة، واسمه SyntaxError."
+    },
+    {
+      "id": "l1-q3",
+      "type": "predict_output",
+      "prompt": "توقع إيه اللي هيظهر على الشاشة لما الكود ده يشتغل:",
+      "code": "# print(\"One\")\nprint(\"Two\")\nprint(\"Three\")",
+      "expected": "Two\nThree",
+      "explanation": "السطر الأول تعليق عشان بدأ بـ #، فبايثون هتطبع Two وبعدها Three."
+    },
+    {
+      "id": "l1-q4",
+      "type": "predict_output",
+      "prompt": "اكتب الناتج الدقيق للبرنامج ده:",
+      "code": "print(\"Python\", \"3\", sep=\"-\")",
+      "expected": "Python-3",
+      "explanation": "المعامل sep=\"-\" بيحط شرطة بين الكلمتين بدل المسافة الافتراضية."
+    },
+    {
+      "id": "l1-q5",
+      "type": "predict_output",
+      "prompt": "إيه اللي هيطبع على الشاشة؟",
+      "code": "print(\"Hi\", end=\"!\")\nprint(\"Koko\")",
+      "expected": "Hi!Koko",
+      "explanation": "المعامل end=\"!\" بيبدل السطر الجديد بعلامة تعجب، فالكلمة التانية بتتلزق بعدها في نفس السطر."
+    },
+    {
+      "id": "l1-q6",
+      "type": "mcq",
+      "question": "الرمز \\n جوه النص في print() بيعمل إيه؟",
+      "options": [
+        "بيمسح السطر اللي قبله",
+        "بينزل سطر جديد",
+        "بيحط مسافة Tab"
+      ],
+      "correctIndex": 1,
+      "explanation": "\\n هي اختصار Newline وبتنزل المؤشر سطر جديد."
+    },
+    {
+      "id": "l1-q7",
+      "type": "code_challenge",
+      "prompt": "صلح الكود اللي فيه خطأين عشان يطبع: Code is ready في سطر واحد.",
+      "starterCode": "Print(Code is ready)\n",
+      "solutionCode": "print(\"Code is ready\")",
+      "tests": [
+        {
+          "expectedStdout": "Code is ready",
+          "description": "تصحيح حرف P وإضافة علامات التنصيص"
+        }
+      ],
+      "explanation": "تصحيح Print إلى print وإحاطة الجملة بعلامات تنصيص."
+    },
+    {
+      "id": "l1-q8",
+      "type": "code_challenge",
+      "prompt": "اطبع الكلمات A و B و C مفصولة بـ -> (يعني الناتج يكون A->B->C) باستخدام print واحدة و sep.",
+      "starterCode": "# استخدم print واحدة مع sep\n",
+      "solutionCode": "print(\"A\", \"B\", \"C\", sep=\"->\")",
+      "tests": [
+        {
+          "expectedStdout": "A->B->C",
+          "description": "استخدام sep لطباعة A->B->C"
+        }
+      ],
+      "explanation": "تمرير القيم الثلاثة مع sep=\"->\" بيطبعهم مفصولين بالسهم."
+    }
+  ]
+}

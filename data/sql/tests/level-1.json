@@ -1,0 +1,60 @@
+{
+  "level": 1,
+  "title": "اختبار المستوى الأول — أساسيات SELECT والتصفية",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "sql_t1_1",
+      "type": "mcq",
+      "question": "ما الترتيب الصحيح لكتابة استعلام SQL بسيط؟",
+      "options": [
+        "FROM ... SELECT ... WHERE ...",
+        "SELECT ... FROM ... WHERE ...",
+        "WHERE ... SELECT ... FROM ...",
+        "SELECT ... WHERE ... FROM ..."
+      ],
+      "correctIndex": 1,
+      "explanation": "الترتيب القياسي هو SELECT ثم FROM ثم WHERE."
+    },
+    {
+      "id": "sql_t1_2",
+      "type": "mcq",
+      "question": "كيف نتحقق من أن عمود grade قيمته فارغة NULL؟",
+      "options": ["grade = NULL", "grade == NULL", "grade IS NULL", "grade IN NULL"],
+      "correctIndex": 2,
+      "explanation": "نستخدم IS NULL للتحقق من القيم غير المعروفة أو الفارغة."
+    },
+    {
+      "id": "sql_t1_3",
+      "type": "mcq",
+      "question": "ماذا يطابق النمط LIKE 'Tech%'؟",
+      "options": [
+        "أي نص ينتهي بـ Tech",
+        "أي نص يبدأ بكلمة Tech",
+        "كلمة Tech فقط بالضبط",
+        "أي نص بدون Tech"
+      ],
+      "correctIndex": 1,
+      "explanation": "الرمز % يمثل أي عدد من الحروف، لذا 'Tech%' يعني يبدأ بـ Tech."
+    },
+    {
+      "id": "sql_t1_4",
+      "type": "code_challenge",
+      "prompt": "من جدول courses(id, title, credits, track)، استخرج عمود title فقط للدورات التي مسارها track = 'Web' وعدد ساعاتها credits >= 3.",
+      "starterCode": "SELECT title FROM courses\n",
+      "solutionCode": "SELECT title FROM courses WHERE track = 'Web' AND credits >= 3;",
+      "setupSql": "CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, track TEXT); INSERT INTO courses VALUES (1, 'HTML5', 3, 'Web'), (2, 'CSS Grid', 2, 'Web'), (3, 'JS Pro', 4, 'Web'), (4, 'Python AI', 4, 'AI');",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["title"],
+            "expectedRows": [["HTML5"], ["JS Pro"]],
+            "orderSensitive": false,
+            "description": "دورات Web بعدد ساعات >= 3"
+          }
+        }
+      ],
+      "explanation": "استخدم WHERE track = 'Web' AND credits >= 3."
+    }
+  ]
+}

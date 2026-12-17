@@ -1,0 +1,77 @@
+{
+  "id": "1.1",
+  "language": "csharp",
+  "level": 1,
+  "order": 1,
+  "title": "أول برنامج C#",
+  "estMinutes": 6,
+  "concepts": ["Main()", "Console.WriteLine", "string"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "أهلاً يا أستاذ سراج! أنا متحمس لمسار C# عشان عايز أبني APIs بـ .NET وأجرب تطوير الألعاب بـ Unity. هي شبه Java ولا أسهل؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "أهلاً يا كوكو! C# تجمع بين أناقة البناء وقوة منصة .NET. في النسخ التقليدية بنكتب class Program ودالة Main، وبنطبع على الشاشة بأمر Console.WriteLine."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "شوف بساطة أول برنامج C#:",
+      "codeSnippet": "using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Hello C# & .NET!\");\n    }\n}"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "جميل جداً! كلمة using System بتخلينا نستخدم Console على طول بدون كتابة System.Console في كل مرة."
+    },
+    {
+      "type": "mcq",
+      "question": "ما الأمر الصحيح للطباعة على الشاشة في لغة C#؟",
+      "options": [
+        "Console.WriteLine(\"Hello\");",
+        "System.out.println(\"Hello\");",
+        "echo \"Hello\";"
+      ],
+      "correctIndex": 0,
+      "explanation": "ممتاز! في C# نستخدم Console.WriteLine بحرف C و W و L كبيرة."
+    },
+    {
+      "type": "code_challenge",
+      "title": "معاينة محرر C#",
+      "prompt": "استعرض مثال C# في المحرر — سيتم تفعيل التشغيل والاختبار لـ C# قريباً في الخطة المدفوعة.",
+      "starterCode": "using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Hello C# & .NET!\");\n    }\n}\n",
+      "solutionCode": "using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Hello C# & .NET!\");\n    }\n}\n",
+      "tests": [
+        {
+          "expectedStdout": "Hello C# & .NET!",
+          "description": "معاينة طباعة Hello C# & .NET!"
+        }
+      ],
+      "hints": [
+        "أضف using System; في أول الملف.",
+        "استخدم Console.WriteLine داخل static void Main().",
+        "لا تنسَ الفاصلة المنقوطة ;."
+      ],
+      "successMsgs": [
+        "الأستاذ سراج: ممتاز! كده شفت أساسيات برنامج C#."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: راجع الحروف الكبيرة في Console.WriteLine."
+      ]
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "celebrating",
+      "text": "أحسنت يا كوكو! انتهت معاينة الدرس الأول لـ C#. اضغط «أعلمني عند التوفر» عشان نرسل لك إشعاراً بمجرد الإطلاق!"
+    }
+  ]
+}

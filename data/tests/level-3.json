@@ -1,0 +1,112 @@
+{
+  "level": 3,
+  "title": "اختبار المستوى الثالث: القرارات والشروط",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "l3-q1",
+      "type": "predict_output",
+      "prompt": "ما ناتج الطباعة؟",
+      "code": "print(14 // 4)\nprint(14 % 4)",
+      "expected": "3\n2",
+      "explanation": "14 على 4 فيها 3 صحيح (//) والباقي 2 (%)."
+    },
+    {
+      "id": "l3-q2",
+      "type": "mcq",
+      "question": "ما الفرق بين = و == في بايثون؟",
+      "options": [
+        "لا يوجد فرق بينهما",
+        "= لتخزين قيمة في متغير، و == لمقارنة المساواة",
+        "== لتخزين قيمة، و = للمقارنة"
+      ],
+      "correctIndex": 1,
+      "explanation": "= معامل تخصيص (assignment) بينما == معامل مقارنة (comparison) يُرجع True أو False."
+    },
+    {
+      "id": "l3-q3",
+      "type": "predict_output",
+      "prompt": "ماذا يطبع الكود التالي؟",
+      "code": "x = 8\nif x > 10:\n    print(\"Big\")\nelif x > 5:\n    print(\"Medium\")\nelse:\n    print(\"Small\")",
+      "expected": "Medium",
+      "explanation": "8 ليست > 10، ولكنها > 5 لذا ينفذ فرع elif ويطبع Medium."
+    },
+    {
+      "id": "l3-q4",
+      "type": "mcq",
+      "question": "متى ترجع العبارة (A and B) القيمة True؟",
+      "options": [
+        "إذا كان A أو B على الأقل True",
+        "فقط إذا كان كل من A و B يساوي True",
+        "إذا كان الاثنان False"
+      ],
+      "correctIndex": 1,
+      "explanation": "المعامل المنطقي and يشترط تحقق الطرفين معاً."
+    },
+    {
+      "id": "l3-q5",
+      "type": "predict_output",
+      "prompt": "توقع ناتج تشغيل الكود:",
+      "code": "msg = \"\"\nif msg:\n    print(\"Full\")\nelse:\n    print(\"Empty\")",
+      "expected": "Empty",
+      "explanation": "النص الفاضي \"\" قيمته Falsy، لذا يتجه البرنامج إلى else ويطبع Empty."
+    },
+    {
+      "id": "l3-q6",
+      "type": "mcq",
+      "question": "ماذا يحدث إذا نسيت المسافات البادئة (Indentation) داخل بلوك if؟",
+      "options": [
+        "بايثون يضيفها تلقائياً",
+        "يظهر IndentationError",
+        "يتجاهل الشرط"
+      ],
+      "correctIndex": 1,
+      "explanation": "بايثون تعتمد على المسافات البادئة لتحديد نطاق الشروط، ونسيانها يسبب IndentationError."
+    },
+    {
+      "id": "l3-q7",
+      "type": "code_challenge",
+      "prompt": "اقرأ رقماً صحيحاً n من input(). إذا كان الرقم زوجياً (n % 2 == 0) اطبع Even، وإلا اطبع Odd.",
+      "starterCode": "n = int(input())\n# تحقق هل n زوجي أم فردي\n",
+      "solutionCode": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+      "tests": [
+        {
+          "stdin": "8\n",
+          "expectedStdout": "Even",
+          "description": "الرقم 8 زوجي"
+        },
+        {
+          "stdin": "13\n",
+          "expectedStdout": "Odd",
+          "description": "اختبار خفي: الرقم 13 فردي"
+        }
+      ],
+      "explanation": "باقي قسمة أي عدد زوجي على 2 هو 0."
+    },
+    {
+      "id": "l3-q8",
+      "type": "code_challenge",
+      "prompt": "اقرأ درجة الحرارة temp (int). إذا كانت >= 30 اطبع Hot، وإلا إذا كانت >= 18 اطبع Nice، وإلا اطبع Cold.",
+      "starterCode": "temp = int(input())\n# اكتب شروط درجة الحرارة\n",
+      "solutionCode": "temp = int(input())\nif temp >= 30:\n    print(\"Hot\")\nelif temp >= 18:\n    print(\"Nice\")\nelse:\n    print(\"Cold\")",
+      "tests": [
+        {
+          "stdin": "35\n",
+          "expectedStdout": "Hot",
+          "description": "درجة 35 حارة"
+        },
+        {
+          "stdin": "22\n",
+          "expectedStdout": "Nice",
+          "description": "اختبار خفي: درجة 22 لطيفة"
+        },
+        {
+          "stdin": "10\n",
+          "expectedStdout": "Cold",
+          "description": "اختبار خفي: درجة 10 باردة"
+        }
+      ],
+      "explanation": "ترتيب الشروط التنازلي (>= 30 ثم >= 18 ثم else) يغطي كل الحالات."
+    }
+  ]
+}

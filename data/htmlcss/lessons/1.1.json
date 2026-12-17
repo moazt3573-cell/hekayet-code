@@ -1,0 +1,71 @@
+{
+  "id": "1.1",
+  "language": "htmlcss",
+  "level": 1,
+  "order": 1,
+  "title": "أول صفحة HTML لكوكو",
+  "estMinutes": 5,
+  "concepts": ["h1", "p", "HTML structure"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يا أستاذ سراج! أنا عايز أبني موقع تعريفي لنادي البرمجة في الجامعة التكنولوجية، نبدأ منين؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً يا بطل! أي صفحة ويب بتبدأ بلغة HTML اللي بتحدد هيكل الصفحة بوسوم (Tags). العنوان الرئيسي بنكتبه جوه <h1>...</h1> والفقرة جوه <p>...</p>.",
+      "codeSnippet": "<h1>Hekayet Tech Club</h1>\n<p>Welcome to our campus builders hub.</p>"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "طب لو نسيت قفلة الوسم </p> أو </h1>، إيه اللي يحصل؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "thinking",
+      "text": "المتصفح ممكن يحاول يخمن بس هيبوظ شكل الصفحة كلها! القاعدة الذهبية: كل وسم تفتحه <tag> لازم تقفله </tag>."
+    },
+    {
+      "type": "mcq",
+      "question": "أي وسم يُستخدم لكتابة العنوان الرئيسي الأكبر في صفحة HTML؟",
+      "options": ["<title-main>", "<h1>", "<p>", "<head>"],
+      "correctIndex": 1,
+      "explanation": "الوسم <h1> مخصص للعنوان الرئيسي في الصفحة، بينما <p> للفقرات النصية."
+    },
+    {
+      "type": "code_challenge",
+      "title": "أنشئ بطاقة تعريفية",
+      "prompt": "اكتب عنصر <h1> يحتوي على الكلمة Tech Club وعنصر <p> يحتوي على الكلمة Cairo ثم شغّل الكود.",
+      "starterCode": "<!-- اكتب الوسوم هنا -->\n<h1></h1>\n<p></p>\n",
+      "solutionCode": "<h1>Tech Club</h1>\n<p>Students in Cairo building projects.</p>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": "h1", "exists": true, "textIncludes": "Tech Club", "description": "وجود <h1> يحتوي على Tech Club" },
+            { "selector": "p", "exists": true, "textIncludes": "Cairo", "description": "وجود <p> يحتوي على Cairo" }
+          ]
+        }
+      ],
+      "hints": [
+        "اكتب النص Tech Club بين <h1> و </h1>.",
+        "اكتب أي جملة تحتوي على Cairo بين <p> و </p>.",
+        "<h1>Tech Club</h1>\n<p>Cairo Tech Hub</p>"
+      ],
+      "successMsgs": [
+        "كوكو: بص المعاينة الحية اتغيرت فوراً إزاي! شكلها نضيف جداً!",
+        "الأستاذ سراج: ممتاز يا بطل، كده بنيت أول هيكل HTML سليم."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إن في <h1> جواه Tech Club و <p> جواه Cairo.",
+        "الأستاذ سراج: راجع حالة الحروف وقفلة الوسوم </h1 > و </p>."
+      ]
+    }
+  ]
+}

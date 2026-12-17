@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "level": 1,
+      "titleAr": "هيكل صفحة الويب HTML5",
+      "titleEn": "HTML5 Semantic Structure",
+      "description": "فهم الوسوم الأساسية، العناوين، الفقرات، القوائم، والروابط الدلالية.",
+      "badgeId": "hc_level_1",
+      "badgeTitle": "مهندس الهيكل",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "1.1", "order": 1, "title": "أول صفحة HTML لكوكو", "storyHook": "العنوان الرئيسي والفقرة التعريفية", "concepts": ["h1", "p", "HTML structure"], "challengeIdea": "أنشئ بطاقة تعريفية", "status": "coming_soon" },
+        { "id": "1.2", "order": 2, "title": "القوائم والروابط الذكية", "storyHook": "تنظيم قائمة دورات الجامعة", "concepts": ["ul", "li", "a"], "challengeIdea": "قائمة روابط متصلة", "status": "coming_soon" },
+        { "id": "1.3", "order": 3, "title": "الوسوم الدلالية والإتاحة", "storyHook": "صفحة يفهمها المتصفح وقارئ الشاشة", "concepts": ["header", "main", "footer", "alt"], "challengeIdea": "هيكلة صفحة مقالة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 2,
+      "titleAr": "الألوان والخطوط و Box Model",
+      "titleEn": "CSS Colors & Box Model",
+      "description": "تلوين العناصر وضبط الهوامش والحشو والحدود بدقة.",
+      "badgeId": "hc_level_2",
+      "badgeTitle": "رسام الواجهات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "2.1", "order": 1, "title": "المحددات والألوان", "storyHook": "تلوين زر وشعار التطبيق", "concepts": ["class selector", "color", "background-color"], "challengeIdea": "تنسيق بطاقة ملونة", "status": "coming_soon" },
+        { "id": "2.2", "order": 2, "title": "سر الصندوق: Padding و Margin", "storyHook": "لماذا التصق النص بالإطار؟", "concepts": ["padding", "margin", "border", "border-radius"], "challengeIdea": "صندوق أنيق بحدود دائرية", "status": "coming_soon" },
+        { "id": "2.3", "order": 3, "title": "المحددات المتقدمة و Specificity", "storyHook": "من يكسب لو تعارضت القواعد؟", "concepts": ["id", "class", "specificity"], "challengeIdea": "تخصيص تنسيق عنصر محدد", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 3,
+      "titleAr": "تخطيط Flexbox الاحترافي",
+      "titleEn": "Modern Flexbox Layouts",
+      "description": "ترتيب البطاقات وشرائط التنقل بمرونة وسهولة.",
+      "badgeId": "hc_level_3",
+      "badgeTitle": "سيد المحاذاة",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "3.1", "order": 1, "title": "مقدمة إلى display: flex", "storyHook": "صف عناصر بجانب بعضها", "concepts": ["display: flex", "gap", "justify-content"], "challengeIdea": "شريط تنقل أفقي", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 4,
+      "titleAr": "الشبكات CSS Grid والتموضع",
+      "titleEn": "CSS Grid & Positioning",
+      "description": "بناء شبكات Bento احترافية والتحكم في موضع العناصر.",
+      "badgeId": "hc_level_4",
+      "badgeTitle": "مهندس الشبكات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "4.1", "order": 1, "title": "شبكة البطاقات بـ Grid", "storyHook": "تصميم لوحة معلومات", "concepts": ["display: grid", "grid-template-columns"], "challengeIdea": "شبكة 3 أعمدة", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 5,
+      "titleAr": "التصميم المتجاوب Media Queries",
+      "titleEn": "Responsive Design",
+      "description": "جعل الموقع يبدو رائعاً على الموبايل واللابتوب.",
+      "badgeId": "hc_level_5",
+      "badgeTitle": "مصمم كل الشاشات",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "5.1", "order": 1, "title": "Media Queries & rem", "storyHook": "إنقاذ الصفحة على شاشة الهاتف", "concepts": ["@media", "rem", "responsive"], "challengeIdea": "تخطيط متجاوب", "status": "coming_soon" }
+      ]
+    },
+    {
+      "level": 6,
+      "titleAr": "المتغيرات والحركات ومشروع صفحة هبوط",
+      "titleEn": "CSS Variables & Landing Project",
+      "description": "بناء صفحة هبوط حديثة بوضع داكن ومتغيرات CSS.",
+      "badgeId": "hc_level_6",
+      "badgeTitle": "مصمم واجهات محترف",
+      "status": "coming_soon",
+      "lessons": [
+        { "id": "6.1", "order": 1, "title": "بناء بطاقة منتج متكاملة", "storyHook": "لمسات احترافية نهائية", "concepts": [":root", "var()", "transitions"], "challengeIdea": "صفحة هبوط كاملة", "status": "coming_soon" }
+      ]
+    }
+  ]
+}

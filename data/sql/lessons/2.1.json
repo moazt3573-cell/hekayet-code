@@ -1,0 +1,66 @@
+{
+  "id": "2.1",
+  "language": "sql",
+  "level": 2,
+  "order": 1,
+  "title": "الترتيب ORDER BY و LIMIT",
+  "estMinutes": 6,
+  "concepts": ["ORDER BY", "DESC", "LIMIT"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "العميد طلب قائمة أوائل الدفعة الـ 3 بالترتيب من الأعلى للأقل. أرتب الجدول إزاي؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "بنستخدم ORDER BY وبعدها اسم العمود! الافتراضي ASC (تصاعدي من الصغير للكبير)، ولو عايز من الأكبر للأصغر بنضيف DESC. وبعدها LIMIT تحدد كام صف عايزهم.",
+      "codeSnippet": "SELECT name, score FROM exams\nORDER BY score DESC\nLIMIT 3;"
+    },
+    {
+      "type": "mcq",
+      "question": "أي كلمة ترتب النتائج من الأعلى إلى الأقل (تنازلياً)؟",
+      "options": ["ASC", "TOP", "DESC", "REVERSE"],
+      "correctIndex": 2,
+      "explanation": "DESC اختصار لـ Descending وتُرتب النتائج من الأكبر للأصغر."
+    },
+    {
+      "type": "code_challenge",
+      "title": "أعلى 3 درجات",
+      "prompt": "اجلب name و score من جدول exams مرتبين تنازلياً حسب score وأظهر أعلى 3 طلاب فقط.",
+      "starterCode": "SELECT name, score FROM exams;\n",
+      "solutionCode": "SELECT name, score FROM exams ORDER BY score DESC LIMIT 3;",
+      "setupSql": "CREATE TABLE exams (id INTEGER PRIMARY KEY, name TEXT, score INTEGER); INSERT INTO exams VALUES (1, 'Tarek', 82), (2, 'Laila', 98), (3, 'Ziad', 91), (4, 'Mariam', 95), (5, 'Nabil', 76);",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["name", "score"],
+            "expectedRows": [
+              ["Laila", 98],
+              ["Mariam", 95],
+              ["Ziad", 91]
+            ],
+            "orderSensitive": true,
+            "description": "أعلى 3 طلاب مرتبين تنازلياً"
+          }
+        }
+      ],
+      "hints": [
+        "أضف ORDER BY score DESC بعد FROM exams.",
+        "أضف LIMIT 3 في نهاية الاستعلام.",
+        "SELECT name, score FROM exams ORDER BY score DESC LIMIT 3;"
+      ],
+      "successMsgs": [
+        "كوكو: ليلى 98، مريم 95، زياد 91 — أوائل الدفعة جاهزين للتكريم!",
+        "الأستاذ سراج: ترتيب ودقة عالية جداً."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد من الترتيب التنازلي DESC وإضافة LIMIT 3.",
+        "الأستاذ سراج: الناتج لازم يكون 3 صفوف بالترتيب من الأعلى للأقل."
+      ]
+    }
+  ]
+}

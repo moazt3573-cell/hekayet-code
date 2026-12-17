@@ -1,0 +1,102 @@
+{
+  "languages": [
+    {
+      "id": "python",
+      "nameAr": "بايثون",
+      "nameEn": "Python",
+      "taglineAr": "اللغة الأسهل والأقوى لبداية البرمجة والذكاء الاصطناعي",
+      "taglineEn": "Beginner-friendly powerhouse for automation & AI",
+      "icon": "Terminal",
+      "color": "#22D3EE",
+      "runnerType": "pyodide",
+      "editorMode": "python",
+      "fileExtension": ".py",
+      "totalLevels": 12,
+      "status": "active"
+    },
+    {
+      "id": "javascript",
+      "nameAr": "جافاسكريبت",
+      "nameEn": "JavaScript",
+      "taglineAr": "لغة الويب التفاعلي وتطبيقات المتصفح والخوادم",
+      "taglineEn": "The language of interactive web & Node.js",
+      "icon": "Code2",
+      "color": "#FBBF24",
+      "runnerType": "js_worker",
+      "editorMode": "javascript",
+      "fileExtension": ".js",
+      "totalLevels": 10,
+      "status": "active"
+    },
+    {
+      "id": "htmlcss",
+      "nameAr": "HTML و CSS",
+      "nameEn": "HTML & CSS",
+      "taglineAr": "بناء واجهات الويب وتصميمها بمعاينة حية فورية",
+      "taglineEn": "Structure & style modern web UIs with live preview",
+      "icon": "Globe",
+      "color": "#EC4899",
+      "runnerType": "html_iframe",
+      "editorMode": "html",
+      "fileExtension": ".html",
+      "totalLevels": 6,
+      "status": "active"
+    },
+    {
+      "id": "sql",
+      "nameAr": "SQL قواعد البيانات",
+      "nameEn": "SQL",
+      "taglineAr": "تصميم الجداول واستعلام البيانات بدقة واحترافية",
+      "taglineEn": "Query and model relational databases in SQLite",
+      "icon": "Database",
+      "color": "#34D399",
+      "runnerType": "sql_wasm",
+      "editorMode": "sql",
+      "fileExtension": ".sql",
+      "totalLevels": 8,
+      "status": "active"
+    },
+    {
+      "id": "cpp",
+      "nameAr": "C++",
+      "nameEn": "C++",
+      "taglineAr": "برمجة الأنظمة والأداء العالي وهياكل البيانات",
+      "taglineEn": "High-performance systems programming & algorithms",
+      "icon": "Cpu",
+      "color": "#6366F1",
+      "runnerType": "remote",
+      "editorMode": "cpp",
+      "fileExtension": ".cpp",
+      "totalLevels": 10,
+      "status": "coming_soon"
+    },
+    {
+      "id": "java",
+      "nameAr": "Java",
+      "nameEn": "Java",
+      "taglineAr": "البرمجة الكائنية وبناء تطبيقات المؤسسات",
+      "taglineEn": "Object-oriented engineering for enterprise systems",
+      "icon": "Coffee",
+      "color": "#F97316",
+      "runnerType": "remote",
+      "editorMode": "java",
+      "fileExtension": ".java",
+      "totalLevels": 10,
+      "status": "coming_soon"
+    },
+    {
+      "id": "csharp",
+      "nameAr": "C#",
+      "nameEn": "C#",
+      "taglineAr": "لغة مايكروسوفت لتطبيقات .NET والألعاب والأنظمة الحديثة",
+      "taglineEn": "Modern .NET engineering, APIs & game development",
+      "icon": "FileCode2",
+      "color": "#A855F7",
+      "runnerType": "remote",
+      "editorMode": "csharp",
+      "fileExtension": ".cs",
+      "totalLevels": 8,
+      "status": "coming_soon"
+    }
+  ]
+}

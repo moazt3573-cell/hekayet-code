@@ -1,0 +1,83 @@
+{
+  "id": "3.5",
+  "level": 3,
+  "order": 5,
+  "title": "شروط مركبة: and و or و not",
+  "estMinutes": 6,
+  "concepts": ["and", "or", "not", "compound conditions"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يا أستاذ، في خصم على تذكرة المترو للطلبة أو اللي سنهم أقل من 12 سنة. أكتب شرطين إزاي في سطر واحد؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "بنستخدم كلمات المنطق الإنجليزية الواضحة: and (لازم الشرطين مع بعض)، or (يكفي شرط واحد يتحقق)، و not (بيعكس النتيجة من True لـ False والعكس)!"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "الله! يعني بايثون بتتقري زي الكلام العادي: if age < 12 or is_student == \"yes\":"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "بالظبط! لكن لو عايز الشرطين يتحققوا سوا (مثلاً معاك تذكرة AND بطاقتك) يبقى لازم and."
+    },
+    {
+      "type": "predict_output",
+      "code": "has_id = True\nhas_ticket = False\nprint(has_id and has_ticket)\nprint(has_id or has_ticket)",
+      "expected": "False\nTrue",
+      "explanation": "مع and لازم الاتنين True عشان تطلع True. مع or يكفي واحدة True."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "يلا برمج تسعيرة تذكرة المترو باستخدام or: الخصم للي سنه أقل من 12 أو طالب جامعي 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "حاسبة تذكرة المترو",
+      "prompt": "اقرأ العمر age (int) من input الأول، وحالة الطالب student_input (str، تكون \"yes\" أو \"no\") من input التاني. لو العمر أقل من 12 أو student_input == \"yes\" اطبع 5 EGP، وإلا اطبع 10 EGP.",
+      "starterCode": "age = int(input())\nstudent_input = input()\n# اطبع سعر التذكرة هنا\n",
+      "solutionCode": "age = int(input())\nstudent_input = input()\nif age < 12 or student_input == \"yes\":\n    print(\"5 EGP\")\nelse:\n    print(\"10 EGP\")",
+      "tests": [
+        {
+          "stdin": "20\nyes\n",
+          "expectedStdout": "5 EGP",
+          "description": "طالب جامعي 20 سنة ياخد خصم 5 EGP"
+        },
+        {
+          "stdin": "10\nno\n",
+          "expectedStdout": "5 EGP",
+          "description": "اختبار خفي: طفل 10 سنوات ياخد خصم 5 EGP"
+        },
+        {
+          "stdin": "28\nno\n",
+          "expectedStdout": "10 EGP",
+          "description": "اختبار خفي: غير طالب 28 سنة يدفع 10 EGP"
+        }
+      ],
+      "hints": [
+        "اجمع الشرطين بكلمة or: age < 12 or student_input == \"yes\".",
+        "لو تحقق واحد منهم على الأقل اطبع 5 EGP.",
+        "في else اطبع 10 EGP."
+      ],
+      "successMsgs": [
+        "كوكو: تذكرتي بـ 5 جنيه! البرمجة دي بتوفر فلوس كمان 😄",
+        "الأستاذ سراج: ممتاز! شفت إزاي or اختصرت فرعين في سطر واحد نظيف."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: افتكر إننا عايزين or مش and (لأن الطالب مش شرط يكون أقل من 12 سنة!).",
+        "كوكو: تأكد إن المقارنة مع \"yes\" مكتوبة بـ ==."
+      ]
+    }
+  ]
+}

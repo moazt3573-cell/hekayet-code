@@ -1,0 +1,732 @@
+[
+  {
+    "id": "py_ar_01",
+    "language": "python",
+    "title": "تذكرة ترحيب الطلاب الجدد",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "real_world",
+    "tags": ["strings", "print", "input"],
+    "scenario": "تذكرة عمل #101 من مكتب شؤون الطلاب: نحتاج برنامجاً يقرأ اسم الطالب والقسم ثم يطبع بطاقة ترحيب موحدة لطباعتها على الكارنيه.",
+    "sirajIntro": "أول تذكرة حقيقية في الجامعة التكنولوجية يا كوكو! ركز في صيغة الخرج بدقة عشان المطبعة الآلية بتقرأه حرف بحرف.",
+    "kokoComment": "يعني أقرأ سطرين بـ input() وأطبعهم بـ f-string؟ سهلة إن شاء الله!",
+    "examples": [
+      { "input": "Omar\nICT", "output": "ID: Omar [ICT]" },
+      { "input": "Salma\nMechatronics", "output": "ID: Salma [Mechatronics]" }
+    ],
+    "constraints": ["الاسم والقسم غير فارغين", "تجاهل المسافات الزائدة في الطرفين باستخدام strip()"],
+    "starterCode": "name = input().strip()\ndept = input().strip()\n# اطبع النتيجة بالصيغة المطلوبة\n",
+    "solutionCode": "name = input().strip()\ndept = input().strip()\nprint(f\"ID: {name} [{dept}]\")",
+    "visibleTests": [
+      { "stdin": "Omar\nICT\n", "expectedStdout": "ID: Omar [ICT]", "description": "بطاقة طالب ICT" }
+    ],
+    "hiddenTests": [
+      { "stdin": "  Salma  \n  Mechatronics \n", "expectedStdout": "ID: Salma [Mechatronics]", "description": "تنظيف المسافات الزائدة" },
+      { "stdin": "Youssef\nRenewable Energy\n", "expectedStdout": "ID: Youssef [Renewable Energy]", "description": "قسم من كلمتين" }
+    ],
+    "hints": [
+      "استخدم .strip() مع كل input() لحذف المسافات الزائدة.",
+      "الصيغة المطلوبة: ID: {name} [{dept}]",
+      "print(f\"ID: {name} [{dept}]\")"
+    ],
+    "explanation": "استخدام .strip() يحمي مخرجات النظام من أي مسافات إضافية يكتبها موظف الإدخال عن طريق الخطأ، و f-string تضمن تنسيقاً نظيفاً وسريعاً."
+  },
+  {
+    "id": "py_ar_02",
+    "language": "python",
+    "title": "إصلاح خطأ حساب مجموع الدرجات",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "bug_hunt",
+    "tags": ["types", "int", "debugging"],
+    "scenario": "زميلك كتب سكريبت يجمع درجتين من المستخدم، لكن لما يدخل 40 و 50 الناتج بيطلع 4050 بدل 90!",
+    "sirajIntro": "تذكرة #102: أشهر Bug بيقع فيه المبتدئون في بايثون. اكتشف السبب وصلّح السطر المكسور.",
+    "kokoComment": "أه! input() دايماً بترجع نص str، فجمع النصين بلزقهم في بعض!",
+    "examples": [{ "input": "40\n50", "output": "90" }],
+    "constraints": ["المدخلات أعداد صحيحة"],
+    "starterCode": "a = input()\nb = input()\nprint(a + b)\n",
+    "solutionCode": "a = int(input())\nb = int(input())\nprint(a + b)",
+    "visibleTests": [
+      { "stdin": "40\n50\n", "expectedStdout": "90", "description": "جمع 40 و 50" }
+    ],
+    "hiddenTests": [
+      { "stdin": "0\n100\n", "expectedStdout": "100", "description": "حالة الصفر" },
+      { "stdin": "-10\n25\n", "expectedStdout": "15", "description": "أعداد سالبة" }
+    ],
+    "hints": [
+      "دالة input() ترجع string دائماً حتى لو كتب المستخدم أرقاماً.",
+      "حوّل المدخلات إلى أرقام صحيحة باستخدام int().",
+      "a = int(input()) و b = int(input())"
+    ],
+    "explanation": "معامل + يقوم بربط النصوص (Concatenation) عندما تكون القيم str، والحل هو التحويل الصريح عبر int()."
+  },
+  {
+    "id": "py_ar_03",
+    "language": "python",
+    "title": "حاسبة خصم باقات الإنترنت",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "real_world",
+    "tags": ["math", "float", "rounding"],
+    "scenario": "شركة اتصالات جامعية بتقدم خصم 15% على أي باقة. اقرأ سعر الباقة الأصلي واطبع السعر النهائي مقرباً لأقرب رقمين عشريين.",
+    "sirajIntro": "تذكرة #103: ركز في تنسيق الأرقام العشرية :.2f عشان الفاتورة تظهر برقمين عشريين دايماً.",
+    "kokoComment": "يعني لو السعر 100 بعد خصم 15% يطبع 85.00 صح؟",
+    "examples": [{ "input": "100", "output": "85.00" }],
+    "constraints": ["السعر عدد موجب"],
+    "starterCode": "price = float(input())\n# احسب السعر بعد خصم 15% واطبعه برقمين عشريين\n",
+    "solutionCode": "price = float(input())\nfinal_price = price * 0.85\nprint(f\"{final_price:.2f}\")",
+    "visibleTests": [
+      { "stdin": "100\n", "expectedStdout": "85.00", "description": "سعر 100" }
+    ],
+    "hiddenTests": [
+      { "stdin": "200\n", "expectedStdout": "170.00", "description": "سعر 200" },
+      { "stdin": "99\n", "expectedStdout": "84.15", "description": "سعر عشري 99" }
+    ],
+    "hints": [
+      "الخصم 15% يعني الدفع يكون 85% أي price * 0.85.",
+      "استخدم تنسيق f-string لإظهار منزلتين عشريتين.",
+      "print(f\"{final_price:.2f}\")"
+    ],
+    "explanation": "استخدام :.2f داخل f-string يضمن ثبات عرض منزلتين عشريتين في الفواتير المالية."
+  },
+  {
+    "id": "py_ar_04",
+    "language": "python",
+    "title": "مختبر الأخطاء: NameError و SyntaxError",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "error_lab",
+    "tags": ["syntax", "variables"],
+    "scenario": "الكود التالي فيه خطآن في التسمية وعلامات التنصيص. أصلحه ليطبع: Welcome to Lab 1",
+    "sirajIntro": "تذكرة #104: مختبر الأخطاء — تعلم قراءة الكود واكتشاف التناقض في أسماء المتغيرات.",
+    "kokoComment": "لقيتهم! مسافة جوه اسم المتغير وكلمة غير متطابقة!",
+    "examples": [{ "input": "", "output": "Welcome to Lab 1" }],
+    "constraints": ["عدّل الكود ليطبع الجملة بدون أخطاء"],
+    "starterCode": "lab_number = 1\nmessage = \"Welcome to Lab \"\nprint(mesage + lab number)\n",
+    "solutionCode": "lab_number = 1\nmessage = \"Welcome to Lab \"\nprint(message + str(lab_number))",
+    "visibleTests": [
+      { "expectedStdout": "Welcome to Lab 1", "description": "إصلاح الأخطاء والطباعة" }
+    ],
+    "hiddenTests": [
+      { "expectedStdout": "Welcome to Lab 1", "description": "التحقق من المخرجات الدقيقة" }
+    ],
+    "hints": [
+      "المتغير اسمه message وليس mesage.",
+      "اسم المتغير lab_number به شرطة سفلية وليس مسافة.",
+      "حوّل lab_number إلى نص بـ str(lab_number) أو استخدم f-string."
+    ],
+    "explanation": "ثلاث قواعد أساسية: التطابق الإملائي لأسماء المتغيرات، منع المسافات في الأسماء، وعدم جمع str مع int مباشرة."
+  },
+  {
+    "id": "py_ar_05",
+    "language": "python",
+    "title": "تحويل الثواني إلى دقائق وثوانٍ",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "algorithms",
+    "tags": ["modulo", "floor-division"],
+    "scenario": "مؤقت امتحان المعمل يحسب الوقت بالثواني. اقرأ عدد الثواني الإجمالي واطبع الدقائق والثواني المتبقية بصيغة M:S.",
+    "sirajIntro": "تذكرة #105: القسمة الصحيحة // وباقي القسمة % هما صديقاك في تحويلات الوقت.",
+    "kokoComment": "130 ثانية يعني 130 // 60 = 2 دقيقة و 130 % 60 = 10 ثواني!",
+    "examples": [{ "input": "130", "output": "2:10" }],
+    "constraints": ["الثواني >= 0"],
+    "starterCode": "sec = int(input())\n",
+    "solutionCode": "sec = int(input())\nprint(f\"{sec // 60}:{sec % 60}\")",
+    "visibleTests": [
+      { "stdin": "130\n", "expectedStdout": "2:10", "description": "130 ثانية" }
+    ],
+    "hiddenTests": [
+      { "stdin": "60\n", "expectedStdout": "1:0", "description": "دقيقة كاملة" },
+      { "stdin": "45\n", "expectedStdout": "0:45", "description": "أقل من دقيقة" }
+    ],
+    "hints": [
+      "الدقائق = sec // 60",
+      "الثواني المتبقية = sec % 60",
+      "print(f\"{sec // 60}:{sec % 60}\")"
+    ],
+    "explanation": "المعامل // يعطي الجزء الصحيح من القسمة بدون كسور، بينما % يعطي الباقي."
+  },
+  {
+    "id": "py_ar_06",
+    "language": "python",
+    "title": "تقدير الطالب الجامعي GPA",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "real_world",
+    "tags": ["if-elif-else", "grading"],
+    "scenario": "اكتب برنامجاً يقرأ درجة الطالب (من 0 إلى 100) ويطبع التقدير: 90 فأكثر A، 80 فأكثر B، 70 فأكثر C، 60 فأكثر D، وأقل من 60 F.",
+    "sirajIntro": "تذكرة #106: نظام شؤون الطلاب بيحتاج شروط متدرجة سليمة من الأعلى للأقل.",
+    "kokoComment": "لو بدأت من 60 الأول أي حد جايب 95 هياخد D! لازم أبدأ من 90!",
+    "examples": [{ "input": "85", "output": "B" }],
+    "constraints": ["الدرجة عدد صحيح بين 0 و 100"],
+    "starterCode": "score = int(input())\n",
+    "solutionCode": "score = int(input())\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelif score >= 60:\n    print(\"D\")\nelse:\n    print(\"F\")",
+    "visibleTests": [
+      { "stdin": "85\n", "expectedStdout": "B", "description": "درجة 85" },
+      { "stdin": "90\n", "expectedStdout": "A", "description": "حد 90" }
+    ],
+    "hiddenTests": [
+      { "stdin": "59\n", "expectedStdout": "F", "description": "أقل من 60" },
+      { "stdin": "60\n", "expectedStdout": "D", "description": "حد 60" },
+      { "stdin": "100\n", "expectedStdout": "A", "description": "الدرجة الكاملة" }
+    ],
+    "hints": [
+      "رتّب الشروط تنازلياً من الأكبر للأصغر: >= 90 ثم >= 80 وهكذا.",
+      "استخدم elif للشروط الوسطى و else لأقل من 60.",
+      "تأكد من استخدام >= وليس > حتى يدخل الحد نفسه في التقدير."
+    ],
+    "explanation": "ترتيب شروط if/elif من النطاق الأعلى للأدنى يضمن عدم التطابق الخاطئ مع النطاقات الأقل."
+  },
+  {
+    "id": "py_ar_07",
+    "language": "python",
+    "title": "حادث إنتاجي: القسمة على صفر في API",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "production_incident",
+    "tags": ["edge-cases", "conditionals", "zero-division"],
+    "scenario": "سيرفر الحسابات وقع بـ ZeroDivisionError لما طالب حاول يحسب متوسط 0 مواد! اقرأ المجموع والعدد، وإذا كان العدد <= 0 اطبع INVALID، وإلا اطبع الناتج الصحيح بالمقسوم الصحيح //.",
+    "sirajIntro": "تذكرة طوارئ #107: في الإنتاج لا تثق أبداً بأن المقام لا يساوي صفراً.",
+    "kokoComment": "حالة حافة كلاسيكية! لو العدد 0 أو سالب نمنع القسمة قبل ما تحصل!",
+    "examples": [{ "input": "180\n0", "output": "INVALID" }],
+    "constraints": ["استخدم // للقسمة الصحيحة عند صلاحية العدد"],
+    "starterCode": "total = int(input())\ncount = int(input())\n",
+    "solutionCode": "total = int(input())\ncount = int(input())\nif count <= 0:\n    print(\"INVALID\")\nelse:\n    print(total // count)",
+    "visibleTests": [
+      { "stdin": "180\n0\n", "expectedStdout": "INVALID", "description": "حماية القسمة على صفر" },
+      { "stdin": "180\n3\n", "expectedStdout": "60", "description": "قسمة صحيحة طبيعية" }
+    ],
+    "hiddenTests": [
+      { "stdin": "100\n-2\n", "expectedStdout": "INVALID", "description": "عدد سالب" },
+      { "stdin": "0\n4\n", "expectedStdout": "0", "description": "بسط صفر" }
+    ],
+    "hints": [
+      "افحص الشرط if count <= 0: أولاً.",
+      "في حالة else اطبع total // count.",
+      "تأكد من طباعة INVALID بحروف كبيرة."
+    ],
+    "explanation": "فحص المدخلات الحرجة (Guard Clauses) قبل تنفيذ العمليات الحسابية يمنع انهيار الخادم."
+  },
+  {
+    "id": "py_ar_08",
+    "language": "python",
+    "title": "مجموع الأعداد الزوجية من 1 إلى N",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "algorithms",
+    "tags": ["loops", "for", "range"],
+    "scenario": "اقرأ عدداً صحيحاً N واطبع مجموع كل الأعداد الزوجية من 1 إلى N شاملاً N إذا كان زوجياً.",
+    "sirajIntro": "تذكرة #108: هل هتلف على كل الأرقام ولا تستخدم range بخطوة 2؟ الاثنين ممتازين!",
+    "kokoComment": "لو N = 6، الأعداد الزوجية هي 2 + 4 + 6 = 12!",
+    "examples": [{ "input": "6", "output": "12" }],
+    "constraints": ["0 <= N <= 10000"],
+    "starterCode": "n = int(input())\n",
+    "solutionCode": "n = int(input())\nprint(sum(range(2, n + 1, 2)))",
+    "visibleTests": [
+      { "stdin": "6\n", "expectedStdout": "12", "description": "N = 6" }
+    ],
+    "hiddenTests": [
+      { "stdin": "1\n", "expectedStdout": "0", "description": "لا يوجد زوجي" },
+      { "stdin": "10\n", "expectedStdout": "30", "description": "N = 10" }
+    ],
+    "hints": [
+      "range(2, n + 1, 2) تولّد الأعداد الزوجية مباشرة.",
+      "إذا استعملت حلقة for تأكد أن النهاية n + 1 لتشمل n.",
+      "print(sum(range(2, n + 1, 2)))"
+    ],
+    "explanation": "الدالة range(start, stop, step) مع step=2 تتخطى الأعداد الفردية وتختصر الكود."
+  },
+  {
+    "id": "py_ar_09",
+    "language": "python",
+    "title": "فحص كلمة المرور القوية",
+    "difficulty": "medium",
+    "minLevel": 2,
+    "category": "edge_cases",
+    "tags": ["strings", "loops", "validation"],
+    "scenario": "اقرأ كلمة مرور، واطبع STRONG إذا كان طولها >= 8 وتحتوي على رقم واحد على الأقل، وإلا اطبع WEAK.",
+    "sirajIntro": "تذكرة #109: الأمان يبدأ بتحقق قوي من المدخلات. افتكر char.isdigit()!",
+    "kokoComment": "لو طولها 8 بس كلها حروف بدون أرقام لازم تطلع WEAK!",
+    "examples": [
+      { "input": "Code2026", "output": "STRONG" },
+      { "input": "onlytext", "output": "WEAK" }
+    ],
+    "constraints": ["كلمة المرور نص بدون أسطر جديدة"],
+    "starterCode": "pw = input().strip()\n",
+    "solutionCode": "pw = input().strip()\nhas_digit = any(c.isdigit() for c in pw)\nprint(\"STRONG\" if len(pw) >= 8 and has_digit else \"WEAK\")",
+    "visibleTests": [
+      { "stdin": "Code2026\n", "expectedStdout": "STRONG", "description": "كلمة مرور قوية" },
+      { "stdin": "onlytext\n", "expectedStdout": "WEAK", "description": "بدون أرقام" }
+    ],
+    "hiddenTests": [
+      { "stdin": "abc123\n", "expectedStdout": "WEAK", "description": "أقصر من 8" },
+      { "stdin": "12345678\n", "expectedStdout": "STRONG", "description": "8 أرقام بالضبط" }
+    ],
+    "hints": [
+      "تحقق من len(pw) >= 8 أولاً.",
+      "افحص كل حرف c في pw باستخدام c.isdigit().",
+      "يمكن استخدام any(c.isdigit() for c in pw)."
+    ],
+    "explanation": "الدمج بين فحص الطول len() والتحقق الحرفي any(c.isdigit() ...) يجعل قاعدة التحقق واضحة ومختصرة."
+  },
+  {
+    "id": "py_ar_10",
+    "language": "python",
+    "title": "إعادة هيكلة كود متكرر (Refactor)",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "refactor",
+    "tags": ["loops", "clean-code"],
+    "scenario": "المبرمج السابق كرر سطر الطباعة 5 مرات لعد الأرقام، أو عايزين نطبع جدول ضرب أي عدد N من 1 إلى 5 بصيغة N x i = res.",
+    "sirajIntro": "تذكرة #110: مبدأ DRY — لا تكرر نفسك! اقرأ N واطبع جدوله من 1 لـ 5 في حلقة واحدة.",
+    "kokoComment": "بصيغة 3 x 1 = 3 وهكذا لحد 5!",
+    "examples": [{ "input": "3", "output": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15" }],
+    "constraints": ["اطبع 5 سطور فقط من 1 إلى 5"],
+    "starterCode": "n = int(input())\n",
+    "solutionCode": "n = int(input())\nfor i in range(1, 6):\n    print(f\"{n} x {i} = {n * i}\")",
+    "visibleTests": [
+      { "stdin": "3\n", "expectedStdout": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15", "description": "جدول ضرب 3" }
+    ],
+    "hiddenTests": [
+      { "stdin": "7\n", "expectedStdout": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35", "description": "جدول ضرب 7" }
+    ],
+    "hints": [
+      "استخدم حلقة for i in range(1, 6):",
+      "اطبع بـ f-string: f\"{n} x {i} = {n * i}\"",
+      "احرص على وجود مسافة حول x و =."
+    ],
+    "explanation": "الحلقات التكرارية تستبدل التكرار اليدوي بكود قابل للتوسيع والتعديل في سطر واحد."
+  },
+  {
+    "id": "py_ar_11",
+    "language": "python",
+    "title": "تنظيف قائمة أسماء مكررة",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "data_wrangling",
+    "tags": ["lists", "dedupe", "order"],
+    "scenario": "اقرأ سطراً فيه أسماء طلاب مفصولة بمسافات (ممكن تتكرر)، واطبع الأسماء بدون تكرار مع الحفاظ على ترتيب أول ظهور لها مفصولة بمسافة واحدة.",
+    "sirajIntro": "تذكرة #111: لو استخدمت set() مباشرة الترتيب هيضيع! فكر إزاي تحافظ على الترتيب.",
+    "kokoComment": "أعمل قائمة result وأضيف الاسم لو مش موجود فيها، أو dict.fromkeys()!",
+    "examples": [{ "input": "Ali Omar Ali Salma Omar", "output": "Ali Omar Salma" }],
+    "constraints": ["حافظ على نفس ترتيب الظهور الأول"],
+    "starterCode": "names = input().split()\n",
+    "solutionCode": "names = input().split()\nunique = list(dict.fromkeys(names))\nprint(\" \".join(unique))",
+    "visibleTests": [
+      { "stdin": "Ali Omar Ali Salma Omar\n", "expectedStdout": "Ali Omar Salma", "description": "حذف المكرر مع الترتيب" }
+    ],
+    "hiddenTests": [
+      { "stdin": "Ziad Hana Ziad\n", "expectedStdout": "Ziad Hana", "description": "3 عناصر" },
+      { "stdin": "Solo\n", "expectedStdout": "Solo", "description": "عنصر واحد" }
+    ],
+    "hints": [
+      "input().split() تقسم السطر لقائمة كلمات.",
+      "dict.fromkeys(names) تحافظ على ترتيب الإدراج وتمنع تكرار المفاتيح.",
+      "اطبع باستخدام \" \".join(unique)."
+    ],
+    "explanation": "منذ Python 3.7 القواميس تحافظ على ترتيب الإدخال، لذا list(dict.fromkeys(items)) هي أسرع وأنظف طريقة لإزالة التكرار مع الحفاظ على الترتيب."
+  },
+  {
+    "id": "py_ar_12",
+    "language": "python",
+    "title": "مشكلة المجموعتين (Two Sum)",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "algorithms",
+    "tags": ["dict", "arrays", "hashing"],
+    "scenario": "السطر الأول فيه قائمة أرقام مفصولة بمسافات، والسطر الثاني فيه رقم هدف target. اطبع فهرسي الرقمين (i j بالترتيب الأصغر أولاً) اللذين مجموعهما يساوي target.",
+    "sirajIntro": "تذكرة #112: كلاسيكية مقابلات الشركات! هل تقدر تحلها بقاموس seen عشان تبقى O(n)؟",
+    "kokoComment": "لكل رقم x بشوف لو target - x شفته قبل كده في القاموس!",
+    "examples": [{ "input": "2 7 11 15\n9", "output": "0 1" }],
+    "constraints": ["يوجد حل وحيد مضمون"],
+    "starterCode": "nums = list(map(int, input().split()))\ntarget = int(input())\n",
+    "solutionCode": "nums = list(map(int, input().split()))\ntarget = int(input())\nseen = {}\nfor i, x in enumerate(nums):\n    diff = target - x\n    if diff in seen:\n        print(seen[diff], i)\n        break\n    seen[x] = i",
+    "visibleTests": [
+      { "stdin": "2 7 11 15\n9\n", "expectedStdout": "0 1", "description": "أول عنصرين" }
+    ],
+    "hiddenTests": [
+      { "stdin": "3 2 4\n6\n", "expectedStdout": "1 2", "description": "فهرسان في الوسط والنهاية" },
+      { "stdin": "3 3\n6\n", "expectedStdout": "0 1", "description": "رقمان متساويان" }
+    ],
+    "hints": [
+      "أنشئ قاموساً seen = {} يربط كل قيمة بفهرسها.",
+      "عند الفهرس i، ابحث عن diff = target - nums[i] داخل seen.",
+      "إذا وُجدت اطبع seen[diff], i وتوقف بـ break."
+    ],
+    "explanation": "البحث في القاموس O(1) يقلص تعقيد الحل من O(n^2) إلى O(n)."
+  },
+  {
+    "id": "py_ar_13",
+    "language": "python",
+    "title": "تحليل أعلى تكرار لكلمة",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "data_wrangling",
+    "tags": ["dict", "counting", "strings"],
+    "scenario": "اقرأ جملة نصية (تحويل لحروف صغيرة)، واطبع الكلمة الأكثر تكراراً وعدد مرات تكرارها مفصولين بمسافة. عند التساوي اختر الأصغر أبجدياً.",
+    "sirajIntro": "تذكرة #113: لو عدّيت الكلمات في قاموس ورتبت بـ (-count, word) هتكسر التعادل بسهولة!",
+    "kokoComment": "فكرة الـ tuple (-count, word) في min() عبقرية جداً!",
+    "examples": [{ "input": "Python is fun and python is fast", "output": "is 2" }],
+    "constraints": ["يوجد كلمة واحدة على الأقل"],
+    "starterCode": "words = input().lower().split()\n",
+    "solutionCode": "words = input().lower().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nbest = min(counts.items(), key=lambda kv: (-kv[1], kv[0]))\nprint(best[0], best[1])",
+    "visibleTests": [
+      { "stdin": "Python is fun and python is fast\n", "expectedStdout": "is 2", "description": "تساوي في 2 وكسر التعادل أبجدياً" }
+    ],
+    "hiddenTests": [
+      { "stdin": "code Code CODE test\n", "expectedStdout": "code 3", "description": "حساسية حالة الأحرف" }
+    ],
+    "hints": [
+      "حوّل النص إلى lowercase قبل split().",
+      "عدّ كل كلمة باستخدام counts.get(w, 0) + 1.",
+      "استخدم min على counts.items() بمفتاح (-count, word)."
+    ],
+    "explanation": "ترتيب المفاتيح بـ (-count, word) يختار أعلى تكرار أولاً ثم أصغر كلمة أبجدياً عند التساوي."
+  },
+  {
+    "id": "py_ar_14",
+    "language": "python",
+    "title": "عطل الـ List القابلة للتعديل أثناء اللف",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "bug_hunt",
+    "tags": ["lists", "iteration", "bug"],
+    "scenario": "الكود التالي يحاول حذف الأرقام السالبة من القائمة لكنه بيفوّت أرقاماً لما يتوالى رقمان سالبان! أصلحه ليطبع الأرقام >= 0 مفصولة بمسافات.",
+    "sirajIntro": "تذكرة #114: أخطر Bug لما تمسح من قائمة وأنت بتعمل for عليها! شوف إزاي List Comprehension تحلها في سطر.",
+    "kokoComment": "لو دخلت -1 -2 5، الحذف جوه الـ loop بيخلي الـ index ينط من فوق -2!",
+    "examples": [{ "input": "3 -1 -2 5 -4 8", "output": "3 5 8" }],
+    "constraints": ["اطبع OK فقط إذا لم يتبقَ أي رقم"],
+    "starterCode": "nums = list(map(int, input().split()))\nfor x in nums:\n    if x < 0:\n        nums.remove(x)\nprint(\" \".join(map(str, nums)) if nums else \"OK\")\n",
+    "solutionCode": "nums = [x for x in map(int, input().split()) if x >= 0]\nprint(\" \".join(map(str, nums)) if nums else \"OK\")",
+    "visibleTests": [
+      { "stdin": "3 -1 -2 5 -4 8\n", "expectedStdout": "3 5 8", "description": "سالبان متتاليان" }
+    ],
+    "hiddenTests": [
+      { "stdin": "-1 -2 -3\n", "expectedStdout": "OK", "description": "الكل سالب" },
+      { "stdin": "0 1 2\n", "expectedStdout": "0 1 2", "description": "الصفر يبقى" }
+    ],
+    "hints": [
+      "لا تقم بتعديل قائمة أثناء الدوران عليها مباشرة.",
+      "اصنع قائمة جديدة تحتوي فقط على العناصر التي تحقق x >= 0.",
+      "nums = [x for x in nums if x >= 0]"
+    ],
+    "explanation": "تعديل القائمة أثناء التكرار عليها يغيّر الفهارس فيتخطى عناصر. إنشاء قائمة جديدة بـ List Comprehension أكثر أماناً وسرعة."
+  },
+  {
+    "id": "py_ar_15",
+    "language": "python",
+    "title": "تحقق من توازن الأقواس",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "algorithms",
+    "tags": ["stack", "strings", "brackets"],
+    "scenario": "محرر الكود محتاج يفحص لو الأقواس () و [] و {} متوازنة في التعبير. اطبع VALID لو متوازنة و INVALID لو غير متوازنة.",
+    "sirajIntro": "تذكرة #115: هيكل المكدس (Stack) بالـ list في بايثون مثالي لمطابقة الأقواس!",
+    "kokoComment": "كل قوس فتح أدخله بـ append()، وكل قوس قفل أفحص إنه يطابق pop()!",
+    "examples": [
+      { "input": "{[()]}", "output": "VALID" },
+      { "input": "([)]", "output": "INVALID" }
+    ],
+    "constraints": ["السلسلة تحتوي على أقواس فقط"],
+    "starterCode": "s = input().strip()\n",
+    "solutionCode": "s = input().strip()\npairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\nstack = []\nok = True\nfor ch in s:\n    if ch in \"([{\":\n        stack.append(ch)\n    elif ch in pairs:\n        if not stack or stack.pop() != pairs[ch]:\n            ok = False\n            break\nprint(\"VALID\" if ok and not stack else \"INVALID\")",
+    "visibleTests": [
+      { "stdin": "{[()]}\n", "expectedStdout": "VALID", "description": "أقواس متوازنة" },
+      { "stdin": "([)]\n", "expectedStdout": "INVALID", "description": "ترتيب خاطئ" }
+    ],
+    "hiddenTests": [
+      { "stdin": "(((\n", "expectedStdout": "INVALID", "description": "أقواس مفتوحة غير مغلقة" },
+      { "stdin": "()\n", "expectedStdout": "VALID", "description": "زوج بسيط" }
+    ],
+    "hints": [
+      "استعمل قائمة stack لتخزين أقواس الفتح.",
+      "عند قوس الإغلاق تأكد أن stack غير فارغ وأن آخر عنصر يطابقه.",
+      "في النهاية يجب أن يكون stack فارغاً تماماً."
+    ],
+    "explanation": "المكدس LIFO يضمن أن أحدث قوس مفتوح يُغلق أولاً قبل الأقواس الأقدم منه."
+  },
+  {
+    "id": "py_ar_16",
+    "language": "python",
+    "title": "تحليل سجلات الخادم (Server Logs)",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "production_incident",
+    "tags": ["parsing", "strings", "logs"],
+    "scenario": "كل سطر سجل بصيغة LEVEL:MESSAGE (مثل ERROR:DB_DOWN). اقرأ عدد السطور N ثم السطور، واطبع عدد سطور ERROR فقط.",
+    "sirajIntro": "تذكرة #116: فريق DevOps يحتاج عداد أخطاء سريع من ملف السجلات.",
+    "kokoComment": "أقسم كل سطر عند ':' وأشوف لو الجزء الأول == ERROR!",
+    "examples": [{ "input": "3\nINFO:Start\nERROR:Timeout\nERROR:Auth", "output": "2" }],
+    "constraints": ["N >= 0"],
+    "starterCode": "n = int(input())\n",
+    "solutionCode": "n = int(input())\nerr_count = 0\nfor _ in range(n):\n    line = input().strip()\n    if line.startswith(\"ERROR:\"):\n        err_count += 1\nprint(err_count)",
+    "visibleTests": [
+      { "stdin": "3\nINFO:Start\nERROR:Timeout\nERROR:Auth\n", "expectedStdout": "2", "description": "سطران ERROR" }
+    ],
+    "hiddenTests": [
+      { "stdin": "2\nINFO:ERROR_FIXED\nWARN:Disk\n", "expectedStdout": "0", "description": "ERROR داخل الرسالة وليس في البداية" }
+    ],
+    "hints": [
+      "لا تبحث عن كلمة ERROR في أي مكان بالسطر، فقد تأتي داخل الرسالة!",
+      "افحص بداية السطر بـ line.startswith(\"ERROR:\").",
+      "عدّ السطور المطابقة واطبع العدد."
+    ],
+    "explanation": "التحقق من البادئة startswith('ERROR:') أدق من 'in' التي قد تلتقط رسائل INFO تحتوي على كلمة ERROR."
+  },
+  {
+    "id": "py_ar_17",
+    "language": "python",
+    "title": "تسريع البحث في مليون عنصر (Performance)",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "performance",
+    "tags": ["set", "complexity", "big-o"],
+    "scenario": "اقرأ قائمة أرقام مصرح بها (السطر 1) ثم قائمة طلبات دخول (السطر 2). اطبع عدد الطلبات المصرح بها بكفاءة باستخدام set.",
+    "sirajIntro": "تذكرة #117: البحث في list بياخد O(n) لكل طلب! التحويل إلى set يخلّيه O(1).",
+    "kokoComment": "allowed = set(input().split()) وبعدين أعدّ اللي موجودين فيها!",
+    "examples": [{ "input": "101 102 105\n105 999 101 101", "output": "3" }],
+    "constraints": ["استخدم set للبحث السريع"],
+    "starterCode": "allowed = input().split()\nrequests = input().split()\n",
+    "solutionCode": "allowed = set(input().split())\nrequests = input().split()\nprint(sum(1 for r in requests if r in allowed))",
+    "visibleTests": [
+      { "stdin": "101 102 105\n105 999 101 101\n", "expectedStdout": "3", "description": "3 طلبات مسموحة" }
+    ],
+    "hiddenTests": [
+      { "stdin": "1 2\n3 4 5\n", "expectedStdout": "0", "description": "ولا طلب مسموح" }
+    ],
+    "hints": [
+      "حوّل allowed إلى set.",
+      "مرّ على requests وعدّ كل r موجود في allowed.",
+      "print(sum(1 for r in requests if r in allowed))"
+    ],
+    "explanation": "البنية set تعتمد على Hash Table مما يجعل فحص العضوية 'in' ثابت الزمن O(1) في المتوسط."
+  },
+  {
+    "id": "py_ar_18",
+    "language": "python",
+    "title": "تطبيع درجات الطلاب إلى 100",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "data_wrangling",
+    "tags": ["lists", "math", "normalization"],
+    "scenario": "اقرأ درجات مفصولة بمسافات، وارفعها بحيث تصبح أعلى درجة 100 (بضرب كل درجة في 100 / max_score) مقربة لأقرب عدد صحيح بـ round(). إذا كانت أعلى درجة 0 اطبع أصفاراً.",
+    "sirajIntro": "تذكرة #118: توزيع درجات الامتحان الصعب على الطلاب يحتاج حساب القيمة العظمى وحماية حالة الصفر.",
+    "kokoComment": "لو الدرجات 25 50 وأعلى درجة 50: 25 تصير 50 و 50 تصير 100!",
+    "examples": [{ "input": "25 50", "output": "50 100" }],
+    "constraints": ["جميع الدرجات >= 0"],
+    "starterCode": "scores = list(map(int, input().split()))\n",
+    "solutionCode": "scores = list(map(int, input().split()))\nmx = max(scores) if scores else 0\nif mx == 0:\n    print(\" \".join(\"0\" for _ in scores))\nelse:\n    print(\" \".join(str(round(s * 100 / mx)) for s in scores))",
+    "visibleTests": [
+      { "stdin": "25 50\n", "expectedStdout": "50 100", "description": "تطبيع للدرجة النهائية" }
+    ],
+    "hiddenTests": [
+      { "stdin": "0 0 0\n", "expectedStdout": "0 0 0", "description": "جميعها أصفار" }
+    ],
+    "hints": [
+      "احسب mx = max(scores).",
+      "إذا كان mx == 0 تجنب القسمة على صفر واطبع أصفاراً.",
+      "وإلا احسب round(s * 100 / mx) لكل درجة."
+    ],
+    "explanation": "دالة التطبيع تعيد توزيع القيم نسبة إلى الحد الأقصى مع ضرورة معالجة حالة mx == 0."
+  },
+  {
+    "id": "py_ar_19",
+    "language": "python",
+    "title": "دمج فترتين زمنيتين (Intervals)",
+    "difficulty": "hard",
+    "minLevel": 4,
+    "category": "algorithms",
+    "tags": ["intervals", "sorting"],
+    "scenario": "السطر 1 يحتوي N، ثم N أسطر كل سطر بداية ونهاية محاضرة (start end). ادمج الفترات المتداخلة واطبع عدد الفترات النهائية بعد الدمج.",
+    "sirajIntro": "تذكرة #119: قاعات الجامعة مزدحمة! رتب الفترات حسب وقت البداية ثم ادمج المتداخل منها.",
+    "kokoComment": "إذا بدأت الفترة الجديدة قبل أو عند نهاية الفترة الحالية يبقى متداخلين!",
+    "examples": [{ "input": "3\n1 3\n2 6\n8 10", "output": "2" }],
+    "constraints": ["1 <= N <= 1000"],
+    "starterCode": "n = int(input())\nintervals = [tuple(map(int, input().split())) for _ in range(n)]\n",
+    "solutionCode": "n = int(input())\nintervals = sorted(tuple(map(int, input().split())) for _ in range(n))\nmerged = []\nfor s, e in intervals:\n    if not merged or s > merged[-1][1]:\n        merged.append([s, e])\n    else:\n        merged[-1][1] = max(merged[-1][1], e)\nprint(len(merged))",
+    "visibleTests": [
+      { "stdin": "3\n1 3\n2 6\n8 10\n", "expectedStdout": "2", "description": "دمج فترتين وبقاء الثالثة" }
+    ],
+    "hiddenTests": [
+      { "stdin": "2\n1 4\n4 5\n", "expectedStdout": "1", "description": "تلامس عند 4 يُدمج" }
+    ],
+    "hints": [
+      "رتّب الفترات تصاعدياً حسب البداية.",
+      "احتفظ بقائمة merged، وقارن بداية الفترة الجديدة بنهاية آخر فترة مدمجة.",
+      "في النهاية اطبع len(merged)."
+    ],
+    "explanation": "الفرز المسبق حسب وقت البدء يجعل كل التداخلات متجاورة فتُدمج في مرور خطي واحد."
+  },
+  {
+    "id": "py_ar_20",
+    "language": "python",
+    "title": "إصلاح خطأ القيمة الافتراضية المتغيرة",
+    "difficulty": "hard",
+    "minLevel": 4,
+    "category": "bug_hunt",
+    "tags": ["functions", "mutable-default"],
+    "scenario": "الدالة add_tag(tag, tags=[]) بتجمع الوسوم من استدعاءات سابقة! أصلحها بحيث كل استدعاء بدون تمرير tags يبدأ بقائمة جديدة، ثم اقرأ كلمتين واطبع نتيجتي استدعاءين منفصلين كسطرين.",
+    "sirajIntro": "تذكرة #120: دي من أشهر خفايا بايثون! القائمة الافتراضية تتشارك عبر كل الاستدعاءات.",
+    "kokoComment": "لازم أستخدم tags=None جوه تعريف الدالة وأعمل if tags is None: tags = []!",
+    "examples": [{ "input": "py\njs", "output": "['py']\n['js']" }],
+    "constraints": ["حافظ على دالة add_tag"],
+    "starterCode": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\na = input().strip()\nb = input().strip()\nprint(add_tag(a))\nprint(add_tag(b))\n",
+    "solutionCode": "def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n\na = input().strip()\nb = input().strip()\nprint(add_tag(a))\nprint(add_tag(b))",
+    "visibleTests": [
+      { "stdin": "py\njs\n", "expectedStdout": "['py']\n['js']", "description": "قائمتان مستقلتان" }
+    ],
+    "hiddenTests": [
+      { "stdin": "sql\ncpp\n", "expectedStdout": "['sql']\n['cpp']", "description": "مدخلان مختلفان" }
+    ],
+    "hints": [
+      "استبدل tags=[] بـ tags=None في تعريف الدالة.",
+      "في بداية الدالة أنشئ قائمة جديدة إذا كانت tags is None.",
+      "تأكد أن print يطبع القائمة الأولى ثم الثانية."
+    ],
+    "explanation": "القيم الافتراضية للمعاملات تُنشأ مرة واحدة وقت تعريف الدالة، لذا استخدام None يمنع تسرب الحالة بين الاستدعاءات."
+  },
+  {
+    "id": "py_ar_21",
+    "language": "python",
+    "title": "أطول سلسلة حروف بدون تكرار",
+    "difficulty": "hard",
+    "minLevel": 4,
+    "category": "algorithms",
+    "tags": ["sliding-window", "strings"],
+    "scenario": "اقرأ نصاً واطبع طول أطول مقطع متجاور (Substring) لا يتكرر فيه أي حرف.",
+    "sirajIntro": "تذكرة #121: تقنية النافذة المنزلقة (Sliding Window) تحلها في O(n) بدل بحثين متداخلين!",
+    "kokoComment": "في كلمة abcabcbb أطول مقطع هو abc وطوله 3!",
+    "examples": [{ "input": "abcabcbb", "output": "3" }],
+    "constraints": ["النص قد يكون بطول حتى 10000"],
+    "starterCode": "s = input().strip()\n",
+    "solutionCode": "s = input().strip()\nlast = {}\nleft = 0\nbest = 0\nfor right, ch in enumerate(s):\n    if ch in last and last[ch] >= left:\n        left = last[ch] + 1\n    last[ch] = right\n    best = max(best, right - left + 1)\nprint(best)",
+    "visibleTests": [
+      { "stdin": "abcabcbb\n", "expectedStdout": "3", "description": "abcabcbb" },
+      { "stdin": "bbbbb\n", "expectedStdout": "1", "description": "حرف واحد متكرر" }
+    ],
+    "hiddenTests": [
+      { "stdin": "pwwkew\n", "expectedStdout": "3", "description": "wke" }
+    ],
+    "hints": [
+      "استعمل مؤشرين left و right للنافذة.",
+      "احتفظ بآخر موضع ظهر فيه كل حرف داخل قاموس.",
+      "حرّك left للأمام بعد آخر ظهور للحرف المكرر."
+    ],
+    "explanation": "تحريك مؤشر البداية left مباشرة لـ last[ch] + 1 يبقي النافذة صالحة دوماً بزمن خطي O(n)."
+  },
+  {
+    "id": "py_ar_22",
+    "language": "python",
+    "title": "تخزين نتائج فيبوناتشي بذاكرة سريعة",
+    "difficulty": "hard",
+    "minLevel": 4,
+    "category": "performance",
+    "tags": ["dp", "memoization"],
+    "scenario": "احسب الحد رقم N من متتالية فيبوناتشي (F(0)=0, F(1)=1) بحيث يعمل فورا حتى N=60 بدون بطء.",
+    "sirajIntro": "تذكرة #122: الاستدعاء المتكرر بدون memoization يتجمد عند 40! حلها بالتكرار أو Memo.",
+    "kokoComment": "متغيرين a, b = 0, 1 وبلف N مرات أسرع حتى من الاستدعاء!",
+    "examples": [{ "input": "10", "output": "55" }],
+    "constraints": ["0 <= N <= 70"],
+    "starterCode": "n = int(input())\n",
+    "solutionCode": "n = int(input())\na, b = 0, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)",
+    "visibleTests": [
+      { "stdin": "10\n", "expectedStdout": "55", "description": "F(10) = 55" }
+    ],
+    "hiddenTests": [
+      { "stdin": "0\n", "expectedStdout": "0", "description": "F(0)" },
+      { "stdin": "50\n", "expectedStdout": "12586269025", "description": "رقم كبير F(50)" }
+    ],
+    "hints": [
+      "ابدأ بـ a, b = 0, 1.",
+      "في كل خطوة حدّث a, b = b, a + b.",
+      "اطبع a في النهاية."
+    ],
+    "explanation": "البرمجة الديناميكية التراكمية تحسب F(n) في زمن O(n) ومساحة O(1) بدون استدعاءات أسية."
+  },
+  {
+    "id": "py_ar_23",
+    "language": "python",
+    "title": "تجميع المبيعات حسب القسم (ETL)",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "refactor",
+    "tags": ["dict", "aggregation", "sorting"],
+    "scenario": "اقرأ عدد السطور N ثم N سطور بصيغة DEPT,AMOUNT. اجمع المبالغ لكل قسم واطبعها مرتبة أبجدياً باسم القسم بصيغة DEPT:TOTAL.",
+    "sirajIntro": "تذكرة #123: مهمة ETL حقيقية لتحويل سجلات خام إلى ملخص مرتب.",
+    "kokoComment": "بجمع كل قسم في قاموس وبعدين بلف على sorted(totals.keys())!",
+    "examples": [{ "input": "3\nICT,100\nAI,250\nICT,50", "output": "AI:250\nICT:150" }],
+    "constraints": ["1 <= N <= 500"],
+    "starterCode": "n = int(input())\n",
+    "solutionCode": "n = int(input())\ntotals = {}\nfor _ in range(n):\n    dept, amt = input().strip().split(\",\")\n    totals[dept] = totals.get(dept, 0) + int(amt)\nfor dept in sorted(totals):\n    print(f\"{dept}:{totals[dept]}\")",
+    "visibleTests": [
+      { "stdin": "3\nICT,100\nAI,250\nICT,50\n", "expectedStdout": "AI:250\nICT:150", "description": "تجميع وترتيب أبجدي" }
+    ],
+    "hiddenTests": [
+      { "stdin": "2\nBIO,40\nBIO,60\n", "expectedStdout": "BIO:100", "description": "قسم واحد" }
+    ],
+    "hints": [
+      "اقسم كل سطر عند الفاصلة ','.",
+      "اجمع int(amt) في قاموس totals.",
+      "رتّب المفاتيح بـ sorted(totals) واطبع كل سطر."
+    ],
+    "explanation": "تجميع البيانات في Hash Map ثم فرز المفاتيح فقط يحافظ على بساطة وسرعة المعالجة."
+  },
+  {
+    "id": "py_ar_24",
+    "language": "python",
+    "title": "معدل الطلبات المسموح (Rate Limiter)",
+    "difficulty": "expert",
+    "minLevel": 5,
+    "category": "production_incident",
+    "tags": ["queue", "deque", "rate-limit"],
+    "scenario": "السطر 1: الحد الأقصى K وحجم النافذة W بالثواني. السطر 2: أزمنة الطلبات بالثواني مرتبة تصاعدياً. اطبع لكل طلب OK إذا كان عدد الطلبات المقبولة في آخر W ثانية (بما فيها هو) أقل من أو يساوي K، وإلا BLOCK مفصولين بمسافات.",
+    "sirajIntro": "تذكرة معمارية #124: حماية الخادم من هجمات الضغط باستخدام Sliding Window Queue!",
+    "kokoComment": "كل طلب أقبلُه أضيف وقته للـ deque، وأمسح أي وقت أقدم من أو يساوي t - W!",
+    "examples": [{ "input": "2 5\n1 2 4 7", "output": "OK OK BLOCK OK" }],
+    "constraints": ["النافذة الزمنية هي (t - W, t] أي t - prev < W"],
+    "starterCode": "from collections import deque\nk, w = map(int, input().split())\ntimes = list(map(int, input().split()))\n",
+    "solutionCode": "from collections import deque\nk, w = map(int, input().split())\ntimes = list(map(int, input().split()))\nq = deque()\nout = []\nfor t in times:\n    while q and t - q[0] >= w:\n        q.popleft()\n    if len(q) < k:\n        q.append(t)\n        out.append(\"OK\")\n    else:\n        out.append(\"BLOCK\")\nprint(\" \".join(out))",
+    "visibleTests": [
+      { "stdin": "2 5\n1 2 4 7\n", "expectedStdout": "OK OK BLOCK OK", "description": "حظر الطلب الثالث عند t=4" }
+    ],
+    "hiddenTests": [
+      { "stdin": "1 10\n0 5 10 15\n", "expectedStdout": "OK BLOCK OK BLOCK", "description": "تحديد دقيق على حدود النافذة" }
+    ],
+    "hints": [
+      "استعمل deque لحفظ أوقات الطلبات المقبولة فقط.",
+      "احذف من اليسار while q and t - q[0] >= w.",
+      "اقبل الطلب فقط إذا كان len(q) < k."
+    ],
+    "explanation": "خوارزمية Sliding Window Log تعطي دقة 100% في تحديد عدد الطلبات خلال أي نافذة زمنية."
+  },
+  {
+    "id": "py_ar_25",
+    "language": "python",
+    "title": "تحليل تعبير حسابي آمن (Reverse Polish)",
+    "difficulty": "expert",
+    "minLevel": 5,
+    "category": "error_lab",
+    "tags": ["stack", "rpn", "parsing"],
+    "scenario": "اقرأ تعبيراً بصيغة Reverse Polish Notation مفصولاً بمسافات (أرقام صحيحة و + - *) واحسب ناتجه النهائي. إذا كان التعبير معطوباً اطبع ERROR.",
+    "sirajIntro": "تذكرة #125 (تحدي التخرج): المحللات الحسابية الآمنة لا تستخدم eval() أبداً بل Stack!",
+    "kokoComment": "3 4 + 2 * يعني (3 + 4) * 2 = 14! ولو في عامل بدون رقمين في المكدس يبقى ERROR!",
+    "examples": [{ "input": "3 4 + 2 *", "output": "14" }],
+    "constraints": ["لا تستخدم eval()"],
+    "starterCode": "tokens = input().split()\n",
+    "solutionCode": "tokens = input().split()\nstack = []\nok = True\nfor tok in tokens:\n    if tok in {\"+\", \"-\", \"*\"}:\n        if len(stack) < 2:\n            ok = False\n            break\n        b = stack.pop()\n        a = stack.pop()\n        if tok == \"+\": stack.append(a + b)\n        elif tok == \"-\": stack.append(a - b)\n        else: stack.append(a * b)\n    else:\n        try:\n            stack.append(int(tok))\n        except ValueError:\n            ok = False\n            break\nprint(stack[0] if ok and len(stack) == 1 else \"ERROR\")",
+    "visibleTests": [
+      { "stdin": "3 4 + 2 *\n", "expectedStdout": "14", "description": "تعبير صحيح" },
+      { "stdin": "5 +\n", "expectedStdout": "ERROR", "description": "عامل بدون طرفين" }
+    ],
+    "hiddenTests": [
+      { "stdin": "10 3 - 2 *\n", "expectedStdout": "14", "description": "ترتيب الطرح" },
+      { "stdin": "1 2\n", "expectedStdout": "ERROR", "description": "رقمان بدون عملية" }
+    ],
+    "hints": [
+      "احذر من ترتيب المعاملين عند الطرح: a = الأول المسحوب ثانياً، b = المسحوب أولاً.",
+      "تحقق من len(stack) >= 2 قبل كل عملية.",
+      "في النهاية يجب أن يتبقى عنصر واحد فقط في المكدس."
+    ],
+    "explanation": "بناء مفسّر RPN يعلّمك كيفية تحليل التعبيرات بأمان دون ثغرات الحقن البرمجي في eval()."
+  }
+]

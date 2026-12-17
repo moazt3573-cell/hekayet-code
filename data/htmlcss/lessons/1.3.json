@@ -1,0 +1,65 @@
+{
+  "id": "1.3",
+  "language": "htmlcss",
+  "level": 1,
+  "order": 3,
+  "title": "الوسوم الدلالية والإتاحة",
+  "estMinutes": 6,
+  "concepts": ["header", "main", "footer", "alt"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "شفت مبرمجين بيستخدموا <header> و <main> و <footer> بدل <div> في كل مكان. إيه الفرق؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "سؤال ذكي! الوسوم الدلالية (Semantic HTML) بتخلي محركات البحث وقارئات الشاشة للمكفوفين تفهم فين رأس الصفحة <header>، وفين المحتوى الأساسي <main>، وفين التذييل <footer>. وكمان أي صورة <img> لازم نكتبلها alt يصفها.",
+      "codeSnippet": "<header><h1>Campus News</h1></header>\n<main><article>New AI Lab</article></main>\n<footer>2026</footer>"
+    },
+    {
+      "type": "mcq",
+      "question": "لماذا نضيف خاصية alt داخل وسم الصورة <img>؟",
+      "options": [
+        "لتكبير حجم الصورة",
+        "لوصف الصورة لقارئات الشاشة وعند تعذر تحميلها",
+        "لتغيير لون الخلفية",
+        "لإضافة رابط تلقائي"
+      ],
+      "correctIndex": 1,
+      "explanation": "الخاصية alt أساسية للإتاحة (Accessibility) وتظهر كنص بديل إذا لم تتحمل الصورة."
+    },
+    {
+      "type": "code_challenge",
+      "title": "هيكلة صفحة مقالة",
+      "prompt": "ابنِ صفحة تحتوي على <header> بداخله <h2>، ثم <main> بداخله <article> يحتوي النص Campus، وأخيراً <footer> يحتوي 2026.",
+      "starterCode": "<!-- ابنِ الهيكل الدلالي هنا -->\n",
+      "solutionCode": "<header>\n  <h2>Tech Portal</h2>\n</header>\n<main>\n  <article>Campus Hackathon starts soon.</article>\n</main>\n<footer>2026 Hekayet</footer>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": "header h2", "exists": true, "description": "وجود <h2> داخل <header>" },
+            { "selector": "main article", "exists": true, "textIncludes": "Campus", "description": "وجود <article> داخل <main> يحتوي Campus" },
+            { "selector": "footer", "exists": true, "textIncludes": "2026", "description": "وجود <footer> يحتوي 2026" }
+          ]
+        }
+      ],
+      "hints": [
+        "ابدأ بـ <header><h2>...</h2></header>.",
+        "أضف <main><article>Campus...</article></main>.",
+        "اختم بـ <footer>2026</footer>."
+      ],
+      "successMsgs": [
+        "كوكو: كده الصفحة مرتبة ومنظمة ومفهومة للمتصفح ومحركات البحث!",
+        "الأستاذ سراج: ممتاز! خلصت المستوى الأول من HTML5 جاهز للاختبار."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد من وجود <header> جواه <h2> و <main> جواه <article> فيه Campus و <footer> فيه 2026.",
+        "الأستاذ سراج: راجع تداخل الوسوم وقفلتها."
+      ]
+    }
+  ]
+}

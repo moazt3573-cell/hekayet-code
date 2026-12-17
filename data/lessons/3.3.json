@@ -1,0 +1,78 @@
+{
+  "id": "3.3",
+  "level": 3,
+  "order": 3,
+  "title": "لو حصل كذا: if و else",
+  "estMinutes": 6,
+  "concepts": ["if", "else", "indentation", ":"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "بص يا أستاذ، دلوقتي بعرف أسأل == وترد True أو False. بس إزاي أخلي البرنامج يتصرف على أساس الإجابة؟ يعني لو الباسورد صح يدخلني، ولو غلط يرفض!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً بأهم أداة في البرمجة كلها: جملة الشرط if و else! بتكتب الشرط بعد if وتحط نقطتين : في آخر السطر."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "استنى! كتبت if pin == \"1234\": وتحتها print(\"Open\") في أول السطر وطلعلي IndentationError! 😲"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "يا سلام على تركيزك! بايثون بتعرف إن السطر تابع للـ if لما تسيب قبله 4 مسافات (Indentation). واللي جوه else برضو لازم يتزاح 4 مسافات!"
+    },
+    {
+      "type": "predict_output",
+      "code": "age = 17\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Minor\")",
+      "expected": "Minor",
+      "explanation": "بما إن age تساوي 17 فهي ليست >= 18، فبايثون تتجاهل بلوك if وتنفذ بلوك else وتطبع Minor."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "يلا بقى اعمل بوابة الدخول لمعمل الكلية! لو كلمة السر هي \"py2026\" اطبع Access Granted، وغير كده اطبع Access Denied 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "بوابة معمل البرمجة",
+      "prompt": "اقرأ كلمة السر pin من input(). لو pin تساوي \"py2026\" اطبع Access Granted، وإلا (else) اطبع Access Denied.",
+      "starterCode": "pin = input()\n# اكتب جملة if / else هنا\n",
+      "solutionCode": "pin = input()\nif pin == \"py2026\":\n    print(\"Access Granted\")\nelse:\n    print(\"Access Denied\")",
+      "tests": [
+        {
+          "stdin": "py2026\n",
+          "expectedStdout": "Access Granted",
+          "description": "اختبار كلمة السر الصحيحة"
+        },
+        {
+          "stdin": "0000\n",
+          "expectedStdout": "Access Denied",
+          "description": "اختبار خفي: كلمة سر خاطئة"
+        }
+      ],
+      "hints": [
+        "استخدم if pin == \"py2026\": مع النقطتين في الآخر.",
+        "زُح السطر اللي تحت if بمقدار 4 مسافات (أو Tab).",
+        "اكتب else: في نفس محاذاة if وتحتها بـ 4 مسافات print(\"Access Denied\")."
+      ],
+      "successMsgs": [
+        "كوكو: الباب اتفتح! الأمن السيبراني في أمان معايا! 🔐",
+        "الأستاذ سراج: عاش! افتكر دايماً النقطتين : والـ 4 مسافات، دول قلب تركيب بايثون."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: راجع النقطتين : بعد الشرط وبعد else، والمسافات البادئة (4 spaces).",
+        "كوكو: اتأكد من الحروف الكبيرة في Access Granted و Access Denied."
+      ]
+    }
+  ]
+}

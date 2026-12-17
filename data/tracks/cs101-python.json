@@ -1,0 +1,34 @@
+{
+  "id": "cs101-python",
+  "title": "برمجة 1 (أساسيات بايثون) - 14 أسبوع",
+  "titleEn": "Programming 1 (Python Fundamentals) - 14 Weeks",
+  "courseName": "برمجة 1 — أساسيات البرمجة وحل المشكلات",
+  "courseNameEn": "CS101 — Programming Fundamentals",
+  "language": "python",
+  "description": "منهج 14 أسبوع متوافق مع الجامعات التكنولوجية المصرية: الإدخال والإخراج، المتغيرات والأنواع، الشروط، والتطبيقات المعملية.",
+  "descriptionEn": "14-week university track covering I/O, variables, data types, operators, conditionals, and lab challenges.",
+  "weeks": [
+    { "week": 1, "title": "مقدمة البرمجة وأول سطر كود", "titleEn": "Intro & First Output", "topics": ["print()", "strings", "syntax basics"], "lessonIds": ["1.1", "1.2"], "arenaTaskIds": ["py_ar_01"], "lectureNotes": "تجهيز بيئة التشغيل وكتابة أول رسالة ترحيب جامعية." },
+    { "week": 2, "title": "التعامل مع النصوص المتعددة والتعليقات", "titleEn": "Multi-line Output & Comments", "topics": ["escape chars", "comments", "debugging"], "lessonIds": ["1.3", "1.4"], "arenaTaskIds": ["py_ar_02"], "lectureNotes": "قراءة رسائل الأخطاء البسيطة وتنسيق المخرجات." },
+    { "week": 3, "title": "التخزين في الذاكرة والأخطاء الأولى", "titleEn": "Basic Memory & Syntax Repair", "topics": ["traceback", "input/output intro"], "lessonIds": ["1.5", "1.6"], "arenaTaskIds": ["py_ar_03"], "quizId": "1", "lectureNotes": "مراجعة عملي المستوى الأول + اختبار الوحدة الأولى." },
+    { "week": 4, "title": "المتغيرات وقواعد التسمية", "titleEn": "Variables & Naming Rules", "topics": ["variables", "snake_case", "keywords"], "lessonIds": ["2.1", "2.2"], "arenaTaskIds": ["py_ar_04"], "lectureNotes": "تسمية المتغيرات بوضوح وتفادي الكلمات المحجوزة." },
+    { "week": 5, "title": "أنواع البيانات الأساسية", "titleEn": "Primitive Data Types", "topics": ["int", "float", "str", "bool", "type()"], "lessonIds": ["2.3", "2.4"], "arenaTaskIds": ["py_ar_05"], "lectureNotes": "الفرق بين النص والرقم الصحيح والعشري في العمليات." },
+    { "week": 6, "title": "تحويل الأنواع والتفاعل مع المستخدم", "titleEn": "Type Casting & User Input", "topics": ["input()", "int()", "float()", "str()"], "lessonIds": ["2.5"], "arenaTaskIds": ["py_ar_06"], "lectureNotes": "بناء نموذج إدخال بيانات طالب جامعي وحساب العمر." },
+    { "week": 7, "title": "تنسيق النصوص الاحترافي", "titleEn": "String Formatting & f-strings", "topics": ["f-strings", "formatting", "decimals"], "lessonIds": ["2.6", "2.7"], "arenaTaskIds": ["py_ar_07"], "quizId": "2", "lectureNotes": "امتحان منتصف الفصل (Midterm Review) على المتغيرات والأنواع." },
+    { "week": 8, "title": "العمليات الحسابية الكاملة", "titleEn": "Arithmetic Operators", "topics": ["+", "-", "*", "/", "//", "%", "**"], "lessonIds": ["3.1"], "arenaTaskIds": ["py_ar_08", "py_ar_09"], "lectureNotes": "استخدام // و % في مسائل الفكة والزمن والأعداد الزوجية." },
+    { "week": 9, "title": "عمليات المقارنة والمنطق", "titleEn": "Comparisons & Boolean Expressions", "topics": ["==", "!=", ">", "<", ">=", "<="], "lessonIds": ["3.2"], "arenaTaskIds": ["py_ar_10"], "lectureNotes": "تحويل القواعد الجامعية إلى تعبيرات منطقية." },
+    { "week": 10, "title": "الجمل الشرطية البسيطة", "titleEn": "if / else Branching", "topics": ["if", "else", "indentation"], "lessonIds": ["3.3"], "arenaTaskIds": ["py_ar_11"], "lectureNotes": "مسارات اتخاذ القرار وفهم المسافات البادئة." },
+    { "week": 11, "title": "التشعبات المتعددة", "titleEn": "elif Chains & Grading Systems", "topics": ["elif", "ranges", "grading"], "lessonIds": ["3.4"], "arenaTaskIds": ["py_ar_12", "py_ar_13"], "lectureNotes": "تطبيق عملي: نظام تقديرات الجامعة (A, B, C, D, F)." },
+    { "week": 12, "title": "البوابات المنطقية المركبة", "titleEn": "Logical Operators (and/or/not)", "topics": ["and", "or", "not", "truth tables"], "lessonIds": ["3.5"], "arenaTaskIds": ["py_ar_14", "py_ar_15"], "lectureNotes": "شروط القبول والتخرج المركبة وأولوية التنفيذ." },
+    { "week": 13, "title": "الشروط المتداخلة وحالات الحافة", "titleEn": "Nested Conditions & Edge Cases", "topics": ["nested if", "edge cases", "validation"], "lessonIds": ["3.6", "3.7"], "arenaTaskIds": ["py_ar_16", "py_ar_17"], "quizId": "3", "lectureNotes": "تقليل الأخطاء الشائعة والتحقق من حدود المدخلات." },
+    { "week": 14, "title": "مراجعة نهائية وتدريب الامتحان العملي", "titleEn": "Final Review & Practical Prep", "topics": ["comprehensive review", "problem solving"], "lessonIds": ["3.7"], "arenaTaskIds": ["py_ar_18", "py_ar_19", "py_ar_20"], "lectureNotes": "محاكاة الامتحان النهائي وحل التذاكر الهندسية." }
+  ],
+  "finalExam": {
+    "title": "الامتحان النهائي لمقرر برمجة 1 (بايثون)",
+    "titleEn": "CS101 Python Final Practical Exam",
+    "durationMin": 45,
+    "passPercent": 70,
+    "questionCount": 8,
+    "lessonRefs": ["1.6", "2.7", "3.5", "3.7"]
+  }
+}

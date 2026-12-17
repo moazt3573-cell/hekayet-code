@@ -1,0 +1,82 @@
+{
+  "id": "2.1",
+  "level": 2,
+  "order": 1,
+  "title": "المتغيرات زي الصناديق",
+  "estMinutes": 6,
+  "concepts": ["variables", "assignment", "swap"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يا أستاذ سراج، كل ما أحتاج اسمي أو عمري في البرنامج بقعد أكتبهم تاني من الأول؟ مفيش مكان أحفظهم فيه؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً بيك في المستوى التاني يا كوكو! في بايثون عندنا حاجة اسمها Variable (متغير). تخيل صندوق عليه تيكت باسم، وتحط جواه أي قيمة!"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "آه يعني لو كتبت name = \"Koko\" يبقى عملت صندوق اسمه name وحطيت جواه \"Koko\"! (وشوفت؟ ما نسيتش علامات التنصيص المرة دي 😉)"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "عاش يا كوكو فاكر الدرس الأول! وعلامة = هنا مش معناها \"يساوي\" بتاعة الرياضة، معناها \"خزّن القيمة دي جوه الصندوق ده\"."
+    },
+    {
+      "type": "predict_output",
+      "code": "score = 10\nscore = 25\nprint(score)",
+      "expected": "25",
+      "explanation": "الصندوق score كان جواه 10، وبعدين حطينا جواه 25 فالقيمة القديمة اتمسحت وبقت 25."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "طب لو عندي صندوقين a = 5 و b = 9 وعايز أبدل اللي جواهم؟ لو كتبت a = b قيمة a القديمة هتضيع!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "سؤال ذكي جداً! الحل الكلاسيكي إنك تجيب صندوق تالت مؤقت temp، أو في بايثون تقدر تكتب a, b = b, a! يلا جرب تبدلهم في المحرر 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "تبديل قيم الصناديق",
+      "prompt": "في الكود ده first = \"Tea\" و second = \"Coffee\". بدّل القيمتين بين المتغيرين بحيث لما نطبعهم في الآخر يطبع Coffee وبعدين Tea.",
+      "starterCode": "first = \"Tea\"\nsecond = \"Coffee\"\n\n# اكتب كود التبديل هنا\n\nprint(first)\nprint(second)\n",
+      "solutionCode": "first = \"Tea\"\nsecond = \"Coffee\"\ntemp = first\nfirst = second\nsecond = temp\nprint(first)\nprint(second)",
+      "tests": [
+        {
+          "expectedStdout": "Coffee\nTea",
+          "description": "التحقق من تبديل قيم المتغيرين"
+        },
+        {
+          "assertion": "assert first == 'Coffee' and second == 'Tea'",
+          "description": "التحقق من قيمة first و second في الذاكرة"
+        }
+      ],
+      "hints": [
+        "احفظ قيمة first الأول في متغير مؤقت مثل temp = first.",
+        "بعدها حط قيمة second جوه first، وبعدين حط temp جوه second.",
+        "أو في بايثون تقدر تستخدم التبديل المباشر: first, second = second, first."
+      ],
+      "successMsgs": [
+        "كوكو: الله! ولا نقطة شاي ادلقت! اتبدلوا بنجاح!",
+        "الأستاذ سراج: ممتاز! التبديل بمتغير مؤقت أو بالطريقة البايثونية السريعة مهارة أساسية في البرمجة."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: لو كتبت first = second على طول، قيمة Tea ضاعت! احتفظ بيها في متغير مؤقت الأول.",
+        "كوكو: اتأكد إن المخرجات تطلع Coffee في السطر الأول و Tea في السطر التاني."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "level": 2,
+  "title": "اختبار المستوى الثاني — الشروط والحلقات والدوال في JS",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "js_t2_1",
+      "type": "predict_output",
+      "prompt": "ما ناتج المقارنة التالية؟",
+      "code": "console.log(0 === \"0\");",
+      "expected": "false",
+      "explanation": "=== تتحقق من القيمة والنوع معاً."
+    },
+    {
+      "id": "js_t2_2",
+      "type": "mcq",
+      "question": "ما النتيجة إذا كتبت let x = 5; ثم const x = 5; في نفس النطاق؟",
+      "options": ["تتحدث القيمة", "SyntaxError: x معرف بالفعل", "تتجاهل السطر الثاني", "تطبع undefined"],
+      "correctIndex": 1,
+      "explanation": "لا يمكن إعادة تعريف متغير بنفس الاسم في نفس الـ block."
+    },
+    {
+      "id": "js_t2_3",
+      "type": "predict_output",
+      "prompt": "ما ناتج الدالة التالية؟",
+      "code": "const mul = (a, b = 3) => a * b;\nconsole.log(mul(4));",
+      "expected": "12",
+      "explanation": "b تأخذ القيمة الافتراضية 3، و 4 * 3 = 12."
+    },
+    {
+      "id": "js_t2_4",
+      "type": "code_challenge",
+      "prompt": "اكتب دالة سهمية doubleEven(n) ترجع n * 2 إذا كان n زوجياً، أو n إذا كان فردياً. ثم اطبع doubleEven(6).",
+      "starterCode": "// عرّف doubleEven هنا\n\nconsole.log(doubleEven(6));\n",
+      "solutionCode": "const doubleEven = (n) => (n % 2 === 0 ? n * 2 : n);\nconsole.log(doubleEven(6));",
+      "tests": [
+        { "expectedStdout": "12", "description": "doubleEven(6) = 12" },
+        { "assertion": "doubleEven(5) === 5 && doubleEven(4) === 8", "description": "تحقق من الفردي والزوجي" }
+      ],
+      "explanation": "باستخدام n % 2 === 0 نتحقق من الزوجية ونضرب في 2."
+    }
+  ]
+}

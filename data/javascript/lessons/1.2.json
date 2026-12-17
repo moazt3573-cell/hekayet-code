@@ -1,0 +1,53 @@
+{
+  "id": "1.2",
+  "language": "javascript",
+  "level": 1,
+  "order": 2,
+  "title": "المتغيرات: const vs let",
+  "estMinutes": 6,
+  "concepts": ["const", "let", "reassignment"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يا أستاذ سراج، شوفت ناس بتكتب let وناس بتكتب const وناس بتكتب var! أستخدم مين فيهم؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "سؤال ممتاز يا كوكو! القاعدة الذهبية في JS الحديثة: انسَ var خالص. استخدم const دايماً لأي متغير مش هتغير قيمته، واستخدم let بس لما القيمة تتغير زي عداد أو مجموع.",
+      "codeSnippet": "const university = \"NCTU\";\nlet score = 10;\nscore = 20;"
+    },
+    {
+      "type": "predict_output",
+      "code": "let points = 5;\npoints = points + 10;\nconsole.log(points);",
+      "expected": "15",
+      "explanation": "بما إننا استخدمنا let، نقدر نزود على points وتبقى 15."
+    },
+    {
+      "type": "code_challenge",
+      "title": "تحديث قيمة متغير",
+      "prompt": "عرّف ثابتاً اسمه bonus بقيمة 5، ومتغيراً let اسمه total بقيمة 20، ثم زوّد bonus على total واطبع total.",
+      "starterCode": "const bonus = 5;\n// عرّف total وزود عليه bonus ثم اطبعه\n",
+      "solutionCode": "const bonus = 5;\nlet total = 20;\ntotal = total + bonus;\nconsole.log(total);",
+      "tests": [
+        { "expectedStdout": "25", "description": "المجموع النهائي 25" }
+      ],
+      "hints": [
+        "استخدم let total = 20; عشان تقدر تعدل قيمته.",
+        "اكتب total = total + bonus;",
+        "اطبع الناتج بـ console.log(total);"
+      ],
+      "successMsgs": [
+        "كوكو: فهمت! لو كنت استخدمت const لـ total كان طلع TypeError!",
+        "الأستاذ سراج: بالظبط! استخدام const بيحمينا من التعديل الغلط."
+      ],
+      "failMsgs": [
+        "كوكو: لو كتبت const total مش هتقدر تغير قيمته!",
+        "الأستاذ سراج: تأكد إن total متعرف بـ let وقيمته النهائية 25."
+      ]
+    }
+  ]
+}

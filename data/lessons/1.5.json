@@ -1,0 +1,72 @@
+{
+  "id": "1.5",
+  "level": 1,
+  "order": 5,
+  "title": "اطبع زي المحترفين",
+  "estMinutes": 6,
+  "concepts": ["multiple prints", "\\n", "\\t", "sep", "end"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يا أستاذ، طلبوا مني في مشروع الجامعة أطبع فاتورة كافتيريا شكلها شيك. بس كل أمر print بينزل سطر جديد غصب عني!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "ده عشان print() فيها إعدادات خفية جميلة: لو عايز تغير الفاصل بين كذا قيمة في نفس print تستخدم sep=\"...\"، ولو مش عايزها تنزل سطر جديد تستخدم end=\"...\"."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يعني لو كتبت print(\"Coffee\", \"25 EGP\", sep=\" - \") هيطبع بينهم شرطة؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "برافو! وكمان جوه أي نص، \\n بتنزل سطر جديد، و \\t بتعمل مسافة جدول (Tab) عشان الأعمدة تبقى مرصوصة!"
+    },
+    {
+      "type": "predict_output",
+      "code": "print(\"A\", \"B\", sep=\"|\")\nprint(\"1\", end=\"-\")\nprint(\"2\")",
+      "expected": "A|B\n1-2",
+      "explanation": "الأولى حطت | بدل المسافة بسبب sep، والتانية حطت - بدل السطر الجديد بسبب end فطبعت 1-2 في سطر واحد."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "يلا بقى ساعد كوكو يطبع فاتورة الكافتيريا بالتنسيق المظبوط باستخدام sep و end 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "فاتورة الكافتيريا",
+      "prompt": "اطبع الفاتورة بالشكل ده بالظبط:\nTea | 15 EGP\nTotal: 15 EGP\n(استخدم sep=\" | \" في السطر الأول، و end=\" \" في السطر التاني مع print تالتة تطبع 15 EGP).",
+      "starterCode": "print(\"Tea\", \"15 EGP\")\nprint(\"Total:\")\nprint(\"15 EGP\")\n",
+      "solutionCode": "print(\"Tea\", \"15 EGP\", sep=\" | \")\nprint(\"Total:\", end=\" \")\nprint(\"15 EGP\")",
+      "tests": [
+        {
+          "expectedStdout": "Tea | 15 EGP\nTotal: 15 EGP",
+          "description": "تنسيق الفاتورة بـ sep و end"
+        }
+      ],
+      "hints": [
+        "في أول print ضيف sep=\" | \" بعد القيمتين.",
+        "في تاني print ضيف end=\" \" عشان الكلمة اللي بعدها تيجي في نفس السطر.",
+        "اتأكد إن النتيجة النهائية سطرين بالضبط: Tea | 15 EGP ثم Total: 15 EGP."
+      ],
+      "successMsgs": [
+        "كوكو: إيه الشياكة دي! الفاتورة طالعة كأنها من كاشير حقيقي!",
+        "الأستاذ سراج: ممتاز يا بطل، التحكم في sep و end هيوفر عليك شغل كتير قدام."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: راجع المسافات حوالين | في sep والمسافة بعد Total: في end.",
+        "كوكو: بص على المخرجات تحت وقارنها سطر بسطر بالمطلوب."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "1.1",
+  "language": "java",
+  "level": 1,
+  "order": 1,
+  "title": "أول برنامج Java",
+  "estMinutes": 6,
+  "concepts": ["class", "main", "System.out.println"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يا أستاذ سراج! في الجامعة بيقولولنا إن Java أساسية لبناء أنظمة المؤسسات والأندرويد. إيه سر كلمة class الموجودة في كل كود Java؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "سؤال ذكي يا كوكو! Java لغة كائنية التوجه من الجذور، يعني كل كود لازم يعيش جوه Class. وجوه الكلاس الرئيسي بنكتب دالة البداية public static void main(String[] args)."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "بص على أول برنامج Java يطبع بطاقة ترحيب بسيطة:",
+      "codeSnippet": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello Java!\");\n    }\n}"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "آه يعني System.out.println بتطبع السطر وتنزل سطر جديد بعدها تلقائياً!"
+    },
+    {
+      "type": "mcq",
+      "question": "أي أمر يُستخدم في Java لطباعة نص ثم الانتقال لسطر جديد؟",
+      "options": [
+        "System.out.println(\"...\");",
+        "console.log(\"...\");",
+        "print_line(\"...\");"
+      ],
+      "correctIndex": 0,
+      "explanation": "رائع! الدالة System.out.println تطبع النص وتضيف سطراً جديداً بعده."
+    },
+    {
+      "type": "code_challenge",
+      "title": "معاينة محرر Java",
+      "prompt": "تصفح كود البداية في محرر Java — التشغيل السحابي لـ Java سيتفعل قريباً في الخطة المدفوعة.",
+      "starterCode": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello Java!\");\n    }\n}\n",
+      "solutionCode": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello Java!\");\n    }\n}\n",
+      "tests": [
+        {
+          "expectedStdout": "Hello Java!",
+          "description": "معاينة طباعة Hello Java!"
+        }
+      ],
+      "hints": [
+        "تأكد أن الدالة main داخل public class Main.",
+        "استخدم System.out.println بحرف S كبير في System.",
+        "أنهِ الجملة بفاصلة منقوطة ;."
+      ],
+      "successMsgs": [
+        "الأستاذ سراج: برافو! استوعبت هيكل كلاس Java ودالة main."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: تأكد من كتابة System بحرف كبير والأقواس المعقوفة."
+      ]
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "celebrating",
+      "text": "عاش يا بطل! كده خلصت معاينة أول درس في مسار Java. سجّل اهتمامك عشان نبلغك فور تفعيل التشغيل!"
+    }
+  ]
+}

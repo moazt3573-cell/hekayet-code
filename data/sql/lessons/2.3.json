@@ -1,0 +1,70 @@
+{
+  "id": "2.3",
+  "language": "sql",
+  "level": 2,
+  "order": 3,
+  "title": "GROUP BY و HAVING",
+  "estMinutes": 7,
+  "concepts": ["GROUP BY", "HAVING"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يا أستاذ سراج! عايز أعرف عدد الطلاب في كل قسم لوحده، مش في الجدول كله. وكمان أظهر الأقسام اللي فيها أكتر من طالب واحد فقط!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "هنا بنجمع الصفوف بـ GROUP BY dept! ولما نحتاج نصفّي المجموعات بناءً على نتيجة دالة تجميع زي COUNT(*) بنستخدم HAVING بدل WHERE (لأن WHERE بتشتغل قبل التجميع).",
+      "codeSnippet": "SELECT dept, COUNT(*) AS cnt\nFROM students\nGROUP BY dept\nHAVING COUNT(*) > 1;"
+    },
+    {
+      "type": "mcq",
+      "question": "ما الفرق الأساسي بين WHERE و HAVING في SQL؟",
+      "options": [
+        "لا يوجد فرق بينهما",
+        "WHERE تصفي الصفوف قبل التجميع، و HAVING تصفي المجموعات بعد GROUP BY",
+        "HAVING تُستخدم مع UPDATE فقط",
+        "WHERE تُستخدم للترتيب فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHERE تفحص كل صف قبل GROUP BY، بينما HAVING تفحص شرطاً على المجموعات الناتجة."
+    },
+    {
+      "type": "code_challenge",
+      "title": "تقرير تجميعي بشرط",
+      "prompt": "من جدول enrollments(id, course, student)، اعرض عمود course وعدد المسجلين COUNT(*) باسم students_count لكل كورس بشرط HAVING COUNT(*) >= 2 ومرتباً تنازلياً حسب students_count.",
+      "starterCode": "SELECT course, COUNT(*) AS students_count\nFROM enrollments\n-- أكمل التجميع والشرط والترتيب\n",
+      "solutionCode": "SELECT course, COUNT(*) AS students_count FROM enrollments GROUP BY course HAVING COUNT(*) >= 2 ORDER BY students_count DESC;",
+      "setupSql": "CREATE TABLE enrollments (id INTEGER PRIMARY KEY, course TEXT, student TEXT); INSERT INTO enrollments VALUES (1, 'Python', 'Omar'), (2, 'Python', 'Salma'), (3, 'Python', 'Nour'), (4, 'SQL', 'Ali'), (5, 'SQL', 'Hana'), (6, 'Cpp', 'Ziad');",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["course", "students_count"],
+            "expectedRows": [
+              ["Python", 3],
+              ["SQL", 2]
+            ],
+            "orderSensitive": true,
+            "description": "تقرير الكورسات التي بها طالبان فأكثر مرتبة تنازلياً"
+          }
+        }
+      ],
+      "hints": [
+        "اجمع حسب الكورس: GROUP BY course",
+        "صفِّ المجموعات بـ HAVING COUNT(*) >= 2",
+        "أضف ORDER BY students_count DESC في النهاية."
+      ],
+      "successMsgs": [
+        "كوكو: Python عنده 3 و SQL عنده 2، و Cpp اختفى عشان عنده طالب واحد!",
+        "الأستاذ سراج: عاش يا هندسة! كده خلصت المستوى الثاني من SQL بجدارة."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد من الترتيب: FROM -> GROUP BY course -> HAVING COUNT(*) >= 2 -> ORDER BY students_count DESC.",
+        "الأستاذ سراج: راجع اسم العمود المستعار students_count."
+      ]
+    }
+  ]
+}

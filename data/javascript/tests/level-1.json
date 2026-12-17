@@ -1,0 +1,42 @@
+{
+  "level": 1,
+  "title": "اختبار المستوى الأول — أساسيات JavaScript",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "js_t1_1",
+      "type": "mcq",
+      "question": "أي كلمة مفتاحية نستخدمها لقيمة لا تتغير في JavaScript؟",
+      "options": ["let", "var", "const", "static"],
+      "correctIndex": 2,
+      "explanation": "const تمنع إعادة إسناد المتغير."
+    },
+    {
+      "id": "js_t1_2",
+      "type": "predict_output",
+      "prompt": "ما ناتج Template Literal التالي؟",
+      "code": "const lang = \"JS\";\nconsole.log(`Love ${lang}`);",
+      "expected": "Love JS",
+      "explanation": "${lang} يتم استبدالها بقيمة المتغير JS."
+    },
+    {
+      "id": "js_t1_3",
+      "type": "mcq",
+      "question": "ماذا يُرجع typeof 2026 في JavaScript؟",
+      "options": ["int", "number", "float", "numeric"],
+      "correctIndex": 1,
+      "explanation": "كل الأرقام في JS (صحيحة أو عشرية) نوعها number."
+    },
+    {
+      "id": "js_t1_4",
+      "type": "code_challenge",
+      "prompt": "عرّف const name = \"Nour\" و let score = 95 ثم اطبع باستخدام backticks: Nour: 95",
+      "starterCode": "// اكتب الكود هنا\n",
+      "solutionCode": "const name = \"Nour\";\nlet score = 95;\nconsole.log(`${name}: ${score}`);",
+      "tests": [
+        { "expectedStdout": "Nour: 95", "description": "طباعة Nour: 95" }
+      ],
+      "explanation": "استخدم console.log(`${name}: ${score}`);."
+    }
+  ]
+}

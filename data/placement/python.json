@@ -1,0 +1,195 @@
+{
+  "language": "python",
+  "maxLevel": 10,
+  "questions": [
+    {
+      "id": "py_p_1",
+      "level": 1,
+      "type": "mcq",
+      "timeLimitSec": 30,
+      "prompt": "إيه الدالة المستخدمة لطباعة رسالة على الشاشة في بايثون؟",
+      "options": ["echo()", "print()", "console.log()", "write()"],
+      "correctIndex": 1,
+      "explanation": "دالة print() هي المسؤولة عن الطباعة في بايثون."
+    },
+    {
+      "id": "py_p_2",
+      "level": 1,
+      "type": "predict_output",
+      "timeLimitSec": 35,
+      "prompt": "إيه الناتج اللي هيظهر على الشاشة؟",
+      "code": "print(\"2\" + \"3\")",
+      "expected": "23",
+      "explanation": "علامات التنصيص بتخلي القيم نصوص (strings)، والجمع بينهم بيدمجهم جنب بعض: 23."
+    },
+    {
+      "id": "py_p_3",
+      "level": 2,
+      "type": "mcq",
+      "timeLimitSec": 35,
+      "prompt": "ما نوع البيانات الناتج عن expression ده في بايثون: 7 / 2 ؟",
+      "options": ["int (3)", "float (3.5)", "str (\"3.5\")", "bool (True)"],
+      "correctIndex": 1,
+      "explanation": "القسمة / في بايثون دايماً بترجع float حتى لو الرقمين أعداد صحيحة."
+    },
+    {
+      "id": "py_p_4",
+      "level": 2,
+      "type": "predict_output",
+      "timeLimitSec": 40,
+      "prompt": "توقع ناتج الكود التالي:",
+      "code": "x = 5\nx = x + 3\nprint(x * 2)",
+      "expected": "16",
+      "explanation": "x بتبقى 8 وبعدين 8 * 2 = 16."
+    },
+    {
+      "id": "py_p_5",
+      "level": 3,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "إزاي نكتب شرط يفحص لو score أكبر من أو يساوي 50؟",
+      "options": [
+        "if score => 50:",
+        "if score >= 50:",
+        "if (score >= 50) then",
+        "if score =< 50:"
+      ],
+      "correctIndex": 1,
+      "explanation": "في بايثون بنستخدم >= ونقطتين فوق بعض : في نهاية السطر."
+    },
+    {
+      "id": "py_p_6",
+      "level": 3,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "توقع الناتج:",
+      "code": "a = 10\nb = 4\nif a > 5 and b < 3:\n    print(\"A\")\nelse:\n    print(\"B\")",
+      "expected": "B",
+      "explanation": "الشرط التاني b < 3 غلط، ومع and لازم الشرطين يتحققوا فهيدخل else."
+    },
+    {
+      "id": "py_p_7",
+      "level": 4,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "ما ناتج الحلقة التالية؟",
+      "code": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
+      "expected": "10",
+      "explanation": "range(1, 5) بتولد 1 و 2 و 3 و 4 ومجموعهم 10."
+    },
+    {
+      "id": "py_p_8",
+      "level": 4,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "إيه الكلمة اللي بتوقف الـ loop فوراً وتخرج منها؟",
+      "options": ["stop", "exit", "break", "continue"],
+      "correctIndex": 2,
+      "explanation": "break بتكسر الحلقة فوراً، بينما continue بتتخطى اللفة الحالية بس."
+    },
+    {
+      "id": "py_p_9",
+      "level": 5,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "ما ناتج تقطيع النص (Slicing) التالي؟",
+      "code": "word = \"Python\"\nprint(word[1:4])",
+      "expected": "yth",
+      "explanation": "الفهرس يبدأ من 0، والحد الأعلى 4 غير شامل، فالأحرف 1 و 2 و 3 هي yth."
+    },
+    {
+      "id": "py_p_10",
+      "level": 5,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "ماذا تُرجع \"  cairo  \".strip().upper() ؟",
+      "options": ["\"cairo\"", "\"CAIRO\"", "\"  CAIRO  \"", "Error"],
+      "correctIndex": 1,
+      "explanation": "strip() تزيل المسافات من الطرفين وupper() تحول الأحرف لكبيرة."
+    },
+    {
+      "id": "py_p_11",
+      "level": 6,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "توقع ناتج القائمة:",
+      "code": "nums = [10, 20, 30]\nnums.append(40)\nprint(nums[-2])",
+      "expected": "30",
+      "explanation": "بعد إضافة 40 تصبح القائمة [10, 20, 30, 40] والعنصر -2 هو قبل الأخير: 30."
+    },
+    {
+      "id": "py_p_12",
+      "level": 6,
+      "type": "code_challenge",
+      "timeLimitSec": 90,
+      "prompt": "اكتب برنامج بايثون يطبع مجموع الأرقام الزوجية من القائمة [1, 2, 3, 4, 5, 6] (الناتج المتوقع: 12).",
+      "starterCode": "nums = [1, 2, 3, 4, 5, 6]\n# اكتب الحل هنا\n",
+      "tests": [
+        { "expectedStdout": "12", "description": "مجموع الأعداد الزوجية 2 + 4 + 6 = 12" }
+      ],
+      "explanation": "نمر على الأرقام ونفحص n % 2 == 0 ثم نجمعها."
+    },
+    {
+      "id": "py_p_13",
+      "level": 7,
+      "type": "predict_output",
+      "timeLimitSec": 45,
+      "prompt": "ما ناتج القاموس التالي؟",
+      "code": "student = {\"name\": \"Ali\", \"gpa\": 3.5}\nprint(student.get(\"grade\", \"N/A\"))",
+      "expected": "N/A",
+      "explanation": "دالة get() ترجع القيمة الافتراضية N/A إذا لم يوجد المفتاح."
+    },
+    {
+      "id": "py_p_14",
+      "level": 8,
+      "type": "predict_output",
+      "timeLimitSec": 50,
+      "prompt": "ما ناتج الدالة التالية؟",
+      "code": "def calc(a, b=2):\n    return a ** b\nprint(calc(3))",
+      "expected": "9",
+      "explanation": "b لها قيمة افتراضية 2، و 3 ** 2 يساوي 9."
+    },
+    {
+      "id": "py_p_15",
+      "level": 8,
+      "type": "code_challenge",
+      "timeLimitSec": 90,
+      "prompt": "عرّف دالة اسمها double_sum(a, b) ترجع ضعف مجموع الرقمين، ثم اطبع نتيجة double_sum(4, 5).",
+      "starterCode": "def double_sum(a, b):\n    pass\n\nprint(double_sum(4, 5))\n",
+      "tests": [
+        { "expectedStdout": "18", "description": "(4 + 5) * 2 = 18" }
+      ],
+      "explanation": "ترجع الدالة (a + b) * 2 فتكون النتيجة 18."
+    },
+    {
+      "id": "py_p_16",
+      "level": 9,
+      "type": "mcq",
+      "timeLimitSec": 40,
+      "prompt": "لماذا نستخدم with open(...) بدلاً من open(...) وحدها؟",
+      "options": [
+        "لأنها تشفر الملف تلقائياً",
+        "لأنها تغلق الملف تلقائياً حتى لو حصل خطأ",
+        "لأنها تحذف الملف بعد القراءة",
+        "لا يوجد فرق بينهما"
+      ],
+      "correctIndex": 1,
+      "explanation": "معامل with يضمن إغلاق الملف تلقائياً عند الخروج من الكتلة."
+    },
+    {
+      "id": "py_p_17",
+      "level": 10,
+      "type": "mcq",
+      "timeLimitSec": 45,
+      "prompt": "في OOP ببايثون، ما وظيفة دالة __init__ داخل الكلاس؟",
+      "options": [
+        "حذف الكائن من الذاكرة",
+        "تهيئة خصائص الكائن عند إنشائه",
+        "تحويل الكائن إلى نص",
+        "استيراد مكتبة خارجية"
+      ],
+      "correctIndex": 1,
+      "explanation": "__init__ هي الـ constructor الذي يعمل تلقائياً عند إنشاء object جديد."
+    }
+  ]
+}

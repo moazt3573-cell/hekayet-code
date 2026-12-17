@@ -1,0 +1,1775 @@
+{
+  "version": "1.0.0",
+  "tracks": [
+    {
+      "id": "foundations",
+      "order": 1,
+      "titleAr": "المسار 1: الأساسيات التنافسية",
+      "titleEn": "Track 1: Foundations",
+      "subtitleAr": "من الصفر إلى أول مسابقة جامعية — الإدخال السريع، التفادي من الـ Overflow، التعقيد الزمني، والمحاكاة.",
+      "subtitleEn": "From zero to your first university contest — Fast I/O, overflow traps, time complexity, and simulation.",
+      "pathwayStage": "university",
+      "targetRatingMin": 800,
+      "targetRatingMax": 1200
+    },
+    {
+      "id": "core_algorithms",
+      "order": 2,
+      "titleAr": "المسار 2: الخوارزميات الأساسية",
+      "titleEn": "Track 2: Core Algorithms",
+      "subtitleAr": "خوارزميات التأهل لتصفيات الجامعات وECPC — البحث الثنائي، الجراف، البرمجة الديناميكية، الأشجار، والسلاسل.",
+      "subtitleEn": "Essential problem-solving toolkit — Binary Search, Graphs, DP, Trees, Strings, and Segment Trees.",
+      "pathwayStage": "national",
+      "targetRatingMin": 1200,
+      "targetRatingMax": 1850
+    },
+    {
+      "id": "contest_skills",
+      "order": 3,
+      "titleAr": "المسار 3: مهارات المسابقة والضغط",
+      "titleEn": "Track 3: Contest Skills",
+      "subtitleAr": "إدارة أول 15 دقيقة، قراءة لوحة النتائج، معادلة عقوبة 20 دقيقة، Stress Testing، وكتابة TRD.",
+      "subtitleEn": "First-15-min triage, scoreboard strategy, 20-min penalty math, stress testing, and TRD building.",
+      "pathwayStage": "regional",
+      "targetRatingMin": 1500,
+      "targetRatingMax": 2100
+    },
+    {
+      "id": "team_ready",
+      "order": 4,
+      "titleAr": "المسار 4: جاهزية الفريق (3 طلاب · جهاز واحد)",
+      "titleEn": "Track 4: Team Ready",
+      "subtitleAr": "توزيع أدوار القارئ والكاتب والمصحح، التخطيط على السبورة، تبديل الكرسي، ومحاكاة الـ 5 ساعات.",
+      "subtitleEn": "Reader/Typist/Debugger roles, whiteboard planning, clean handoffs, paper debugging, and 5-hour simulations.",
+      "pathwayStage": "finals",
+      "targetRatingMin": 1700,
+      "targetRatingMax": 2500
+    }
+  ],
+  "units": [
+    {
+      "id": "f1",
+      "trackId": "foundations",
+      "order": 1,
+      "titleAr": "الإدخال السريع وقراءة صيغ الملفات",
+      "titleEn": "Fast I/O & Input Formats",
+      "storyHookAr": "كوكو كتب كود صح منطقياً، بس المسألة ادّته TLE بسبب input() في 10^5 سطر!",
+      "storyHookEn": "Koko's logic was right, yet his solution got TLE from slow I/O on 10^5 lines!",
+      "concepts": ["Fast I/O", "sync_with_stdio(false)", "EOF", "T testcases", "Sentinel 0 0"],
+      "problemIdeasAr": ["قراءة N أرقام وجمعها بأسرع طريقة", "معالجة حالات اختبار حتى نهاية الملف EOF", "حساب مجموع كل حالة حتى الإشارة 0 0"],
+      "problemIdeasEn": ["Sum N fast integers", "Read testcases until EOF", "Stop when sentinel 0 0 appears"],
+      "tags": ["io", "complexity"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "shocked",
+          "textAr": "يا كوتش سراج! الحل بتاعي O(N) بس طلعلي TLE على اختبار فيه 200,000 رقم! هو الكمبيوتر بطيء ولا إيه؟",
+          "textEn": "Coach Siraj! My solution is O(N) but it got TLE on 200,000 numbers! Is the judge server slow?"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "لا يا بطل! المشكلة إن cin في C++ أو input() في Python بيعملوا Flush مع الشاشة كل مرة. لازم نفصلهم بـ sync_with_stdio(false) و cin.tie(nullptr)، أو sys.stdin.buffer.read() في بايثون.",
+          "textEn": "No! By default cin and input() flush buffers per call. Disable sync with sync_with_stdio(false) and cin.tie(nullptr) in C++, or use sys.stdin.buffer.read() in Python.",
+          "codeSnippet": "ios::sync_with_stdio(false);\ncin.tie(nullptr);\n// Avoid endl! Always print '\\n'"
+        },
+        {
+          "type": "debug_mcq",
+          "questionAr": "إيه السبب إن استخدام endl جوه loop فيه 10^5 تكرار ممكن يجيب TLE حتى بعد sync_with_stdio(false)؟",
+          "questionEn": "Why can endl inside a 10^5-iteration loop still trigger TLE even with sync_with_stdio(false)?",
+          "optionsAr": ["لأن endl بيعمل flush إجباري للـ buffer في كل سطر", "لأن endl بيستهلك ذاكرة زيادة", "لأن endl مش بيشتغل مع الأرقام"],
+          "optionsEn": ["Because endl forces an output buffer flush on every line", "Because endl uses extra heap memory", "Because endl only prints strings"],
+          "correctIndex": 0,
+          "explanationAr": "استخدم '\\n' دائماً في المسابقات لأنها تطبع في الـ buffer وتفرغه دفعة واحدة عند الحاجة.",
+          "explanationEn": "Always use '\\n' in contests so output buffers batch writes instead of flushing every line."
+        }
+      ],
+      "problemIds": ["icpc_a_lab_pairs", "bank_f_fast_sum", "bank_f_eof_max"],
+      "quiz": [
+        {
+          "id": "f1_q1",
+          "questionAr": "عند قراءة مدخلات حتى نهاية الملف (EOF) في C++، أي صيغة هي الأصح؟",
+          "questionEn": "When reading input until EOF in C++, which loop is standard?",
+          "optionsAr": ["while (cin >> x)", "for (int i=0; i<100; i++)", "while (x != -1)"],
+          "optionsEn": ["while (cin >> x)", "for (int i=0; i<100; i++)", "while (x != -1)"],
+          "correctIndex": 0,
+          "explanationAr": "التعبير cin >> x يرجع false تلقائياً عند الوصول لنهاية الدفق EOF.",
+          "explanationEn": "The stream expression cin >> x evaluates to false as soon as EOF is reached."
+        }
+      ],
+      "editorialAr": "استخدم دوماً '\\n' بدلاً من endl، وفك ارتباط cin/cout بـ stdio، وقرأ بنسق الجمل في Python عبر sys.stdin.buffer.read().split() عند ضخامة المدخلات.",
+      "editorialEn": "Always replace endl with '\\n', untie cin from cout, and prefer sys.stdin.buffer.read().split() in Python for large inputs."
+    },
+    {
+      "id": "f2",
+      "trackId": "foundations",
+      "order": 2,
+      "titleAr": "فن قراءة نص المسألة وفخاخ الحدود",
+      "titleEn": "Reading Statements & Hidden Traps",
+      "storyHookAr": "كوكو قرأ 'strictly greater' على إنها '>=' وضاع منه أول 20 دقيقة عقوبة!",
+      "storyHookEn": "Koko read 'strictly greater' as '>=' and ate a 20-minute WA penalty!",
+      "concepts": ["Constraints", "Corner cases (N=0, N=1)", "Sample analysis", "Strict vs Non-strict"],
+      "problemIdeasAr": ["التحقق من حدود N=1 والمدخلات السالبة", "تفسير عبارة distinct vs non-decreasing", "فهم شروط الترتيب في المخرجات"],
+      "problemIdeasEn": ["Handle N=1 and negative edge values", "Distinguish distinct vs non-decreasing", "Check exact output formatting"],
+      "tags": ["io", "simulation"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "confused",
+          "textAr": "كوتش! الأمثلة (Samples) كلها طلعت صح معايا بس أول ما سلّمت اداني Wrong Answer on test 4! ليه؟",
+          "textEn": "Coach! All sample tests passed, yet I got Wrong Answer on test 4! Why?"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "thinking",
+          "textAr": "الأمثلة دايماً لطيفة يا كوكو! بص في المسألة: كاتب (1 <= N <= 10^5) ومصفوفة فيها أرقام سالبة وبتحقق شرط 'أكبر تماماً' (strictly greater). إنت اختبرت حالة N=1 أو كل العناصر متساوية؟",
+          "textEn": "Samples are friendly, Koko! Look at constraints: 1 <= N <= 10^5, negative values allowed, and it says 'strictly greater'. Did you test N=1 or all equal elements?"
+        },
+        {
+          "type": "debug_mcq",
+          "questionAr": "إيه أول حاجة تفحصها في نص المسألة قبل ما تكتب سطر كود واحد؟",
+          "questionEn": "What should you inspect first in a problem statement before writing any code?",
+          "optionsAr": ["قيود المدخلات (Constraints) والحدود الدنيا والعليا لـ N والقيم", "لون الصفحة", "اسم مؤلف المسألة"],
+          "optionsEn": ["Input constraints (min/max N, signs, precision, TL/ML)", "Page theme", "Author handle"],
+          "correctIndex": 0,
+          "explanationAr": "القيود بتحدد الخوارزمية المطلوبة ونوع البيانات (int vs long long) وحالات الحافة زي N=1 أو 0.",
+          "explanationEn": "Constraints dictate required complexity, integer width (int vs 64-bit), and corner cases like N=0 or N=1."
+        }
+      ],
+      "problemIds": ["bank_f_strict_peaks", "bank_f_clamp_badge", "icpc_b_bracket_audit"],
+      "quiz": [
+        {
+          "id": "f2_q1",
+          "questionAr": "إذا قال النص 'non-decreasing sequence' فهذا يعني:",
+          "questionEn": "If a statement says 'non-decreasing sequence', it means:",
+          "optionsAr": ["كل عنصر >= السابق (يسمح بالتساوي)", "كل عنصر > السابق فقط", "العناصر تتناقص"],
+          "optionsEn": ["a[i] >= a[i-1] (ties allowed)", "a[i] > a[i-1] strictly", "Elements decrease"],
+          "correctIndex": 0,
+          "explanationAr": "non-decreasing يعني لا ينخفض، وبالتالي التساوي مسموح.",
+          "explanationEn": "Non-decreasing permits equal adjacent values (a[i] >= a[i-1])."
+        }
+      ],
+      "editorialAr": "قسّم أي مسألة إلى 4 مربعات قبل البرمجة: المدخلات والقيود، المخرجات الدقيقة، أقصى قيمة ممكنة، و3 حالات حافة (أصغر N، عناصر متساوية، إشارات سالبة).",
+      "editorialEn": "Checklist before coding: constraints, exact output format, max possible answer value, and 3 edge cases (min N, duplicates, negatives)."
+    },
+    {
+      "id": "f3",
+      "trackId": "foundations",
+      "order": 3,
+      "titleAr": "فيضان الأعداد الصحيحة والأنواع (Overflow)",
+      "titleEn": "Integer Overflow & Data Types",
+      "storyHookAr": "كوكو ضرب رقمين كل واحد 10^6 وحفظهم في int وطلع الناتج بالسالب!",
+      "storyHookEn": "Koko multiplied two 10^6 integers into a 32-bit int and got a negative answer!",
+      "concepts": ["32-bit int (~2e9)", "64-bit long long (~9e18)", "1LL * a * b", "Floating precision"],
+      "problemIdeasAr": ["ضرب أبعاد مصفوفة حتى 10^6 × 10^6", "جمع مصفوفة عناصرها 10^9", "تجنب القسمة العائمة عند المقارنة"],
+      "problemIdeasEn": ["Multiply 10^6 by 10^6 safely", "Sum 10^5 elements of size 10^9", "Exact integer cross-multiplication"],
+      "tags": ["overflow", "math"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "shocked",
+          "textAr": "مستحيل! 100000 * 100000 طلعلي 1410065408! إزاي؟!",
+          "textEn": "Impossible! 100000 * 100000 printed 1410065408! How?!"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "أهلاً بيك في نادي الـ 32-bit Overflow! الـ int آخره 2.14 × 10^9، وحاصل ضربهم 10^10 فلف ورجع. في C++ الضرب يحصل بنوع المعاملات الأول: اكتب 1LL * a * b!",
+          "textEn": "Welcome to 32-bit Overflow! A signed int caps at ~2.14e9, while 10^10 wraps around. Even if assigned to long long, int * int overflows first—write 1LL * a * b!",
+          "codeSnippet": "long long bad = a * b;       // overflows before assignment!\nlong long good = 1LL * a * b; // promoted before multiply"
+        },
+        {
+          "type": "debug_mcq",
+          "questionAr": "عندك N = 10^5 عنصر، كل عنصر <= 10^9. ما نوع المتغير الآمن للمجموع في C++ / Java؟",
+          "questionEn": "Given N = 10^5 elements each <= 10^9, what type safely stores the sum in C++ / Java?",
+          "optionsAr": ["long long (C++) / long (Java)", "int", "float"],
+          "optionsEn": ["long long (C++) / long (Java)", "int", "float"],
+          "correctIndex": 0,
+          "explanationAr": "أقصى مجموع 10^14 وهو أكبر من حد الـ int (2e9) ولكنه آمن جداً داخل 64-bit integer (حتى 9e18).",
+          "explanationEn": "The maximum sum is 10^14, exceeding 32-bit int (2e9) but well within 64-bit signed integer (~9e18)."
+        }
+      ],
+      "problemIds": ["bank_f_overflow_area", "bank_f_array_sum64"],
+      "quiz": [
+        {
+          "id": "f3_q1",
+          "questionAr": "في المسائل التي تتطلب مقارنة كسرين a/b < c/d لأعداد موجبة حتى 10^9، الأفضل هو:",
+          "questionEn": "To compare positive fractions a/b < c/d with values up to 10^9 without precision error:",
+          "optionsAr": ["مقارنة 1LL * a * d < 1LL * c * b", "استخدام double(a)/b < double(c)/d", "تحويلهم لـ float"],
+          "optionsEn": ["Compare 1LL * a * d < 1LL * c * b", "Cast to double", "Use float"],
+          "correctIndex": 0,
+          "explanationAr": "الضرب التبادلي بـ 64-bit دقيق 100% بدون أي أخطاء تقريب عشرية.",
+          "explanationEn": "64-bit integer cross-multiplication avoids all IEEE-754 rounding issues."
+        }
+      ],
+      "editorialAr": "قاعدة ذهبية: أي مجموع أو حاصل ضرب أو إحداثي ممكن يتخطى 10^9 استخدم له 64-bit (long long / long)، وتجنب float/double للمقارنات الدقيقة.",
+      "editorialEn": "Golden rule: whenever sums, products, or counts may exceed 10^9, promote to 64-bit BEFORE the arithmetic operation."
+    },
+    {
+      "id": "f4",
+      "trackId": "foundations",
+      "order": 4,
+      "titleAr": "التعقيد الزمني وقاعدة الـ 10^8 عملية",
+      "titleEn": "Time Complexity & 10^8 Rule",
+      "storyHookAr": "كوكو سأل: إزاي أعرف إذا كان الحل بتاعي هياخد TLE قبل ما أكتبه؟",
+      "storyHookEn": "Koko asks: how do I know if my idea will TLE before coding a single line?",
+      "concepts": ["Big-O", "10^8 ops/sec", "N=10^5 -> O(N log N)", "N=5000 -> O(N^2)", "Python speed note"],
+      "problemIdeasAr": ["تقدير الحد الأقصى لـ N لكل تعقيد", "تقليص حل O(N^2) إلى O(N)"],
+      "problemIdeasEn": ["Estimate max N per Big-O", "Optimize O(N^2) down to O(N)"],
+      "tags": ["complexity", "arrays"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "القاعدة السريعة في C++/Java لـ Time Limit ثانية واحدة هي ~10^8 عملية بسيطة في الثانية (وفي بايثون حوالي 2×10^7 بالكثير). يعني لو N = 2×10^5، أي حل O(N^2) هيعمل 4×10^10 عملية = TLE مضمون!",
+          "textEn": "In C++/Java a 1-second TL allows roughly ~10^8 simple ops (Python is ~5x slower). So if N = 2e5, O(N^2) means 4e10 ops = guaranteed TLE!"
+        },
+        {
+          "type": "debug_mcq",
+          "questionAr": "مسألة فيها N <= 100,000 والحد الزمني 1 ثانية. أي تعقيد مقبول؟",
+          "questionEn": "A problem has N <= 100,000 with a 1-second time limit. Which complexity passes?",
+          "optionsAr": ["O(N) أو O(N log N)", "O(N^2)", "O(2^N)"],
+          "optionsEn": ["O(N) or O(N log N)", "O(N^2)", "O(2^N)"],
+          "correctIndex": 0,
+          "explanationAr": "لـ N = 10^5: قيمة N log2(N) تقريباً 1.7 × 10^6، وهي مريحة جداً تحت سقف 10^8.",
+          "explanationEn": "For N = 10^5, N log2(N) is ~1.7e6 operations, well within 10^8."
+        }
+      ],
+      "problemIds": ["icpc_a_lab_pairs", "bank_f_max_diff_pair"],
+      "quiz": [
+        {
+          "id": "f4_q1",
+          "questionAr": "لو N <= 20 وحد الزمن ثانية، أي تعقيد غالباً مقصود؟",
+          "questionEn": "When N <= 20 and TL is 1s, what complexity is typically expected?",
+          "optionsAr": ["O(2^N) أو O(N · 2^N)", "O(N!) لـ N=20", "O(1) فقط"],
+          "optionsEn": ["O(2^N) or O(N · 2^N)", "O(N!) for N=20", "Only O(1)"],
+          "correctIndex": 0,
+          "explanationAr": "2^20 ≈ 10^6 عملية، أما 20! فهي 2.4 × 10^18 مستحيلة.",
+          "explanationEn": "2^20 is ~10^6, whereas 20! is ~2.4e18."
+        }
+      ],
+      "editorialAr": "اقرأ قيد N أولاً: N<=12 يقبل O(N!)، N<=20 يقبل O(2^N)، N<=500 يقبل O(N^3)، N<=5000 يقبل O(N^2)، N<=2e5 يتطلب O(N log N) أو O(N).",
+      "editorialEn": "Map N to complexity upfront: <=12: O(N!), <=20: O(2^N), <=500: O(N^3), <=5000: O(N^2), <=2e5: O(N log N) or O(N)."
+    },
+    {
+      "id": "f5",
+      "trackId": "foundations",
+      "order": 5,
+      "titleAr": "المصفوفات والسلاسل والـ Vectors",
+      "titleEn": "Arrays, Strings & Vectors",
+      "storyHookAr": "كوكو تعدى حدود المصفوفة بـ off-by-one وجاب Runtime Error غير متوقع.",
+      "storyHookEn": "Koko indexed past the array end with an off-by-one bug and hit Runtime Error.",
+      "concepts": ["0-based indexing", "vector/list resizing", "Frequency array", "String scanning"],
+      "problemIdeasAr": ["حساب تكرار الحروف بـ Frequency array", "تدوير مصفوفة K خطوات", "فحص السلاسل المتماثلة"],
+      "problemIdeasEn": ["Count letter frequencies", "Rotate an array by K", "Check palindrome ignores spaces"],
+      "tags": ["arrays", "strings"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "confused",
+          "textAr": "ليه مصفوفة حجمها N آخر عنصر فيها N-1 مش N؟ دايماً بنسى في حلقة for وأكتب <= n!",
+          "textEn": "Why is the last element of size N at N-1 instead of N? I keep writing <= n in loops!"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "عشان المؤشر بيعبّر عن 'الإزاحة' من البداية! وكمان خد حيلة المحترفين: لو عايز Frequency Array لأحرف صغيرة a..z، حجمه 26 واندكس كل حرف هو c - 'a'.",
+          "textEn": "Indexing is offset from the start! And pro trick: for lowercase letters a..z, a fixed size-26 frequency array indexed by c - 'a' runs in O(1) per character."
+        }
+      ],
+      "problemIds": ["bank_f_freq_anagram", "bank_f_rotate_shift"],
+      "quiz": [
+        {
+          "id": "f5_q1",
+          "questionAr": "ما التعقيد الزمني لـ s = s + 'a' داخل loop يتكرر N مرة في C++ مقابل Python/Java String?",
+          "questionEn": "What happens when building a string via s = s + 'a' N times vs s += 'a' / StringBuilder?",
+          "optionsAr": ["نسخ السلسلة في كل مرة يسبب O(N^2) في اللغات ذات النصوص غير القابلة للتعديل", "دائماً O(1)", "يمنع التجميع"],
+          "optionsEn": ["Re-copying immutable strings turns the loop into O(N^2)", "Always O(1)", "Compile error"],
+          "correctIndex": 0,
+          "explanationAr": "في Java/Python النصوص immutable، استخدم StringBuilder أو ''.join(chars_list) لتظل O(N).",
+          "explanationEn": "In Java/Python strings are immutable; append to a StringBuilder or list and join at the end for O(N)."
+        }
+      ],
+      "editorialAr": "استخدم مصفوفات التكرار (Frequency Arrays) بدلاً من الحلقات المتداخلة، وتجنب تجميع النصوص بالدمج المباشر داخل الحلقات.",
+      "editorialEn": "Use frequency arrays instead of nested searches, and build strings via buffers/lists."
+    },
+    {
+      "id": "f6",
+      "trackId": "foundations",
+      "order": 6,
+      "titleAr": "الفرز والمقارنات المخصصة (Sorting & Comparators)",
+      "titleEn": "Sorting & Custom Comparators",
+      "storyHookAr": "كوكو عايز يرتب المتسابقين بعدد الحلول تنازلياً ثم بوقت العقوبة تصاعدياً!",
+      "storyHookEn": "Koko needs to rank teams by solved count descending, then penalty ascending!",
+      "concepts": ["O(N log N) sort", "Multi-key comparator", "Strict weak ordering"],
+      "problemIdeasAr": ["ترتيب جدول متسابقين بمعيارين", "ترتيب مواعيد حسب وقت الانتهاء"],
+      "problemIdeasEn": ["Sort scoreboard rows by two keys", "Sort intervals by end time"],
+      "tags": ["sorting", "arrays"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "الفرز هو السلاح السري في نص مسائل المستوى الأول! بمجرد ما ترتب البيانات، العناصر المتساوية بتقف جنب بعض، والأصغر والأكبر بيبقوا في الأطراف. ولو عندك معيارين، اكتب Comparator بيرجع a < b بدون >=!",
+          "textEn": "Sorting unlocks half of Division 2 problems! Equal items become adjacent, and min/max lie at ends. With multi-key comparators in C++, always enforce strict weak ordering (< or >, never <=).",
+          "codeSnippet": "sort(teams.begin(), teams.end(), [](const Team& a, const Team& b) {\n  if (a.solved != b.solved) return a.solved > b.solved;\n  return a.penalty < b.penalty;\n});"
+        }
+      ],
+      "problemIds": ["bank_f_team_sort", "bank_f_min_gap_sort"],
+      "quiz": [
+        {
+          "id": "f6_q1",
+          "questionAr": "ليه إرجاع a <= b في دالة المقارنة في std::sort في C++ خطأ خطير؟",
+          "questionEn": "Why is returning a <= b in a C++ std::sort comparator dangerous?",
+          "optionsAr": ["يكسر شرط Strict Weak Ordering وقد يسبب Crash / Undefined Behavior", "يجعل الفرز أسرع", "لا يؤثر"],
+          "optionsEn": ["It violates strict weak ordering and can crash or trigger UB", "It speeds up sorting", "No effect"],
+          "correctIndex": 0,
+          "explanationAr": "يجب أن يرجع comp(x, x) دائماً false في C++.",
+          "explanationEn": "C++ comparators must satisfy irreflexivity: comp(x, x) == false."
+        }
+      ],
+      "editorialAr": "الفرز يحوّل مشاكل البحث الثنائي من O(N^2) إلى O(N log N). التزم دائماً بـ strict weak ordering عند كتابة custom comparator.",
+      "editorialEn": "Sorting lowers O(N^2) lookups to O(N log N). Always keep custom comparators strictly irreflexive."
+    },
+    {
+      "id": "f7",
+      "trackId": "foundations",
+      "order": 7,
+      "titleAr": "مسائل المحاكاة والتنفيذ الدقيق",
+      "titleEn": "Simulation & Implementation",
+      "storyHookAr": "مسألة سهلة جداً في فكرتها، لكن تفاصيل الحالات الصغيرة بتوقع أغلب المبتدئين!",
+      "storyHookEn": "An easy idea—yet edge details trip up most beginners!",
+      "concepts": ["State machines", "Direction arrays dx/dy", "Clean helper functions"],
+      "problemIdeasAr": ["تتبع روبوت على شبكة بتعليمات U/D/L/R", "محاكاة طابور خدمة ببيانات زمنية"],
+      "problemIdeasEn": ["Trace robot moves on a grid", "Simulate a campus printer queue"],
+      "tags": ["simulation", "arrays"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "thinking",
+          "textAr": "كل ما أكتب كود محاكاة طويل بيطلع عندي أخطاء نسخ ولصق بين الاتجاهات الأربعة!",
+          "textEn": "Whenever I write long simulation code, I get copy-paste bugs across the 4 directions!"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "بلاش تكتب 4 فروع if مكررة! عرّف مصفوفات الاتجاه dx = {-1, 0, 1, 0} و dy = {0, 1, 0, -1}، والدوران يمين بقى ببساطة (dir + 1) % 4!",
+          "textEn": "Replace 4 duplicated branches with direction arrays dx = {-1, 0, 1, 0} and dy = {0, 1, 0, -1}. Turning right is simply (dir + 1) % 4!"
+        }
+      ],
+      "problemIds": ["bank_f_robot_grid", "bank_f_queue_sim"],
+      "quiz": [
+        {
+          "id": "f7_q1",
+          "questionAr": "عند الدوران عكس عقارب الساعة 90 درجة في مصفوفة اتجاهات 0..3، المعادلة الآمنة من الأرقام السالبة هي:",
+          "questionEn": "When rotating counter-clockwise on a 4-direction array (0..3), what avoids negative modulo?",
+          "optionsAr": ["(dir + 3) % 4", "(dir - 1) % 4", "dir / 4"],
+          "optionsEn": ["(dir + 3) % 4", "(dir - 1) % 4 in C++", "dir / 4"],
+          "correctIndex": 0,
+          "explanationAr": "في C++/Java ناتج -1 % 4 قد يكون -1! إضافة 4 أو استخدام +3 يضمن بقاء المؤشر في 0..3.",
+          "explanationEn": "In C++/Java, -1 % 4 evaluates to -1; adding 3 before % 4 stays safely in [0, 3]."
+        }
+      ],
+      "editorialAr": "استخدم مصفوفات الاتجاه والدوال الصغيرة المستقلة لجعل كود المحاكاة مقروءاً وخالياً من التكرار.",
+      "editorialEn": "Direction arrays and small pure helpers eliminate copy-paste errors in simulation tasks."
+    },
+    {
+      "id": "f8",
+      "trackId": "foundations",
+      "order": 8,
+      "titleAr": "الرياضيات الأساسية، GCD وغربال الأعداد الأولية",
+      "titleEn": "Basic Math, GCD & Sieve",
+      "storyHookAr": "كوكو فحص الأعداد الأولية لحد 10^6 بحلقة من 2 لـ N وجاب TLE!",
+      "storyHookEn": "Koko tested primes up to 10^6 using a loop from 2 to N and hit TLE!",
+      "concepts": ["Euclidean GCD/LCM", "O(sqrt(N)) primality", "Sieve of Eratosthenes O(N log log N)", "Modulo arithmetic"],
+      "problemIdeasAr": ["حساب القاسم والمضاعف بدون overflow", "عد الأعداد الأولية حتى N بـ Sieve"],
+      "problemIdeasEn": ["Compute safe LCM without overflow", "Count primes up to N using Sieve"],
+      "tags": ["math", "number-theory"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "لو عايز تفحص رقم واحد: امشي لحد sqrt(N) بس! ولو عندك 10^5 استعلام حتى 10^6: استخدم غربال إراتوستينس O(N log log N) مرة واحدة قبل الاستعلامات. وكمان لحساب LCM بدون overflow: (a / gcd(a,b)) * b!",
+          "textEn": "For one number, check divisors up to sqrt(N). For many queries up to 10^6, precompute Sieve of Eratosthenes in O(N log log N). And for safe LCM: divide before multiplying: (a / gcd(a,b)) * b!"
+        }
+      ],
+      "problemIds": ["bank_f_sieve_count", "bank_f_safe_lcm"],
+      "quiz": [
+        {
+          "id": "f8_q1",
+          "questionAr": "كم قيمة (a - b) % M الصحيحة رياضياً إذا كان الناتج سالباً في C++؟",
+          "questionEn": "How do you safely compute (a - b) mod M in C++/Java when a < b?",
+          "optionsAr": ["((a - b) % M + M) % M", "(a - b) % M", "abs(a - b) % M"],
+          "optionsEn": ["((a - b) % M + M) % M", "(a - b) % M", "abs(a - b) % M"],
+          "correctIndex": 0,
+          "explanationAr": "إضافة M ثم أخذ % M يحوّل الباقي السالب إلى النطاق الموجب [0, M-1].",
+          "explanationEn": "Adding M and taking % M again shifts negative remainders into [0, M-1]."
+        }
+      ],
+      "editorialAr": "تذكّر القسمة قبل الضرب في LCM، واستخدام sqrt(N) للأولي المفرد، والغربال للاستعلامات المتعددة.",
+      "editorialEn": "Divide before multiplying in LCM, check up to sqrt(N) for single primes, and precompute a Sieve for batch queries."
+    },
+    {
+      "id": "f9",
+      "trackId": "foundations",
+      "order": 9,
+      "titleAr": "البحث الشامل الذكي (Brute Force with Pruning)",
+      "titleEn": "Smart Brute Force & Pruning",
+      "storyHookAr": "مش كل مسألة محتاجة خوارزمية معقدة — أحياناً تبسيط المتغير الثالث يخلي الحل O(N^2) بدل O(N^3)!",
+      "storyHookEn": "Not every task needs heavy algos — solving for the 3rd variable turns O(N^3) into O(N^2)!",
+      "concepts": ["Equation substitution", "Symmetry reduction", "Early exit pruning"],
+      "problemIdeasAr": ["إيجاد ثلاثية تحقق a+b+c=S في O(N^2)", "البحث الشامل على N <= 10^4 بتقليص المعادلات"],
+      "problemIdeasEn": ["Find triples summing to S in O(N^2)", "Prune search space with bounds"],
+      "tags": ["brute-force", "math"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لو المسألة بتسأل عن 3 أرقام a + b + c = S، ليه تجرب c بحلقة تالتة؟ احسب c = S - a - b مباشرة وشوف إذا كان في النطاق المسموح! كده نزلنا درجة كاملة في التعقيد.",
+          "textEn": "If a problem asks for triples a + b + c = S, don't loop over c! Compute c = S - a - b directly and validate its bounds. You just dropped a full power of N!"
+        }
+      ],
+      "problemIds": ["bank_f_triple_sum", "bank_f_pythagorean_count"],
+      "quiz": [
+        {
+          "id": "f9_q1",
+          "questionAr": "عندما نجد إجابة مطلوبة أو نتجاوز الهدف في مجموع موجب، ماذا نفعل؟",
+          "questionEn": "When running brute force on positive numbers and the running sum exceeds target S:",
+          "optionsAr": ["نستخدم break للخروج المبكر (Pruning)", "نكمل اللوب للاخر", "نبدأ من الصفر"],
+          "optionsEn": ["Break early (pruning)", "Continue all remaining iterations", "Reset counter"],
+          "correctIndex": 0,
+          "explanationAr": "الخروج المبكر يقلل العمليات الفعلية بشكل ضخم عندما يكون التزايد مضموناً.",
+          "explanationEn": "Early exit cuts wasted branches whenever monotonic growth guarantees impossibility."
+        }
+      ],
+      "editorialAr": "استخدم المعادلات لحذف آخر متغير متكرر، ورتب المدخلات لتتمكن من إيقاف الحلقات مبكراً عند تجاوز الحدود.",
+      "editorialEn": "Eliminate the last loop variable algebraically and sort inputs for early-exit pruning."
+    },
+    {
+      "id": "f10",
+      "trackId": "foundations",
+      "order": 10,
+      "titleAr": "اكتشاف الأخطاء باختبارات صغيرة (Small-Test Debugging)",
+      "titleEn": "Debugging with Small Edge Tests",
+      "storyHookAr": "بدل التحديق في الكود نص ساعة، كوكو اتعلم يختبر حالات N=0,1,2,3 على الورق.",
+      "storyHookEn": "Instead of staring at code for 30 min, Koko learned to hand-test tiny cases N=1,2,3.",
+      "concepts": ["Boundary cases", "Print tracing", "Invariant checks"],
+      "problemIdeasAr": ["اكتشاف خلل off-by-one في كود جاهز", "توليد حالات حافة لثلاث مسائل"],
+      "problemIdeasEn": ["Spot off-by-one bug in snippet", "Construct adversarial tiny inputs"],
+      "tags": ["simulation", "arrays"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "happy",
+          "textAr": "لما جربت حالة من عنصرين بس `[5, 5]` اكتشفت فوراً إن الشرط `>` نسي حالة التساوي!",
+          "textEn": "Testing tiny array `[5, 5]` immediately caught that my `>` missed equality!"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "celebrating",
+          "textAr": "ممتاز! قائمة الفحص السريعة قبل التسليم: (1) أصغر N ممكن، (2) كل القيم متساوية، (3) أقصى القيم للتحقق من الـ Overflow، (4) ترتيب تنازلي كامل.",
+          "textEn": "Awesome! Pre-submit checklist: (1) smallest N, (2) all equal elements, (3) max constraints for overflow, (4) strictly reversed input."
+        }
+      ],
+      "problemIds": ["bank_f_peak_valley", "bank_f_dedup_preserve"],
+      "quiz": [
+        {
+          "id": "f10_q1",
+          "questionAr": "لماذا يفضَّل اختبار حالات صغيرة (N=2 أو 3) عند ظهور WA؟",
+          "questionEn": "Why are tiny cases (N=2 or 3) most effective after a WA?",
+          "optionsAr": ["يسهل تتبعها يدوياً وتكشف أغلب أخطاء الحدود والشروط", "لأنها لا تحتاج مترجم", "لأنها أبطأ"],
+          "optionsEn": ["They are easy to trace by hand and expose boundary bugs", "No compiler needed", "They run slower"],
+          "correctIndex": 0,
+          "explanationAr": "تتبع حالتين بالورقة والقلم يكشف أخطاء المنطق والحدود أسرع من قراءة الكود عشوائياً.",
+          "explanationEn": "Hand-tracing small inputs reveals boundary logic errors much faster than staring at code."
+        }
+      ],
+      "editorialAr": "اختبر دائماً بأصغر مدخل، مدخل متساوي، ومدخل معكوس قبل كل تسليم لتجنب عقوبة 20 دقيقة مجانية.",
+      "editorialEn": "Test tiny, equal, and reversed inputs before submitting to avoid free 20-minute penalties."
+    },
+    {
+      "id": "c1",
+      "trackId": "core_algorithms",
+      "order": 1,
+      "titleAr": "البحث الثنائي (على المصفوفة وعلى الإجابة)",
+      "titleEn": "Binary Search & Search on Answer",
+      "storyHookAr": "كوكو اتعلم يحل مسائل 'أقل سعة' و'أكبر مسافة' بتخمين الإجابة والتحقق منها في O(log MAX)!",
+      "storyHookEn": "Koko learned to solve 'minimum capacity' and 'max distance' by guessing the answer!",
+      "concepts": ["lower_bound / upper_bound", "Monotonic predicate", "Infinite loop mid trap"],
+      "problemIdeasAr": ["توزيع أتوبيسات الجامعة بأقل سعة", "البحث عن أول عنصر >= X"],
+      "problemIdeasEn": ["Minimize shuttle bus capacity", "First occurrence >= X"],
+      "tags": ["binary-search", "greedy"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "confused",
+          "textAr": "كوتش، المسألة دي بتقول هات 'أقل سعة تكفي'، بس المصفوفة مش مترتبة أصلاً! إزاي Binary Search؟",
+          "textEn": "Coach, the array isn't sorted! How can Binary Search find minimum capacity?"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لأننا مش بندور في المصفوفة — بندور على 'الإجابة' نفسها! لو سعة C بتكفي، أكيد أي سعة أكبر من C بتكفي! الخاصية الرتيبة (FF...FTTT...T) هي مفتاح Binary Search on Answer.",
+          "textEn": "Because we search on the ANSWER space! If capacity C works, any C' > C also works! That monotonic FF...FTTT...T predicate is Binary Search on Answer."
+        }
+      ],
+      "problemIds": ["icpc_c_campus_buses", "bank_c_cow_stalls", "bank_c_first_last_pos"],
+      "quiz": [
+        {
+          "id": "c1_q1",
+          "questionAr": "لتفادي Overflow عند حساب المنتصف بين l و r في C++/Java نكتب:",
+          "questionEn": "To avoid overflow when computing midpoint mid between l and r:",
+          "optionsAr": ["l + (r - l) / 2", "(l + r) / 2 فقط", "l * r / 2"],
+          "optionsEn": ["l + (r - l) / 2", "(l + r) / 2", "l * r / 2"],
+          "correctIndex": 0,
+          "explanationAr": "عندما يقترب l و r من 2×10^9، فإن l + r يفيض على 32-bit int.",
+          "explanationEn": "When l and r are near 2e9, l + r overflows signed 32-bit int."
+        }
+      ],
+      "editorialAr": "ابحث عن دالة تحقّق رتيبة f(x) ثم استخدم while (lo < hi) مع حفظ الإجابة الصالحة لتجنب أخطاء الحدود.",
+      "editorialEn": "Identify a monotonic check(mid) predicate and keep lo/hi updates strictly shrinking the search interval."
+    },
+    {
+      "id": "c2",
+      "trackId": "core_algorithms",
+      "order": 2,
+      "titleAr": "المؤشران والنافذة المنزلقة (Two Pointers & Sliding Window)",
+      "titleEn": "Two Pointers & Sliding Window",
+      "storyHookAr": "تحويل حل O(N^2) بطيء إلى O(N) خارق بحركة مؤشرين للأمام فقط!",
+      "storyHookEn": "Turning an O(N^2) brute force into blazing O(N) with two forward-only pointers!",
+      "concepts": ["Sliding window", "Invariant window", "Sum <= S subarray"],
+      "problemIdeasAr": ["أطول مقطع متواصل مجموعه <= K", "زوج أرقام في مصفوفة مرتبة"],
+      "problemIdeasEn": ["Longest subarray with sum <= K", "Pair sum in sorted array"],
+      "tags": ["two-pointers", "arrays"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "كل عنصر يدخل النافذة مرة واحدة من اليمين r ويخرج مرة واحدة بالكتير من الشمال l! عشان كده رغم وجود while جوه for، التعقيد الكلي O(N) وليس O(N^2)!",
+          "textEn": "Each element enters at r once and leaves at l at most once—so even with an inner while loop, total work is strictly O(N)!"
+        }
+      ],
+      "problemIds": ["bank_c_sliding_budget", "bank_c_distinct_window"],
+      "quiz": [
+        {
+          "id": "c2_q1",
+          "questionAr": "متى يفشل أسلوب Sliding Window البسيط لإيجاد أطول مقطع بمجموع <= K؟",
+          "questionEn": "When does standard monotonic Sliding Window fail for subarray sum <= K?",
+          "optionsAr": ["عند وجود أرقام سالبة في المصفوفة", "عندما تكون الأرقام موجبة", "عندما تكون N زوجية"],
+          "optionsEn": ["When the array contains negative numbers", "When all values are positive", "When N is even"],
+          "correctIndex": 0,
+          "explanationAr": "الأرقام السالبة تكسر رتابة المجموع عند توسيع أو تقليص النافذة.",
+          "explanationEn": "Negative values break the monotonicity of subarray sums as the window grows or shrinks."
+        }
+      ],
+      "editorialAr": "استخدم Two Pointers على القيم المرتبة أو Sliding Window على القيم غير السالبة للحفاظ على تعقيد O(N).",
+      "editorialEn": "Two Pointers work cleanly when moving an endpoint strictly improves or worsens the condition monotonically."
+    },
+    {
+      "id": "c3",
+      "trackId": "core_algorithms",
+      "order": 3,
+      "titleAr": "المجاميع التراكمية ومصفوفات الفروق (Prefix Sums & Diff Arrays)",
+      "titleEn": "Prefix Sums & Difference Arrays",
+      "storyHookAr": "10^5 استعلام جمع مقطع في O(1) لكل استعلام بعد تجهيز O(N) واحد!",
+      "storyHookEn": "Answer 10^5 range sum queries in O(1) each after a single O(N) pass!",
+      "concepts": ["1D Prefix sum", "2D Prefix sum", "Difference array range updates", "Kadane"],
+      "problemIdeasAr": ["استعلامات مجموع [L, R]", "تحديثات إضافة +X على مقاطع [L, R]"],
+      "problemIdeasEn": ["Range sum queries [L, R]", "Range add updates [L, R] with diff array"],
+      "tags": ["prefix-sum", "arrays"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لو الاستعلامات بتسأل عن المجموع على [L, R]: اجمع بـ Prefix Sum: pref[R] - pref[L-1]! ولو المسألة بتضيف قيمة V على مقاطع [L, R] وبعدين تطلب النتيجة النهائية: ضيف +V عند L و -V عند R+1 في Difference Array!",
+          "textEn": "Use Prefix Sums for fast range queries (pref[R] - pref[L-1]), and Difference Arrays (diff[L] += v; diff[R+1] -= v) for batch range updates!"
+        }
+      ],
+      "problemIds": ["icpc_d_energy_grid", "bank_c_diff_updates"],
+      "quiz": [
+        {
+          "id": "c3_q1",
+          "questionAr": "لتحديث مقطع [L, R] (0-indexed) بإضافة +V في Difference Array نعدّل:",
+          "questionEn": "To add +V to 0-indexed range [L, R] in a difference array:",
+          "optionsAr": ["diff[L] += V و diff[R + 1] -= V", "diff[L] += V و diff[R] -= V", "نجمع في حلقة من L إلى R"],
+          "optionsEn": ["diff[L] += V and diff[R + 1] -= V", "diff[L] += V and diff[R] -= V", "Loop L to R"],
+          "correctIndex": 0,
+          "explanationAr": "الطرح يتم عند R+1 عشان عنصر R نفسه يفضل محتفظ بالإضافات عند حساب الـ Prefix Sum النهائي.",
+          "explanationEn": "Subtracting at R+1 keeps element R included when taking final prefix sums."
+        }
+      ],
+      "editorialAr": "Prefix Sum و Difference Array وجهان لعملة واحدة: الأول للاستعلام السريع، والثاني للتحديث الجماعي قبل القراءة النهائية.",
+      "editorialEn": "Prefix sums answer static range sums in O(1); difference arrays batch offline range updates in O(1)."
+    },
+    {
+      "id": "c4",
+      "trackId": "core_algorithms",
+      "order": 4,
+      "titleAr": "الخوارزميات الجشعة وحجة التبديل (Greedy & Exchange Arguments)",
+      "titleEn": "Greedy & Exchange Arguments",
+      "storyHookAr": "كوكو اختار الأقصر أولاً وطلع غلط! إزاي نثبت الاختيار الجشع الصح؟",
+      "storyHookEn": "Koko picked shortest first and failed! How do we prove the right greedy choice?",
+      "concepts": ["Activity selection", "Exchange argument", "Sorting by deadline/end"],
+      "problemIdeasAr": ["اختيار أكبر عدد من المحاضرات غير المتعارضة", "تقليل أقصى تأخير"],
+      "problemIdeasEn": ["Maximum non-overlapping intervals", "Minimize maximum lateness"],
+      "tags": ["greedy", "sorting"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "confused",
+          "textAr": "في جدولة المواعيد، ليه نرتب بوقت 'الانتهاء' مش البداية ولا المدة الأقصر؟",
+          "textEn": "In interval scheduling, why sort by END time rather than start time or shortest duration?"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "بـ Exchange Argument! لو عندك حل مثالي يبدأ بموعد تاني بينتهي بعدين، تقدر تستبدله بالموعد اللي يخلص بدري ومش هتخسر أي مساحة بعدها — بل هتكسب وقت فاضي أكبر!",
+          "textEn": "By Exchange Argument! Swapping an optimal pick with the earliest-ending interval never reduces remaining free time—it only leaves more or equal room!"
+        }
+      ],
+      "problemIds": ["bank_c_interval_schedule", "bank_c_greedy_coins"],
+      "quiz": [
+        {
+          "id": "c4_q1",
+          "questionAr": "الأسلوب الأنسب للتأكد إن فكرة Greedy مش غلط قبل تسليمها:",
+          "questionEn": "Best way to verify a greedy guess before submitting:",
+          "optionsAr": ["تطبيق Exchange Argument ومحاولة إيجاد مثال مضاد صغير", "التخمين عشوائياً", "تجاهل القيود"],
+          "optionsEn": ["Test with an Exchange Argument and try to construct a small counterexample", "Guess blindly", "Ignore constraints"],
+          "correctIndex": 0,
+          "explanationAr": "لو قدرت تبني مثال مضاد من 3 عناصر يبقى الجشع خطأ وممكن تحتاج DP.",
+          "explanationEn": "If a tiny 3-item counterexample breaks greedy, pivot to DP."
+        }
+      ],
+      "editorialAr": "اسأل نفسك: لو بدّلت خطوتين في الحل الأمثل بالقاعدة الجشعة، هل الحل ممكن يسوء؟ إذا لم يسوء، فالاختيار آمن.",
+      "editorialEn": "Check whether swapping any adjacent pair to satisfy your greedy order never worsens the objective."
+    },
+    {
+      "id": "c5",
+      "trackId": "core_algorithms",
+      "order": 5,
+      "titleAr": "المكدس والطابور وذات الأولوية (Stacks, Queues, Deques, PQ)",
+      "titleEn": "Stacks, Queues, Deques & Priority Queues",
+      "storyHookAr": "استخدام Monotonic Stack لإيجاد أقرب عنصر أصغر في O(N)!",
+      "storyHookEn": "Using a Monotonic Stack to find Next Smaller Element in O(N)!",
+      "concepts": ["Balanced brackets", "Monotonic stack/deque", "Heap / Priority Queue O(log N)"],
+      "problemIdeasAr": ["مدقق أقواس المترجم", "أقرب قيمة أكبر على اليمين (Next Greater)"],
+      "problemIdeasEn": ["Balanced brackets check", "Next Greater Element per position"],
+      "tags": ["stack-queue", "arrays"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "كل عنصر بيدخل الـ Monotonic Stack مرة ويطلع مرة — يعني O(N)! والـ Priority Queue بتدينا أصغر أو أكبر عنصر ديناميكياً في O(log N) بدل ما نعيد الفرز كل خطوة.",
+          "textEn": "Every item enters and pops a monotonic stack at most once (O(N) total!), while a Priority Queue maintains dynamic min/max in O(log N)."
+        }
+      ],
+      "problemIds": ["icpc_b_bracket_audit", "bank_c_next_greater"],
+      "quiz": [
+        {
+          "id": "c5_q1",
+          "questionAr": "ما تعقيد إدخال وحذف العنصر الأعلى في Priority Queue بحجم N؟",
+          "questionEn": "Time complexity of push and pop on a binary heap Priority Queue of size N:",
+          "optionsAr": ["O(log N)", "O(N)", "O(N^2)"],
+          "optionsEn": ["O(log N)", "O(N)", "O(N^2)"],
+          "correctIndex": 0,
+          "explanationAr": "كومة الأولوية (Heap) شجرة ثنائية متوازنة ارتفاعها log2(N).",
+          "explanationEn": "A binary heap maintains height O(log N) for push and pop."
+        }
+      ],
+      "editorialAr": "Stacks للمتماثل والمناسيب، Deque للنافذة المنزلقة بالحد الأقصى، وPriority Queue للأحداث المرتبة بالأولوية.",
+      "editorialEn": "Stacks handle nesting & nearest-smaller; monotonic deques track sliding extrema; heaps track dynamic priority."
+    },
+    {
+      "id": "c6",
+      "trackId": "core_algorithms",
+      "order": 6,
+      "titleAr": "المجموعات والخرائط والضغط الإحداثي (Sets, Maps & Hashing)",
+      "titleEn": "Sets, Maps, Hashing & Coordinate Compression",
+      "storyHookAr": "كوكو اتصدم لما عرف إن unordered_map في C++ ممكن يتعرض لـ Anti-Hash Test ويجيب TLE!",
+      "storyHookEn": "Koko learned unordered_map can be hacked into O(N^2) unless custom-hashed!",
+      "concepts": ["Ordered map O(log N)", "Custom splitmix64 hash", "Coordinate compression"],
+      "problemIdeasAr": ["ضغط قيم حتى 10^9 إلى مؤشرات 0..N-1", "عد الأزواج بـ Hash Map"],
+      "problemIdeasEn": ["Compress values up to 10^9 into 0..N-1", "Pair sum counting with Hash Map"],
+      "tags": ["hashing", "sorting"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "thinking",
+          "textAr": "انتبه يا كوكو! لو قيم المصفوفة لحد 10^9 بس عددها N <= 10^5، تقدر تستخدم Coordinate Compression (sort + unique + lower_bound) عشان تنزلها لـ 0..N-1 وتستعمل مصفوفة عادية سريعة!",
+          "textEn": "Pro trick: when values reach 10^9 but N <= 10^5, apply Coordinate Compression (sort + unique + lower_bound) to map them to 0..N-1!"
+        }
+      ],
+      "problemIds": ["icpc_a_lab_pairs", "bank_c_coord_compress"],
+      "quiz": [
+        {
+          "id": "c6_q1",
+          "questionAr": "ما الفائدة الأساسية من ضغط الإحداثيات (Coordinate Compression)؟",
+          "questionEn": "Main benefit of Coordinate Compression:",
+          "optionsAr": ["تحويل قيم ضخمة متباعدة لرتب صغيرة تناسب Fenwick/Frequency Array", "ضغط حجم الكود المصدري", "حذف العناصر السالبة فقط"],
+          "optionsEn": ["Maps huge sparse values into dense 0..N-1 indices for arrays/BIT", "Shrinks source file size", "Removes negatives only"],
+          "correctIndex": 0,
+          "explanationAr": "يحفظ الترتيب النسبي للأرقام ويتيح استخدام مصفوفات أو أشجار بيانات على قيم 10^9.",
+          "explanationEn": "Preserves relative order while mapping large coordinates into compact array indices."
+        }
+      ],
+      "editorialAr": "استخدم std::map للأمان في أسوأ الحالات أو custom hash لـ unordered_map، وضغط الإحداثيات عند الحاجة لبناء أشجار فهارس.",
+      "editorialEn": "Prefer ordered maps or salted splitmix64 hashes, and compress coordinates whenever indexing by large values."
+    },
+    {
+      "id": "c7",
+      "trackId": "core_algorithms",
+      "order": 7,
+      "titleAr": "الاستدعاء الذاتي والتراجع والأقنعة الثنائية (Backtracking & Bitmasks)",
+      "titleEn": "Recursion, Backtracking & Bitmasks",
+      "storyHookAr": "توليد جميع المجموعات الجزئية لـ N <= 20 بحلقة واحدة من 0 إلى (1 << N) - 1!",
+      "storyHookEn": "Iterating every subset for N <= 20 in one clean bitmask loop!",
+      "concepts": ["Bitwise ops (&, |, ^, <<)", "(mask >> i) & 1", "N-Queens backtracking"],
+      "problemIdeasAr": ["أقرب تقسيم لمجموعتين متساويتين بـ Bitmask", "توليد أقواس متوازنة بـ Backtracking"],
+      "problemIdeasEn": ["Subset partition minimum difference", "Generate all valid bracket strings"],
+      "tags": ["bitmasks", "backtracking"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "كل رقم من 0 لحد 2^N - 1 في البيناري هو مجموعة جزئية! البت رقم i لو 1 يبقى العنصر معانا. وافتكر في C++ استخدم 1LL << i لما i >= 31!",
+          "textEn": "Every integer in [0, 2^N - 1] encodes a subset in binary! Bit i == 1 means item i is chosen. And in C++, always write 1LL << i when i can reach 31!"
+        }
+      ],
+      "problemIds": ["bank_c_bitmask_split", "bank_c_n_brackets"],
+      "quiz": [
+        {
+          "id": "c7_q1",
+          "questionAr": "لفحص هل البت رقم k مفعّل داخل mask:",
+          "questionEn": "To test whether bit k is set inside mask:",
+          "optionsAr": ["(mask & (1LL << k)) != 0", "mask == k", "mask | k"],
+          "optionsEn": ["(mask & (1LL << k)) != 0", "mask == k", "mask | k"],
+          "correctIndex": 0,
+          "explanationAr": "العملية & مع القناع (1 << k) تعزل البت k بدقة.",
+          "explanationEn": "Bitwise AND with (1LL << k) isolates bit k cleanly."
+        }
+      ],
+      "editorialAr": "الأقنعة الثنائية تختصر كود المجموعات الجزئية وتدمج لاحقاً مع Bitmask DP.",
+      "editorialEn": "Bitmasks simplify subset enumeration and serve as state keys for Bitmask DP."
+    },
+    {
+      "id": "c8",
+      "trackId": "core_algorithms",
+      "order": 8,
+      "titleAr": "الاجتياز بالعمق والعرض على الشبكات والجراف (DFS & BFS)",
+      "titleEn": "DFS & BFS on Grids and Graphs",
+      "storyHookAr": "كوكو حسب أقصر مسار في متاهة بـ DFS وطلع غلط! إمتى BFS وإمتى DFS؟",
+      "storyHookEn": "Koko used DFS for shortest path on a grid and got WA! When BFS vs DFS?",
+      "concepts": ["Adjacency list", "Connected components", "Grid BFS shortest path", "Cycle detection"],
+      "problemIdeasAr": ["أقصر طريق في متاهة مع عقبات", "عد الجزر (المكونات المتصلة) في شبكة"],
+      "problemIdeasEn": ["Shortest maze path with BFS", "Count connected islands on a grid"],
+      "tags": ["graphs", "simulation"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "shocked",
+          "textAr": "ليه DFS جابلي طريق أطول في المتاهة مع إني علمت visited؟!",
+          "textEn": "Why did DFS find a longer path in the maze even though I marked visited?!"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "عشان DFS بيغوص في أول فرع يشوفه وممكن يزور الهدف بلفة طويلة! في الجراف غير الموزون، BFS بالـ Queue بيمشي طبقة بطبقة (المسافة 1 ثم 2 ثم 3) فيضمن أقصر مسار من أول زيارة! وكمان علّم visited لحظة الإضافة للـ Queue عشان ما تكررش نفس الخانة!",
+          "textEn": "DFS dives blindly down one branch! On unweighted graphs, BFS expands layer by layer (dist 1, 2, 3...) guaranteeing shortest path on first visit! Always mark visited WHEN pushing to the queue."
+        }
+      ],
+      "problemIds": ["bank_c_grid_bfs", "bank_c_components_dfs"],
+      "quiz": [
+        {
+          "id": "c8_q1",
+          "questionAr": "إمتى نعلّم الخانة visited في BFS لمنع تكرار إضافتها للطابور وتجنب TLE/MLE؟",
+          "questionEn": "When should you mark a cell visited in BFS to prevent duplicate queue pushes?",
+          "optionsAr": ["فور إضافتها للـ Queue (قبل pop)", "بعد خروجها من الـ Queue فقط", "في نهاية البرنامج"],
+          "optionsEn": ["Immediately when pushing it into the queue", "Only after popping it", "At program exit"],
+          "correctIndex": 0,
+          "explanationAr": "التعليم وقت الـ push يمنع إضافة نفس الجار عشرات المرات من خلايا مجاورة.",
+          "explanationEn": "Marking on push prevents multiple neighbors from enqueuing the same node."
+        }
+      ],
+      "editorialAr": "DFS للمكونات والدورات والتراجع، وBFS لأقصر مسافة في جراف غير موزون — مع التعليم لحظة الإدخال للطابور.",
+      "editorialEn": "Use DFS for connectivity/cycles and BFS (marking visited on enqueue) for unweighted shortest paths."
+    },
+    {
+      "id": "c9",
+      "trackId": "core_algorithms",
+      "order": 9,
+      "titleAr": "أقصر المسارات (Dijkstra, 0-1 BFS, Floyd-Warshall)",
+      "titleEn": "Shortest Paths (Dijkstra, 0-1 BFS, Floyd)",
+      "storyHookAr": "طرق بأوزان مختلفة: كوكو حوّل كل حافة لـ Dijkstra بحلول O((V+E) log V).",
+      "storyHookEn": "Weighted roads: Koko masters Dijkstra, 0-1 BFS, and all-pairs Floyd-Warshall!",
+      "concepts": ["Dijkstra min-heap", "0-1 BFS deque", "Floyd-Warshall O(N^3)", "INF overflow"],
+      "problemIdeasAr": ["أقصر مسار بين مدينتين بأوزان موجبة", "مسار بأوزان 0 و 1 فقط"],
+      "problemIdeasEn": ["Shortest path with positive weights", "0-1 weighted grid traversal"],
+      "tags": ["shortest-paths", "graphs"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لو الأوزان 0 و1 بس: Deque (0 في المقدمة و1 في المؤخرة) أسرع في O(V+E)! لو أوزان موجبة: Dijkstra مع Priority Queue وفيه فحص مهم: `if (d > dist[u]) continue;` عشان تتجاهل النسخ القديمة! ولو N <= 400 وعايز كل الأزواج: Floyd-Warshall في 4 سطور (k بره الأول!).",
+          "textEn": "Weights {0,1} -> 0-1 BFS with a deque in O(V+E)! Positive weights -> Dijkstra min-heap with `if (d > dist[u]) continue;`! All-pairs with N<=400 -> Floyd-Warshall with k in the outer loop!"
+        }
+      ],
+      "problemIds": ["bank_c_dijkstra_net", "bank_c_floyd_hubs"],
+      "quiz": [
+        {
+          "id": "c9_q1",
+          "questionAr": "في Floyd-Warshall، أي متغير يجب أن يكون الحلقة الخارجية الأولى؟",
+          "questionEn": "In Floyd-Warshall, which loop variable MUST be the outermost loop?",
+          "optionsAr": ["k (الرأس الوسيط)", "i (البداية)", "j (النهاية)"],
+          "optionsEn": ["k (intermediate vertex)", "i (source)", "j (destination)"],
+          "correctIndex": 0,
+          "explanationAr": "ترتيب k خارجياً يبني المسارات باستخدام الرؤوس {1..k} تدريجياً.",
+          "explanationEn": "Keeping k outermost enforces the DP invariant over intermediate vertices {1..k}."
+        }
+      ],
+      "editorialAr": "تحقق من عدم وجود أوزان سالبة في Dijkstra، وضع k أول حلقة في Floyd-Warshall، واختر INF كبير بـ 1e18 (64-bit).",
+      "editorialEn": "Ensure non-negative weights for Dijkstra, place k outermost in Floyd-Warshall, and use 64-bit 1e18 INF."
+    },
+    {
+      "id": "c10",
+      "trackId": "core_algorithms",
+      "order": 10,
+      "titleAr": "بنية المجموعات المنفصلة DSU (Union-Find)",
+      "titleEn": "Disjoint Set Union (DSU / Union-Find)",
+      "storyHookAr": "ربط آلاف الشبكات وفحص الاتصال لحظياً في O(alpha(N)) تقريباً O(1)!",
+      "storyHookEn": "Merging networks and checking connectivity in near-O(1) amortized time!",
+      "concepts": ["Path compression", "Union by size/rank", "Kruskal MST"],
+      "problemIdeasAr": ["تتبع عدد المكونات مع كل ربط طريق", "أصغر شجرة ممتدة Kruskal"],
+      "problemIdeasEn": ["Dynamic component count on merges", "Minimum Spanning Tree via Kruskal"],
+      "tags": ["dsu", "graphs"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "DSU أداة سحرية في 15 سطر كود! دالتين: find(x) بضغط المسار، و unite(a,b) بدمج الأصغر في الأكبر. وكمان لو رتبت الحواف تصاعدياً وطبقّت DSU مبروك بقى عندك Kruskal MST!",
+          "textEn": "DSU takes 15 lines! Path compression in find(x) plus union-by-size gives amortized O(alpha(N))—and sorting edges + DSU gives Kruskal's MST!"
+        }
+      ],
+      "problemIds": ["bank_c_dsu_roads", "bank_c_mst_fiber"],
+      "quiz": [
+        {
+          "id": "c10_q1",
+          "questionAr": "عند دمج مجموعتين جذريهما u و v إذا كان u == v في DSU:",
+          "questionEn": "When uniting roots u and v in DSU and u == v:",
+          "optionsAr": ["هما بالفعل في نفس المجموعة (تكوّن دورة لو أضفنا الحافة)", "نربط u بنفسه", "نقلل عدد المكونات"],
+          "optionsEn": ["They are already connected (adding this edge creates a cycle)", "Link u to itself", "Decrement components"],
+          "correctIndex": 0,
+          "explanationAr": "وجود u == v يعني إنهما متصلان مسبقاً، فنتجاهل الدمج.",
+          "explanationEn": "u == v means both endpoints already share a component, so skip the merge."
+        }
+      ],
+      "editorialAr": "اجمع بين Path Compression و Union by Size لضمان أقصى سرعة، وتذكّر استخدام DSU لبناء Kruskal MST.",
+      "editorialEn": "Combine path compression and union by size for instant connectivity and Kruskal MST."
+    },
+    {
+      "id": "c11",
+      "trackId": "core_algorithms",
+      "order": 11,
+      "titleAr": "الأشجار: الاجتياز، القطر، و LCA",
+      "titleEn": "Trees: Traversals, Diameter & LCA",
+      "storyHookAr": "الشجرة جراف متصل بـ N-1 حافة بدون دورات — واللعب فيها أمتع بكتير!",
+      "storyHookEn": "A tree is a connected acyclic graph with N-1 edges—full of clean properties!",
+      "concepts": ["Tree DP / Subtree size", "2-BFS Tree Diameter", "Binary Lifting LCA"],
+      "problemIdeasAr": ["حساب حجم كل شجرة فرعية", "إيجاد قطر الشجرة بـ BFS مرتين"],
+      "problemIdeasEn": ["Compute subtree sizes via DFS", "Find tree diameter with 2 BFS passes"],
+      "tags": ["trees", "graphs"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "حيلة القطر السحرية: ابدأ BFS/DFS من أي عقدة عشوائية وهات أبعد عقدة u، وبعدين ابدأ من u وهات أبعد عقدة v — المسافة (u, v) هي قطر الشجرة! وللجد المشترك الأعلى LCA، نستخدم Binary Lifting بـ up[u][j]!",
+          "textEn": "Tree diameter trick: run BFS/DFS from any node to find farthest u, then from u to farthest v—dist(u,v) is the exact diameter! And Binary Lifting up[u][j] answers LCA in O(log N)!"
+        }
+      ],
+      "problemIds": ["bank_c_tree_diameter", "bank_c_subtree_sum"],
+      "quiz": [
+        {
+          "id": "c11_q1",
+          "questionAr": "كم عدد الحواف بالضبط في أي شجرة مكونة من N عقدة؟",
+          "questionEn": "How many edges does any tree with N vertices have?",
+          "optionsAr": ["N - 1", "N", "N + 1"],
+          "optionsEn": ["N - 1", "N", "N + 1"],
+          "correctIndex": 0,
+          "explanationAr": "الشجرة المتصلة الخالية من الدورات تحتوي دائماً على N - 1 حافة.",
+          "explanationEn": "Every connected acyclic graph on N vertices has exactly N - 1 edges."
+        }
+      ],
+      "editorialAr": "استغل عدم وجود دورات في الأشجار لتمرير معامل (parent) في DFS بدون مصفوفة visited كبيرة.",
+      "editorialEn": "Pass `parent` in DFS instead of a visited set, and leverage the 2-pass diameter property."
+    },
+    {
+      "id": "c12",
+      "trackId": "core_algorithms",
+      "order": 12,
+      "titleAr": "البرمجة الديناميكية 1 (1D DP, Knapsack, LIS, Grid)",
+      "titleEn": "Dynamic Programming I",
+      "storyHookAr": "كوكو كان فاكر الـ DP سحر أسود، لحد ما الأستاذ سراج لخصه في: الحالة + الانتقال + الأساس!",
+      "storyHookEn": "Koko thought DP was black magic until Siraj broke it into: State + Transition + Base!",
+      "concepts": ["Memoization vs Tabulation", "0/1 Knapsack", "LIS O(N log N)", "Grid DP"],
+      "problemIdeasAr": ["حقيبة الظهر 0/1", "أكبر مجموع مسار على شبكة"],
+      "problemIdeasEn": ["0/1 Knapsack max value", "Max path sum in a grid"],
+      "tags": ["dp"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "confused",
+          "textAr": "كل ما أحاول أحل مسألة DP بتوه! أبدأ منين؟",
+          "textEn": "Every time I open a DP problem I freeze! Where do I start?"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "اسأل 3 أسئلة بس: (1) إيه اللي بتحتاج تعرفه عند الخطوة i عشان تكمل؟ (دي الـ State)، (2) إزاي الخطوة الحالية بتتحسب من خطوات أصغر؟ (دي الـ Transition)، (3) إيه أصغر حالة إجابتها معروفة؟ (Base case).",
+          "textEn": "Ask 3 questions: (1) What info defines a subproblem? (State), (2) How do smaller states combine? (Transition), (3) What is trivial? (Base case)."
+        }
+      ],
+      "problemIds": ["bank_c_knapsack_01", "bank_c_lis_length"],
+      "quiz": [
+        {
+          "id": "c12_q1",
+          "questionAr": "في حقيبة الظهر 0/1 بمصفوفة 1D للوزن w، لازم نلف على الوزن w:",
+          "questionEn": "In 1D space-optimized 0/1 Knapsack, the weight loop w must run:",
+          "optionsAr": ["تنازلياً من W إلى weight[i]", "تصاعدياً من 0 إلى W", "عشوائياً"],
+          "optionsEn": ["Backwards from W down to weight[i]", "Forwards from 0 to W", "In any order"],
+          "correctIndex": 0,
+          "explanationAr": "اللف تنازلياً يمنع استخدام نفس العنصر أكثر من مرة في نفس الخطوة.",
+          "explanationEn": "Iterating backwards ensures each item is used at most once."
+        }
+      ],
+      "editorialAr": "ابدأ بتعريف الحالة بالكلام العربي أولاً: `dp[i] = أفضل إجابة لحد العنصر i`، ثم اكتب العلاقة.",
+      "editorialEn": "Define dp[...] in plain words first before writing any loop."
+    },
+    {
+      "id": "c13",
+      "trackId": "core_algorithms",
+      "order": 13,
+      "titleAr": "البرمجة الديناميكية 2 (Bitmask, Intervals & Digit DP)",
+      "titleEn": "Dynamic Programming II (Bitmask, Interval, Digit)",
+      "storyHookAr": "تغطية المسائل التنافسية الأصعب: TSP بالأقنعة، تقطيع الفترات، وعد الأرقام بـ Digit DP.",
+      "storyHookEn": "Tackling Div1/ECPC classics: Bitmask TSP, Interval DP, and Digit DP.",
+      "concepts": ["dp[mask][last]", "Interval dp[l][r]", "Digit DP tight flag"],
+      "problemIdeasAr": ["أقصر جولة زيارة لكل المدن N<=15", "أقل تكلفة دمج مقاطع متجاورة"],
+      "problemIdeasEn": ["Bitmask TSP for N<=15", "Interval DP stone/file merging"],
+      "tags": ["dp", "bitmasks"],
+      "estMinutes": 30,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لو N <= 16 وفيه زيارات أو ترتيب: فكر في `dp[mask][last]`! لو بتدمج عناصر متجاورة `[l..r]`: رتب الحلقة الخارجية على 'طول الفترة len' من 2 إلى N! ولو بتعد أرقام من L إلى R بشرط على الخانات: `solve(R) - solve(L-1)` بـ Digit DP!",
+          "textEn": "N<=16 ordering -> `dp[mask][last]`. Merging `[l..r]` -> Interval DP iterating length `len` from 2 to N! Counting numbers with digit rules -> `f(R) - f(L-1)` via Digit DP!"
+        }
+      ],
+      "problemIds": ["bank_c_interval_merge", "bank_c_bitmask_tsp"],
+      "quiz": [
+        {
+          "id": "c13_q1",
+          "questionAr": "في Interval DP لـ dp[l][r]، لماذا نكرر على طول الفترة len أولاً؟",
+          "questionEn": "In bottom-up Interval DP dp[l][r], why iterate by interval length `len` first?",
+          "optionsAr": ["لأن dp[l][r] يعتمد على فترات أقصر (l..k و k+1..r) لازم تكون اتحسبت قبلها", "لأنه أسهل في الطباعة", "لتقليل الذاكرة"],
+          "optionsEn": ["Because dp[l][r] depends on strictly shorter sub-intervals already computed", "Easier printing", "Saves memory"],
+          "correctIndex": 0,
+          "explanationAr": "حساب الأطوال الصغيرة أولاً يضمن جاهزية كل حالات التقسيم الداخلية.",
+          "explanationEn": "Computing shorter lengths first guarantees all split sub-intervals are ready."
+        }
+      ],
+      "editorialAr": "ميّز الأنماط الثلاثة سريعاً: N<=18 -> Bitmask DP، فترات متجاورة -> Interval DP، مدى أعداد كبير 10^18 -> Digit DP.",
+      "editorialEn": "Pattern match quickly: N<=18 -> Bitmask DP, contiguous merges -> Interval DP, 10^18 digit rules -> Digit DP."
+    },
+    {
+      "id": "c14",
+      "trackId": "core_algorithms",
+      "order": 14,
+      "titleAr": "نظرية الأعداد والتركيبات (ModPow, Inverse, nCr)",
+      "titleEn": "Number Theory & Combinatorics",
+      "storyHookAr": "حساب 2^10^9 mod 10^9+7 وقسمة التوافيق بدون كسور!",
+      "storyHookEn": "Computing a^b mod 10^9+7 and nCr modulo a prime without floats!",
+      "concepts": ["Binary Exponentiation", "Fermat's Little Theorem", "Precomputed fact & invFact"],
+      "problemIdeasAr": ["حساب a^b mod (10^9+7)", "استعلامات nCr mod P في O(1)"],
+      "problemIdeasEn": ["Fast modular exponentiation", "Precompute factorials for O(1) nCr"],
+      "tags": ["number-theory", "math"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "مفيش قسمة مباشرة في الـ Modulo! لقسمة A على B مود عدد أولي P (مثل 10^9+7)، اضرب A في المعكوس الضربي `B^(P-2) mod P` عبر Fast Power في O(log P)!",
+          "textEn": "There is no direct division under modulo! For prime P (like 1e9+7), dividing by B equals multiplying by `B^(P-2) mod P` via Binary Exponentiation!"
+        }
+      ],
+      "problemIds": ["bank_c_mod_pow", "bank_c_ncr_mod"],
+      "quiz": [
+        {
+          "id": "c14_q1",
+          "questionAr": "شرط استخدام مبرهنة فيرما الصغرى (a^(P-2) mod P) لإيجاد المعكوس الضربي هو:",
+          "questionEn": "Prerequisite to use Fermat's Little Theorem a^(P-2) mod P as modular inverse:",
+          "optionsAr": ["P عدد أولي و a لا يقبل القسمة على P", "P عدد زوجي", "a أكبر من P"],
+          "optionsEn": ["P is prime and a is not divisible by P", "P is even", "a > P"],
+          "correctIndex": 0,
+          "explanationAr": "عندما يكون P غير أولي، نستخدم خوارزمية إقليدس الموسعة (Extended GCD).",
+          "explanationEn": "When P is composite, use Extended Euclidean Algorithm instead."
+        }
+      ],
+      "editorialAr": "جهّز fact[i] و invFact[i] بالعودة للخلف من invFact[N] في O(N + log P) لتجيب أي استعلام nCr في O(1).",
+      "editorialEn": "Precompute fact[] forward and invFact[] backwards from invFact[N] for O(1) nCr queries."
+    },
+    {
+      "id": "c15",
+      "trackId": "core_algorithms",
+      "order": 15,
+      "titleAr": "خوارزميات النصوص (Hashing, KMP / Z, Tries)",
+      "titleEn": "Strings (Hashing, KMP/Z, Tries)",
+      "storyHookAr": "مقارنة سلاسل فرعية أو البحث عن كلمة في نص مليون حرف في O(N)!",
+      "storyHookEn": "Matching patterns and comparing substrings in linear O(N) time!",
+      "concepts": ["Prefix Function (KMP)", "Z-Algorithm", "Rolling Polynomial Hash", "Trie prefix tree"],
+      "problemIdeasAr": ["إيجاد كل تكرارات نمط داخل نص", "قاموس بحث بادئات بـ Trie"],
+      "problemIdeasEn": ["Count pattern occurrences with KMP", "Prefix lookup dictionary with Trie"],
+      "tags": ["strings", "hashing"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لو عايز تتجنب تصادمات الـ Hash (Collisions) في النصوص، استخدم Double Hashing (مودين مثل 10^9+7 و 10^9+9)، أو استخدم KMP/Z-Algorithm لأنها قطعية 100% في O(N + M)!",
+          "textEn": "Use Double Hashing (two large primes) to avoid collisions, or KMP / Z-Algorithm for deterministic O(N + M) pattern matching!"
+        }
+      ],
+      "problemIds": ["bank_c_kmp_match", "bank_c_trie_prefix"],
+      "quiz": [
+        {
+          "id": "c15_q1",
+          "questionAr": "ما التعقيد الزمني لخوارزمية KMP للبحث عن نمط طوله M في نص طوله N؟",
+          "questionEn": "Time complexity of KMP to match pattern of length M inside text of length N:",
+          "optionsAr": ["O(N + M)", "O(N * M)", "O(N log N)"],
+          "optionsEn": ["O(N + M)", "O(N * M)", "O(N log N)"],
+          "correctIndex": 0,
+          "explanationAr": "دالة البادئة pi[] تمنع رجوع مؤشر النص للوراء فيبقى الزمن خطياً.",
+          "explanationEn": "The prefix function avoids backtracking in the text, yielding O(N + M)."
+        }
+      ],
+      "editorialAr": "الـ Trie مثالي للبادئات وXOR الأقصى؛ KMP وZ للمطابقة؛ وDouble Rolling Hash لمقارنة المقاطع في O(1).",
+      "editorialEn": "Tries excel at prefix/XOR queries; KMP/Z match patterns deterministically; double hashing compares substrings in O(1)."
+    },
+    {
+      "id": "c16",
+      "trackId": "core_algorithms",
+      "order": 16,
+      "titleAr": "أشجار المقاطع وFenwick والهندسة الأساسية",
+      "titleEn": "Segment Trees, Fenwick & Basic Geometry",
+      "storyHookAr": "تحديث نقطة واستعلام مقطع في O(log N)، ومعرفة اتجاه الدوران بالضرب الاتجاهي!",
+      "storyHookEn": "Point updates + range queries in O(log N), and cross-product geometry!",
+      "concepts": ["Fenwick Tree (BIT)", "Segment Tree", "2D Cross Product / Orientation", "Convex Hull"],
+      "problemIdeasAr": ["تحديث عنصر ومجموع/أدنى مقطع بـ SegTree", "فحص تقاطع أو اتجاه نقاط بـ Cross Product"],
+      "problemIdeasEn": ["Dynamic range sum/min with Fenwick/SegTree", "CCW orientation via cross product"],
+      "tags": ["seg-tree", "geometry"],
+      "estMinutes": 30,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "لو الاستعلام مجرد مجموع وتحديث نقطة: Fenwick Tree يتكتب في 10 سطور! ولو عايز Min/Max أو دمج معقد: Segment Tree بحجم 4*N. وفي الهندسة: تجنب الزوايا والـ atan2 — استخدم Cross Product `(B-A) x (C-A)` بأعداد صحيحة 64-bit!",
+          "textEn": "Point update + range sum -> 10-line Fenwick Tree! Min/Max or custom combine -> 4*N Segment Tree! And in geometry, skip floats/atan2 and use 64-bit integer Cross Product!"
+        }
+      ],
+      "problemIds": ["bank_c_fenwick_sum", "bank_c_cross_orient"],
+      "quiz": [
+        {
+          "id": "c16_q1",
+          "questionAr": "في Fenwick Tree (BIT)، التعبير للحصول على الأب/التالي في الفهرس i هو:",
+          "questionEn": "In a 1-indexed Fenwick Tree, which bit trick jumps to the next index?",
+          "optionsAr": ["i += i & (-i)", "i += 2", "i *= 2"],
+          "optionsEn": ["i += i & (-i)", "i += 2", "i *= 2"],
+          "correctIndex": 0,
+          "explanationAr": "القيمة (i & -i) تعزل أقل بت مضاء (LSB) في تمثيل المتمم الثنائي.",
+          "explanationEn": "i & (-i) isolates the lowest set bit in two's complement."
+        }
+      ],
+      "editorialAr": "استخدم 4*N لـ Segment Tree و 1-indexing لـ Fenwick، واعتمد 64-bit Cross Product في كل أسئلة الدوران والمساحات.",
+      "editorialEn": "Allocate 4*N for Segment Trees, 1-index Fenwick Trees, and stick to integer cross products in 2D geometry."
+    },
+    {
+      "id": "s1",
+      "trackId": "contest_skills",
+      "order": 1,
+      "titleAr": "أول 15 دقيقة: قراءة كل المسائل وترتيب الصعوبة",
+      "titleEn": "First 15 Minutes: Problem Triage",
+      "storyHookAr": "كوكو فتح مسألة A وضيّع ساعتين عليها عشان كانت فخّاً، مع إن مسألة D كانت الأسهل!",
+      "storyHookEn": "Koko burned 2 hours on problem A—a trap—while problem D was trivial!",
+      "concepts": ["Alphabetical order != difficulty", "3-bucket scan (Easy/Medium/Hard)"],
+      "problemIdeasAr": ["تصنيف مجموعة مسائل A-H في 10 دقائق"],
+      "problemIdeasEn": ["Rank a contest set A-H by real difficulty"],
+      "tags": ["contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "في ICPC وECPC، ترتيب الحروف A, B, C مش دايماً من الأسهل للأصعب! وزعوا المسائل على التيم في أول 10-15 دقيقة، واكتبوا قصاد كل حرف: سهلة / متوسطة / تحتاج تفكير.",
+          "textEn": "In real ICPC/ECPC sets, alphabetical order isn't difficulty order! Split the packet in the first 15 minutes and label each problem Easy / Medium / Hard."
+        }
+      ],
+      "problemIds": ["icpc_a_lab_pairs"],
+      "quiz": [
+        {
+          "id": "s1_q1",
+          "questionAr": "إيه أفضل تصرف لما تفتح مسألة في بداية المسابقة وتحس إن فكرتها مبهمة؟",
+          "questionEn": "Best move when a problem feels vague during the opening scan:",
+          "optionsAr": ["تخطاها فوراً وسجّل ملاحظة وانتقل للمسألة التالية بحثاً عن أسهل مسألة", "اصر على البقاء عليها 90 دقيقة", "سلم كود فاضي"],
+          "optionsEn": ["Skip immediately, jot a note, and scan for the truly easiest problems", "Insist for 90 minutes", "Submit empty code"],
+          "correctIndex": 0,
+          "explanationAr": "اكتشاف أسهل 2-3 مسائل بسرعة بيدي الفريق دفعة ثقة وبيقلل وقت العقوبة.",
+          "explanationEn": "Sniping the 2-3 easiest problems early minimizes total penalty and builds momentum."
+        }
+      ],
+      "editorialAr": "الفرز السريع في أول ربع ساعة ينقذ الفريق من الفخاخ المقصودة في بداية أوراق المسابقات.",
+      "editorialEn": "A disciplined 15-minute packet sweep avoids trap problems placed at A or B."
+    },
+    {
+      "id": "s2",
+      "trackId": "contest_skills",
+      "order": 2,
+      "titleAr": "قراءة لوحة النتائج (Scoreboard Strategy)",
+      "titleEn": "Scoreboard Reading Strategy",
+      "storyHookAr": "لو 40 فريق حلّوا مسألة G خلال 20 دقيقة، ده معناه إن G سهلة جداً!",
+      "storyHookEn": "If 40 teams solved G in 20 minutes, G is almost certainly a freebie!",
+      "concepts": ["AC count signal", "Attempt-to-AC ratio", "Avoiding low-solve traps"],
+      "problemIdeasAr": ["اختيار المسألة التالية من لوحة نتائج لحظية"],
+      "problemIdeasEn": ["Pick next problem from live scoreboard ratios"],
+      "tags": ["contest-strategy"],
+      "estMinutes": 12,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "لوحة النتائج بوصلتك! بص على عمودين: عدد الحلول (كل ما زاد يعني الفكرة مباشرة)، ونسبة المحاولات للحل (لو عالية أوي يبقى فيه فخ Edge Case لازم تركز فيه قبل التسليم!).",
+          "textEn": "The scoreboard is your radar! Look at solve count (popularity = solvability) AND tries-to-AC ratio (high tries = tricky corner case!)."
+        }
+      ],
+      "problemIds": ["icpc_b_bracket_audit"],
+      "quiz": [
+        {
+          "id": "s2_q1",
+          "questionAr": "مسألة عليها 25 حل لكن بمتوسط 4 محاولات لكل فريق. ده يدل على إيه؟",
+          "questionEn": "A problem has 25 solves but ~4 attempts per team. What does that indicate?",
+          "optionsAr": ["فكرة قابلة للحل لكنها مليانة Edge Cases أو فخاخ إدخال", "مسألة مستحيلة", "المترجم عطلان"],
+          "optionsEn": ["Approachable idea with tricky edge cases or I/O traps", "Impossible problem", "Broken judge"],
+          "correctIndex": 0,
+          "explanationAr": "الحلول الكتيرة تأكد سهولة الفكرة، لكن المحاولات الكتيرة تحذرك من مراجعة الحالات الحرجة قبل التسليم.",
+          "explanationEn": "Many ACs confirm approachability, while high attempts warn you to double-check edge cases before submitting."
+        }
+      ],
+      "editorialAr": "اتبع المسائل ذات الحلول الأعلى، واحذر من المسائل ذات المحاولات المتكررة باختبار حوافك مرتين.",
+      "editorialEn": "Follow high solve counts, and double-check edge cases on high-attempt problems."
+    },
+    {
+      "id": "s3",
+      "trackId": "contest_skills",
+      "order": 3,
+      "titleAr": "معادلة عقوبة الـ 20 دقيقة: متى تسلم؟",
+      "titleEn": "The 20-Minute Penalty Trade-Off",
+      "storyHookAr": "كوكو سلّم 'على البركة' 3 مرات وأخد +60 دقيقة عقوبة مجانية!",
+      "storyHookEn": "Koko YOLO-submitted 3 times and stacked +60 minutes of penalty!",
+      "concepts": ["Penalty formula (t + 20 * wrong)", "Last-minute tiebreakers", "Stress vs submit cost"],
+      "problemIdeasAr": ["حساب فرق الترتيب الناتج عن التسليم المتسرع"],
+      "problemIdeasEn": ["Compute scoreboard impact of premature WAs"],
+      "tags": ["contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "thinking",
+          "textAr": "التحكيم السريع في آخر 10 دقايق من المسابقة ممكن تقامر فيه لو فاضلك مسألة وتفرق مركز؛ أما في وسط المسابقة: قضاء 3 دقايق تفحص الكود والـ edge cases أوفر بكتير من عقوبة 20 دقيقة كاملة!",
+          "textEn": "Spending 3 minutes reviewing invariants and edge cases mid-contest is far cheaper than eating a 20-minute penalty! Only YOLO-submit in the final minutes when clock forces it."
+        }
+      ],
+      "problemIds": ["bank_f_team_sort"],
+      "quiz": [
+        {
+          "id": "s3_q1",
+          "questionAr": "فريق حل مسألتين: الأولى في الدقيقة 20 بدون أخطاء، والثانية في الدقيقة 70 بعد محاولتين مرفوضتين. كم إجمالي عقوبة الفريق؟",
+          "questionEn": "A team solves problem A at minute 20 (0 wrong) and B at minute 70 (2 wrong). Total penalty?",
+          "optionsAr": ["130 دقيقة", "90 دقيقة", "110 دقيقة"],
+          "optionsEn": ["130 minutes", "90 minutes", "110 minutes"],
+          "correctIndex": 0,
+          "explanationAr": "20 + (70 + 2 * 20) = 20 + 110 = 130 دقيقة. لاحظ إن المحاولات المرفوضة على مسائل لم تُحل لا تضيف عقوبة!",
+          "explanationEn": "20 + (70 + 2 * 20) = 130. Wrong tries on unsolved problems add 0 penalty!"
+        }
+      ],
+      "editorialAr": "العقوبة تُحسب فقط للمسائل المحلولة: وقت الـ AC + 20 دقيقة لكل محاولة مرفوضة تسبقه (ما عدا أخطاء الترجمة CE في أغلب القواعد الرسمية).",
+      "editorialEn": "Penalty applies only to solved problems: solve_minute + 20 * prior_rejected_attempts."
+    },
+    {
+      "id": "s4",
+      "trackId": "contest_skills",
+      "order": 4,
+      "titleAr": "الاختبار الضاغط (Stress Testing: Brute + Generator + Checker)",
+      "titleEn": "Stress Testing (Brute + Generator + Checker)",
+      "storyHookAr": "الأمثلة صح بس الكود جاب WA! ازاي تلاقي الحالة اللي بتكسر كودك في 30 ثانية؟",
+      "storyHookEn": "Samples pass yet Judge says WA! Find the exact failing test in 30 seconds!",
+      "concepts": ["Brute force oracle", "Random small generator", "Diff / Custom checker loop"],
+      "problemIdeasAr": ["كتابة Generator عشوائي لمدخلات N<=8", "مقارنة حل سريع مع حل بطيء"],
+      "problemIdeasEn": ["Build random small generator", "Compare fast solution against brute oracle"],
+      "tags": ["stress-testing", "contest-strategy"],
+      "estMinutes": 20,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "celebrating",
+          "textAr": "ده أقوى سلاح لأي فريق ICPC! اكتب 3 ملفات صغيرة: (1) brute حل ساذج ومضمون 100% للـ N الصغير، (2) gen بيولد آلاف الاختبارات العشوائية (N=3..7)، (3) حلقة تقارن ناتج حلك السريع مع brute — أول اختلاف هيطلعلك أصغر حالة تكسر كودك!",
+          "textEn": "The ultimate ICPC superpower: (1) a 100% trusted slow brute-force, (2) a small random test generator (N=3..7), and (3) a loop comparing your fast solution vs brute—instant minimal counterexample!"
+        }
+      ],
+      "problemIds": ["bank_f_max_diff_pair"],
+      "quiz": [
+        {
+          "id": "s4_q1",
+          "questionAr": "لماذا نستخدم مدخلات صغيرة جداً (N <= 7) في مولد الـ Stress Test؟",
+          "questionEn": "Why generate tiny tests (N <= 7) in a stress tester?",
+          "optionsAr": ["لتنفيذ آلاف الحالات بسرعة وسهولة تتبع أول حالة تفشل يدوياً", "لأن المولد لا يولد أرقام كبيرة", "للاختبار الزمني"],
+          "optionsEn": ["To run thousands of cases fast and hand-trace the failing case easily", "Generator limit", "For TLE checks"],
+          "correctIndex": 0,
+          "explanationAr": "أغلب أخطاء المنطق والحدود تظهر حتى على N=4 أو 5 ويسهل تصحيحها فوراً.",
+          "explanationEn": "Most logic bugs surface on N<=5 and a tiny counterexample is trivial to trace."
+        }
+      ],
+      "editorialAr": "الـ Stress Test يوفر ساعات من التخمين ويحول الـ WA الغامض إلى حالة واضحة بـ 4 أسطر مدخلات.",
+      "editorialEn": "Stress testing turns mysterious WAs into concrete 4-line counterexamples in seconds."
+    },
+    {
+      "id": "s5",
+      "trackId": "contest_skills",
+      "order": 5,
+      "titleAr": "بناء القالب الشخصي ووثيقة الفريق المرجعية (TRD)",
+      "titleEn": "Personal Template & Team Reference Document (TRD)",
+      "storyHookAr": "جهّز كتيّب خوارزمياتك النظيف والمختبر مسبقاً — واخلي بالك من قوانين الطباعة الرسمية!",
+      "storyHookEn": "Build and verify your Team Reference Document—and know official print limits!",
+      "concepts": ["Reusable tested snippets", "Contest TRD page limits", "PDF export workflow"],
+      "problemIdeasAr": ["تنظيم قالب C++ و DSU و SegTree في وثيقة TRD"],
+      "problemIdeasEn": ["Organize tested C++, DSU & SegTree snippets into a TRD"],
+      "tags": ["contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "في المسابقات الرسمية مسموحلك بوثيقة فريق ورقية مطبوعة (TRD / Notebook) بحد معين من الصفحات يحدده منظم كل مسابقة (مثلاً 25 صفحة). استخدم أداة بناء الـ TRD هنا عشان تجمع أكوادك المختبرة وتطبعها PDF! وتذكر: راجع دائماً قواعد البطولة الرسمية بخصوص المواد المطبوعة.",
+          "textEn": "Official ICPC-style contests allow printed Team Reference Documents within page/font limits set by each organizer (commonly 25 pages). Use our TRD Builder to curate tested snippets and export PDF—always check the official contest rules for printed materials!"
+        }
+      ],
+      "problemIds": ["bank_c_dsu_roads"],
+      "quiz": [
+        {
+          "id": "s5_q1",
+          "questionAr": "إيه أهم قاعدة في كتابة أكواد الـ TRD؟",
+          "questionEn": "Most critical rule for snippets placed inside a TRD:",
+          "optionsAr": ["أن يكون كل كود مختبَراً ومجرباً ومضغوطاً بدون أخطاء", "نسخ أي كود من الإنترنت دون اختباره", "كتابة الشرح فقط بدون كود"],
+          "optionsEn": ["Every snippet must be pre-tested and verified on real problems", "Paste untested snippets from forums", "Prose only, no code"],
+          "correctIndex": 0,
+          "explanationAr": "كود فيه خطأ واحد في الـ TRD بيضيع نص ساعة تصحيح جوه المسابقة.",
+          "explanationEn": "One hidden bug inside a TRD template wastes precious contest minutes."
+        }
+      ],
+      "editorialAr": "اختبر كل خوارزمية قبل إضافتها للـ TRD وتأكد من شروط الصفحات وحجم الخط في موقع المسابقة الفعلي.",
+      "editorialEn": "Battle-test every snippet before adding it to your TRD and verify contest-specific page limits."
+    },
+    {
+      "id": "s6",
+      "trackId": "contest_skills",
+      "order": 6,
+      "titleAr": "التصحيح تحت ضغط الساعة (Debugging Under Pressure)",
+      "titleEn": "Debugging Under Pressure",
+      "storyHookAr": "باقي 40 دقيقة والكود بيضرب! خطوات عملية لتشخيص الخلل بهدوء.",
+      "storyHookEn": "40 minutes left and failing! A calm protocol to isolate bugs fast.",
+      "concepts": ["Binary search print debugging", "Isolating assumptions", "Re-reading statement slowly"],
+      "problemIdeasAr": ["تتبع خطأ منطقي في كود DP"],
+      "problemIdeasEn": ["Isolate a bug in DP transitions"],
+      "tags": ["contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "thinking",
+          "textAr": "لما تتزنق في الوقت: (1) اقفل الكود واقرأ نص المسألة كأنك أول مرة تشوفه، (2) تأكد إنك ما بتستخدمش متغير عالمي (Global) نسيت تصفره بين حالات الاختبار T! دي أشهر غلطة في التاريخ!",
+          "textEn": "Under clock pressure: (1) re-read the statement from scratch, (2) verify every global array/map is cleared between `T` testcases! Unreset state across testcases is the #1 contest killer!"
+        }
+      ],
+      "problemIds": ["bank_f_peak_valley"],
+      "quiz": [
+        {
+          "id": "s6_q1",
+          "questionAr": "الأمثلة فيها T=1 واشتغلت تمام، لكن عند التسليم مع T=1000 جاب WA. إيه أول مشتبه فيه؟",
+          "questionEn": "Sample with T=1 passes, multi-testcase submission gets WA. First suspect?",
+          "optionsAr": ["نسيان تصفير المصفوفات أو المتغيرات العالمية بين حالات T", "الخط كبير", "اللغة غلط"],
+          "optionsEn": ["Forgetting to reset global arrays/variables between T testcases", "Font size", "Wrong language"],
+          "correctIndex": 0,
+          "explanationAr": "بقايا الحالة السابقة تلوّث الحالة الثانية فوراً!",
+          "explanationEn": "Leftover state from testcase 1 corrupts testcase 2 immediately!"
+        }
+      ],
+      "editorialAr": "تحقق أولاً من تصفير المتغيرات بين حالات T، حدود المصفوفات، والـ Overflow.",
+      "editorialEn": "Check multi-testcase resets, array bounds, and 64-bit overflow first when debugging."
+    },
+    {
+      "id": "s7",
+      "trackId": "contest_skills",
+      "order": 7,
+      "titleAr": "تشخيص الأحكام: TLE مقابل WA مقابل RE مقابل MLE",
+      "titleEn": "Diagnosing TLE vs WA vs RE vs MLE",
+      "storyHookAr": "كل حكم من لجنة التحكيم رسالة بتشاور لك على مكان المشكلة بالضبط!",
+      "storyHookEn": "Every judge verdict points directly to a distinct class of bugs!",
+      "concepts": ["TLE causes", "WA causes", "RE (segfault/div0/stack)", "MLE bounds"],
+      "problemIdeasAr": ["تقدير حجم الذاكرة بالـ MB لمصفوفة DP ثنائية الأبعاد"],
+      "problemIdeasEn": ["Compute exact MB memory footprint of 2D DP tables"],
+      "tags": ["contest-strategy", "complexity"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "حكم RE معناه: تجاوز حدود مصفوفة، قسمة على صفر، أو Stack Overflow من DFS عميق (في N=10^5 حوله Iterative أو ارفع stack!). حكم MLE: كل 10^6 متغير int = 4 MB، يعني `int dp[10000][10000]` = 400 MB = MLE على طول!",
+          "textEn": "RE = out-of-bounds, div-by-zero, or deep recursion stack overflow. MLE = memory limit; remember 1e6 ints = 4 MB, so `int dp[10000][10000]` is 400 MB!"
+        }
+      ],
+      "problemIds": ["bank_f_overflow_area"],
+      "quiz": [
+        {
+          "id": "s7_q1",
+          "questionAr": "كم ميجابايت تقريباً تستهلكها مصفوفة `long long a[1000][1000]` (أي 10^6 عنصر 8-byte)؟",
+          "questionEn": "Roughly how many MB does `long long a[1000][1000]` (10^6 8-byte ints) use?",
+          "optionsAr": ["~8 MB", "~80 MB", "~800 MB"],
+          "optionsEn": ["~8 MB", "~80 MB", "~800 MB"],
+          "correctIndex": 0,
+          "explanationAr": "1,000,000 × 8 بايت = 8,000,000 بايت ≈ 7.6 MB.",
+          "explanationEn": "1,000,000 * 8 bytes ≈ 7.6 MB."
+        }
+      ],
+      "editorialAr": "اقرأ نوع الحكم بذكاء: WA -> منطق أو حدود أو Overflow، TLE -> تعقيد أو حلقة لا نهائية أو I/O، RE -> فهرس أو صفر أو استدعاء عميق، MLE -> حجم الجداول.",
+      "editorialEn": "Read verdicts diagnostically: WA (logic/overflow), TLE (complexity/IO), RE (bounds/recursion), MLE (table size)."
+    },
+    {
+      "id": "s8",
+      "trackId": "contest_skills",
+      "order": 8,
+      "titleAr": "فن الـ Upsolving بعد كل مسابقة",
+      "titleEn": "Post-Contest Upsolving",
+      "storyHookAr": "المستوى الحقيقي ما بيزيدش وقت المسابقة — بيزيد لما تحل المسألة اللي وقفت فيها تاني يوم!",
+      "storyHookEn": "Your real rating grows when you upsolve the problem that beat you yesterday!",
+      "concepts": ["Upsolve +1 difficulty rule", "Reading editorials actively", "Logging to Mistake Notebook"],
+      "problemIdeasAr": ["اختيار أول مسألة لم تُحل وتحليل الـ Editorial الخاص بها"],
+      "problemIdeasEn": ["Upsolve the next unsolved problem from your last mock"],
+      "tags": ["contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "القاعدة الذهبية للتطور: حل المسألة اللي بعد آخر مسألة حليتها في المسابقة! لو حليت A و B، اقعد تاني يوم على C — فكر فيها 30 دقيقة، وبعدين اقرأ الـ Editorial واكتب الحل بإيدك عشان تتخزن الفكرة في ذاكرتك العضلية!",
+          "textEn": "The #1 growth rule: always upsolve the very next problem beyond what you solved in-contest! Think 30 min, read the editorial if stuck, and code AC yourself."
+        }
+      ],
+      "problemIds": ["icpc_c_campus_buses"],
+      "quiz": [
+        {
+          "id": "s8_q1",
+          "questionAr": "إيه الأفضل بعد قراءة شرح (Editorial) مسألة معرفتش تحلها في المسابقة؟",
+          "questionEn": "Best habit right after reading the editorial of an unsolved contest problem:",
+          "optionsAr": ["تقفيل الشرح وكتابة الكود من الصفر حتى يجيب AC", "قراءة الشرح بعينك فقط دون كتابة كود", "نسخ الحل ولصقه"],
+          "optionsEn": ["Close the editorial and implement AC from scratch yourself", "Read only", "Copy-paste solution"],
+          "correctIndex": 0,
+          "explanationAr": "تنفيذ الحل بنفسك يكشف تفاصيل التنفيذ الدقيقة اللي القراءة السطحية بتخفيها.",
+          "explanationEn": "Implementing AC yourself catches implementation details that reading glosses over."
+        }
+      ],
+      "editorialAr": "خصص ساعتين بعد كل مسابقة لحل مسألة إضافية أو اثنتين وتسجيل الدروس في دفتر أخطائك.",
+      "editorialEn": "Dedicate two hours after every contest to upsolve 1-2 problems and record patterns in your Mistake Notebook."
+    },
+    {
+      "id": "s9",
+      "trackId": "contest_skills",
+      "order": 9,
+      "titleAr": "الهدوء الذهني واستعادة التركيز بعد WA متكرر",
+      "titleEn": "Staying Calm & Resetting After WAs",
+      "storyHookAr": "فقدان الأعصاب بعد 3 WA ورا بعض بيضيع المسابقة كلها — إزاي تعيد ضبط الفريق؟",
+      "storyHookEn": "Tilting after 3 WAs ruins the whole contest—here is how teams reset!",
+      "concepts": ["Anti-tilt protocol", "Step away from keyboard", "Print code & audit calmly"],
+      "problemIdeasAr": ["بروتوكول الـ 5 دقايق لإعادة التمركز"],
+      "problemIdeasEn": ["5-minute calm reset protocol"],
+      "tags": ["contest-strategy", "teamwork"],
+      "estMinutes": 10,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "student",
+          "mood": "shocked",
+          "textAr": "لما بجيب WA مرتين على التوالي بحس إني بتوتر ومبعرفش أفكر في باقي المسائل!",
+          "textEn": "After two consecutive WAs I panic and can't think clearly on the rest!"
+        },
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "خد نفس عميق، اطبع الكود أو سيبه لزميلك يفحصه، وقوم من قدام الكيبورد 3 دقايق! في فريق ICPC عندكم ميزة جبارة: زميلك يقدر يمسك الكيبورد يكتب مسألة تانية بينما إنت بتفحص غلطتك في هدوء!",
+          "textEn": "Take a breath, hand the keyboard to a teammate for another problem, and inspect your printed logic off-screen! Never let one bug freeze the whole computer."
+        }
+      ],
+      "problemIds": ["bank_f_strict_peaks"],
+      "quiz": [
+        {
+          "id": "s9_q1",
+          "questionAr": "عند تعثر عضو الفريق في خطأ WA لـ 15 دقيقة متواصلة، الأفضل:",
+          "questionEn": "When a teammate stalls on a WA bug for 15 minutes at the keyboard:",
+          "optionsAr": ["ينزل يراجع كوده على الورق ويفسح الجهاز لزميل معاه حل جاهز", "يفضل قاعد قدام الجهاز ساعة كاملة", "يسلم عشوائياً"],
+          "optionsEn": ["Print/step off the keyboard to debug on paper while another teammate codes a ready solution", "Hold the keyboard for an hour", "Submit randomly"],
+          "correctIndex": 0,
+          "explanationAr": "وقت الجهاز هو أندر مورد في المسابقة — يجب استغلاله باستمرار.",
+          "explanationEn": "Computer time is the scarcest resource—debug on paper so the keyboard never sits idle."
+        }
+      ],
+      "editorialAr": "الـ Tilt عدو الدقة. افصل بين وقت التفكير ووقت الكتابة وحافظ على حركة الجهاز.",
+      "editorialEn": "Separating debugging from keyboard occupancy keeps team throughput steady."
+    },
+    {
+      "id": "t1",
+      "trackId": "team_ready",
+      "order": 1,
+      "titleAr": "نظام فريق ICPC: 3 طلاب وجهاز واحد",
+      "titleEn": "ICPC Format: 3 Members, 1 Computer",
+      "storyHookAr": "ليه 3 مبرمجين على جهاز واحد ممكن يطلعوا إنتاج 3 أضعاف الفردي؟",
+      "storyHookEn": "How 3 minds sharing 1 computer outperform 3 solo coders!",
+      "concepts": ["Single-PC bottleneck", "Parallel offline thinking", "5-hour pacing"],
+      "problemIdeasAr": ["تنظيم جدول تقسيم وقت الجهاز في مسابقة 5 ساعات"],
+      "problemIdeasEn": ["Plan keyboard allocation across a 5-hour contest"],
+      "tags": ["teamwork", "contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "في المسابقة الحقيقية، مفيش 3 لابتوبات! جهاز واحد بس لـ 3 طلاب لمدة 5 ساعات. السر إن شخص واحد فقط يكتب كود مفكّر ومكتمل على الورق، بينما الاتنين التانيين بيقروا ويفكروا ويصححوا على الورق!",
+          "textEn": "In real contests, three teammates share ONE computer for 5 hours! Keyboard time must be reserved strictly for typing planned solutions while the other two plan and debug offline."
+        }
+      ],
+      "problemIds": ["icpc_a_lab_pairs"],
+      "quiz": [
+        {
+          "id": "t1_q1",
+          "questionAr": "كم جهاز كمبيوتر يُسمح به لكل فريق من 3 طلاب في مسابقات ICPC / ECPC؟",
+          "questionEn": "How many computers is a 3-student team allowed in official ICPC-style contests?",
+          "optionsAr": ["جهاز واحد فقط للفريق كله", "3 أجهزة", "جهازين"],
+          "optionsEn": ["Strictly ONE computer for the whole team", "3 computers", "2 computers"],
+          "correctIndex": 0,
+          "explanationAr": "مشاركة جهاز واحد تجعل التخطيط المسبق وتوزيع الأدوار أهم مهارة جماعية.",
+          "explanationEn": "Sharing one workstation makes offline planning and role discipline critical."
+        }
+      ],
+      "editorialAr": "تعوّدوا في وضع 'جهاز واحد' داخل المنصة على تمرير توكن الكيبورد وعدم الاحتكار.",
+      "editorialEn": "Practice our platform's One-Computer simulation mode to master clean keyboard handoffs."
+    },
+    {
+      "id": "t2",
+      "trackId": "team_ready",
+      "order": 2,
+      "titleAr": "تدريب الأدوار: القارئ، الكاتب، والمصحح",
+      "titleEn": "Role Training: Reader, Typist & Debugger",
+      "storyHookAr": "توزيع التخصصات: مين الأسرع في القراءة والفرز، ومين الأسرع في الكتابة، ومين صائد الـ Bugs؟",
+      "storyHookEn": "Assigning strengths: who scans fastest, who types cleanest, who hunts edge bugs?",
+      "concepts": ["Reader/Planner", "Typist (clean speed)", "Debugger (skeptic)"],
+      "problemIdeasAr": ["تحديد الدور الأنسب لكل عضو بناءً على خريطة المهارات"],
+      "problemIdeasEn": ["Assign roles based on tag strengths and typing accuracy"],
+      "tags": ["teamwork"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "القارئ والمخطط: يقرأ النصوص الإنجليزية بدقة ويلخص المدخلات والقيود. الكاتب: ينقل الخوارزمية للكود بسرعة ونظافة. المصحح: يشكك في كل فرضية ويبتكر حالات كسر (Corner cases) على الورق!",
+          "textEn": "Reader/Planner extracts constraints accurately; Typist translates plans to clean bug-free code; Debugger challenges assumptions and builds counterexamples on paper!"
+        }
+      ],
+      "problemIds": ["icpc_b_bracket_audit"],
+      "quiz": [
+        {
+          "id": "t2_q1",
+          "questionAr": "ما أهم وظيفة لدور الـ Debugger قبل ما الكاتب يضغط Submit؟",
+          "questionEn": "Key responsibility of the Debugger before the Typist clicks Submit:",
+          "optionsAr": ["مراجعة الحالات الحرجة، الـ Overflow، وتصفير المصفوفات", "تغيير ألوان الشاشة", "كتابة مسألة جديدة على نفس الكيبورد"],
+          "optionsEn": ["Audit edge cases, integer overflow, and testcase resets", "Change editor theme", "Type simultaneously"],
+          "correctIndex": 0,
+          "explanationAr": "عين ثانية بتراجع الكود على الورق بتمنع 70% من أخطاء الـ WA الساذجة.",
+          "explanationEn": "A second pair of skeptical eyes prevents most silly WA penalties."
+        }
+      ],
+      "editorialAr": "كل عضو لازم يكون قادر يساعد في الكل، بس وجود مسؤول واضح لكل دور بيمنع الفوضى.",
+      "editorialEn": "Every member stays versatile, while clear primary roles prevent duplicated work."
+    },
+    {
+      "id": "t3",
+      "trackId": "team_ready",
+      "order": 3,
+      "titleAr": "التخطيط على السبورة قبل لمس الكيبورد",
+      "titleEn": "Whiteboard Planning Before Typing",
+      "storyHookAr": "التفكير على الجهاز يضيع 40 دقيقة؛ التخطيط على الورق يخلص الكتابة في 7 دقايق!",
+      "storyHookEn": "Thinking at the keyboard wastes 40 min; planning on paper takes 7 min to type!",
+      "concepts": ["Complexity check first", "Pseudocode on paper", "Data structure sizing"],
+      "problemIdeasAr": ["كتابة خطة مسألة متوسطة في خانة الملاحظات المشتركة قبل الكتابة"],
+      "problemIdeasEn": ["Draft shared whiteboard plan before grabbing the keyboard token"],
+      "tags": ["teamwork", "contest-strategy"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "قاعدة الـ 5 دقائق: ممنوع حد يمسك الكيبورد لحل مسألة جديدة قبل ما يكتب على الورق: (1) التعقيد الزمني المتوقع، (2) حدود الـ Array، (3) خطوات الخوارزمية بوضوح!",
+          "textEn": "The 5-minute rule: nobody grabs the keyboard for a new problem until paper notes show (1) target Big-O, (2) array sizes/types, and (3) clear step-by-step logic!"
+        }
+      ],
+      "problemIds": ["icpc_c_campus_buses"],
+      "quiz": [
+        {
+          "id": "t3_q1",
+          "questionAr": "إيه أخطر تصرف في مسابقة فريق من جهاز واحد؟",
+          "questionEn": "Worst habit in a 1-computer team contest:",
+          "optionsAr": ["جلوس عضو قدام الكيبورد 'يفكر' وهو لسه ميعرفش الخوارزمية", "كتابة خطة على الورق الأول", "اختبار الأمثلة قبل التسليم"],
+          "optionsEn": ["Sitting at the keyboard 'thinking' without a clear plan yet", "Planning on paper first", "Testing samples before submitting"],
+          "correctIndex": 0,
+          "explanationAr": "احتكار الجهاز للتفكير يحرم زميليك من كتابة حلول جاهزة.",
+          "explanationEn": "Holding the keyboard to brainstorm blocks teammates who already have ready solutions."
+        }
+      ],
+      "editorialAr": "استعمل لوحة الملاحظات المشتركة (Whiteboard) لتثبيت الخوارزمية والحدود قبل أخذ توكن الكتابة.",
+      "editorialEn": "Write the plan in the Shared Whiteboard first, then request the keyboard token."
+    },
+    {
+      "id": "t4",
+      "trackId": "team_ready",
+      "order": 4,
+      "titleAr": "تبديل المقاعد السلس (Clean Seat Swapping)",
+      "titleEn": "Clean Seat Swapping & Handoffs",
+      "storyHookAr": "إزاي نبدّل الأدوار لما مسألة تقف أو مسألة سهلة تجهز في دقيقتين؟",
+      "storyHookEn": "Swapping the keyboard smoothly without losing flow or breaking files!",
+      "concepts": ["Separate files per problem", "15-second handoff summary", "Priority to quick ACs"],
+      "problemIdeasAr": ["محاكاة تمرير توكن الكيبورد بين 3 أعضاء أثناء المسابقة"],
+      "problemIdeasEn": ["Practice clean keyboard token handoffs"],
+      "tags": ["teamwork"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "happy",
+          "textAr": "كل مسألة ليها ملفها المستقل (A.cpp, B.cpp)! لما زميلك يطلب الكيبورد عشان مسألة سهلة جاهزة للكتابة، احفظ شغلك، اطبع حالتك في سطرين أو اشرحها في 15 ثانية، ومرر الكرسي فوراً!",
+          "textEn": "Keep one file per problem! When a teammate has a quick AC ready, save your draft, summarize state in 15 seconds, and pass the keyboard immediately!"
+        }
+      ],
+      "problemIds": ["icpc_d_energy_grid"],
+      "quiz": [
+        {
+          "id": "t4_q1",
+          "questionAr": "عندما يكون زميلك على وشك إنهاء حل قصير (5 دقايق) وأنت عالق في تصحيح مسألة طويلة:",
+          "questionEn": "A teammate has a 5-minute solution ready while you are debugging a long problem:",
+          "optionsAr": ["مرر الكيبورد فوراً وحل خطأك على الورق", "ارفض تمرير الكيبورد لحد ما تخلص", "امسح كودك"],
+          "optionsEn": ["Pass the keyboard immediately and inspect your code on paper", "Refuse to yield", "Delete your code"],
+          "correctIndex": 0,
+          "explanationAr": "تحصيل الـ AC السريع يرفع ترتيب الفريق فوراً ويديك وقتاً أطول للتصحيح الهادئ.",
+          "explanationEn": "Securing fast ACs improves rank immediately while you debug cleanly off-keyboard."
+        }
+      ],
+      "editorialAr": "السرعة في التبديل تعني 0 دقيقة ضائعة على الكيبورد طوال 5 ساعات.",
+      "editorialEn": "Frictionless handoffs keep keyboard utilization near 100% across all 5 hours."
+    },
+    {
+      "id": "t5",
+      "trackId": "team_ready",
+      "order": 5,
+      "titleAr": "التصحيح الثنائي على الورق (Pair-Debugging on Paper)",
+      "titleEn": "Pair-Debugging on Paper",
+      "storyHookAr": "زميلك بيكتب مسألة C، وإنت ومرافقك بتتبعوا كود B المطبوع وتصطادوا غلطة الفهرس!",
+      "storyHookEn": "While one teammate types C, two teammates trace B on paper and spot the index bug!",
+      "concepts": ["Dry-running with small trace table", "Checking loop invariants", "Spotting silent assumptions"],
+      "problemIdeasAr": ["تتبع جدول القيم لخوارزمية البحث الثنائي على الورق"],
+      "problemIdeasEn": ["Trace binary search variables on paper to catch infinite loop"],
+      "tags": ["teamwork"],
+      "estMinutes": 15,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "proud",
+          "textAr": "أكبر فرق بين فريق هاوي وفريق ECPC هو التصحيح على الورق! اعمل جدول صغير لقيم المتغيرات (`l, r, mid, ans`) على مثال صغير — الغلط هينط قدامك من تاني لفة!",
+          "textEn": "Top ECPC teams debug on paper! Draw a small variable trace table (`l, r, mid, ans`) on a 3-element input—the bug pops out by iteration 2!"
+        }
+      ],
+      "problemIds": ["bank_c_grid_bfs"],
+      "quiz": [
+        {
+          "id": "t5_q1",
+          "questionAr": "أسرع طريقة لاكتشاف حلقة while لا نهائية على الورق:",
+          "questionEn": "Fastest way to catch an infinite while loop on paper:",
+          "optionsAr": ["تتبع قيم l و r على حالة فيها عنصرين متجاورين (r = l + 1)", "توقع النتيجة بدون أرقام", "عدّ السطور فقط"],
+          "optionsEn": ["Trace l and r on a 2-element boundary case (r = l + 1)", "Guess without values", "Count lines"],
+          "correctIndex": 0,
+          "explanationAr": "حالة العنصرين r = l + 1 تكشف فوراً إذا كان `mid = (l+r)/2` يسبب توقف التقدم.",
+          "explanationEn": "The 2-element boundary r = l + 1 immediately exposes non-shrinking mid updates."
+        }
+      ],
+      "editorialAr": "تتبع الكود على الورق بجدول متغيرات يحافظ على جهاز الفريق مفتوحاً للكتابة طوال الوقت.",
+      "editorialEn": "Paper trace tables fix bugs without tying up the team's single keyboard."
+    },
+    {
+      "id": "t6",
+      "trackId": "team_ready",
+      "order": 6,
+      "titleAr": "بروتوكول التواصل ومحاكاة الـ 5 ساعات الكاملة",
+      "titleEn": "Team Communication Protocol & 5-Hour Simulation",
+      "storyHookAr": "كيف يتواصل الفريق بوضوح في آخر ساعة تجميد (Frozen Scoreboard) ويحقق أفضل نتيجة!",
+      "storyHookEn": "Clean communication through the 4th-hour freeze all the way to the final minute!",
+      "concepts": ["Claiming problems verbally", "Last-hour freeze tactics", "Shared contest timeline"],
+      "problemIdeasAr": ["خوض محاكاة 5 ساعات كاملة مع فريق من 3 طلاب في وضع جهاز واحد"],
+      "problemIdeasEn": ["Complete a 5-hour 1-computer team simulation"],
+      "tags": ["teamwork", "contest-strategy"],
+      "estMinutes": 25,
+      "storySteps": [
+        {
+          "type": "msg",
+          "who": "teacher",
+          "mood": "celebrating",
+          "textAr": "في الساعة الأخيرة لوحة النتائج بتتجمّد (Freeze)! هنا لازم الهدوء التام: ركزوا على أكتر مسألة قريبة من الـ AC، لا تشتتوا الجهاز بين 3 أفكار ناقصة، واحتفلوا بكل بالونة في طريقكم للنهائيات!",
+          "textEn": "In the final frozen hour, stay disciplined: concentrate keyboard time on the closest near-AC solution rather than scattering across 3 half-baked ideas!"
+        }
+      ],
+      "problemIds": ["icpc_e_tree_queries"],
+      "quiz": [
+        {
+          "id": "t6_q1",
+          "questionAr": "إيه الهدف من تجميد لوحة النتائج في الساعة الأخيرة (Frozen Hour)؟",
+          "questionEn": "What happens during the final frozen hour of an ICPC-style contest?",
+          "optionsAr": ["تخفى نتائج التسليمات الجديدة مؤقتاً لإضافة الإثارة حتى حفل الكشف (Reveal)", "يتوقف التحكيم تماماً", "لا يُسمح بالتسليم"],
+          "optionsEn": ["New submission statuses stay hidden publicly until the post-contest Reveal", "Judging stops completely", "Submissions are disabled"],
+          "correctIndex": 0,
+          "explanationAr": "التحكيم يستمر للفريق نفسه لكن النتائج العامة تُجمَّد وتُكشف في النهاية!",
+          "explanationEn": "Teams still receive their own verdicts, while public scoreboard rows freeze until Reveal!"
+        }
+      ],
+      "editorialAr": "العمل الجماعي المنظم والتواصل القصير الواضح يضاعف إنتاج الفريق في محاكاة الـ 5 ساعات.",
+      "editorialEn": "Disciplined communication and last-hour focus turn three strong coders into a finals-caliber team."
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "plan_8w",
+      "weeksCount": 8,
+      "titleAr": "خطة 8 أسابيع: من الصفر لأول مسابقة",
+      "titleEn": "8-Week Plan: Zero to First Contest",
+      "subtitleAr": "مسار مكثف لطلاب الفرقة الأولى والثانية للوصول لجاهزية مسابقات الجامعات خلال شهرين.",
+      "subtitleEn": "Focused 8-week roadmap to take beginners to their first local university contest.",
+      "weeks": [
+        { "week": 1, "titleAr": "الإدخال السريع وقراءة المسائل", "titleEn": "Fast I/O & Statement Reading", "unitIds": ["f1", "f2"], "targetProblems": 5, "mockMode": "solo" },
+        { "week": 2, "titleAr": "حدود الأنواع والتعقيد الزمني", "titleEn": "Overflow & 10^8 Rule", "unitIds": ["f3", "f4"], "targetProblems": 5 },
+        { "week": 3, "titleAr": "المصفوفات والفرز والمقارنات", "titleEn": "Arrays & Custom Sorting", "unitIds": ["f5", "f6"], "targetProblems": 6, "mockMode": "sprint_2h" },
+        { "week": 4, "titleAr": "المحاكاة والرياضيات الأساسية", "titleEn": "Simulation & Basic Math", "unitIds": ["f7", "f8"], "targetProblems": 6 },
+        { "week": 5, "titleAr": "البحث الشامل والتصحيح الدقيق", "titleEn": "Pruning & Edge Debugging", "unitIds": ["f9", "f10"], "targetProblems": 5 },
+        { "week": 6, "titleAr": "البحث الثنائي والمؤشران", "titleEn": "Binary Search & Two Pointers", "unitIds": ["c1", "c2"], "targetProblems": 6, "mockMode": "sprint_2h" },
+        { "week": 7, "titleAr": "المجاميع التراكمية والجشع", "titleEn": "Prefix Sums & Greedy", "unitIds": ["c3", "c4"], "targetProblems": 6 },
+        { "week": 8, "titleAr": "استراتيجية المسابقة الأولى", "titleEn": "First Contest Strategy & Sprint", "unitIds": ["s1", "s2", "s3"], "targetProblems": 5, "mockMode": "sprint_2h" }
+      ]
+    },
+    {
+      "id": "plan_16w",
+      "weeksCount": 16,
+      "titleAr": "خطة 16 أسبوع: من مسابقة الجامعة لتصفيات ECPC",
+      "titleEn": "16-Week Plan: University Contest to ECPC Qualifiers",
+      "subtitleAr": "مسار تأهيلي متكامل يغطي كل الخوارزميات الأساسية ومهارات الفريق للوصول لنهائيات التنافس الوطني.",
+      "subtitleEn": "Complete 16-week qualification track covering core algorithms, stress testing, and 3-member team drills.",
+      "weeks": [
+        { "week": 1, "titleAr": "تثبيت الأساسيات والـ I/O", "titleEn": "Foundations & I/O Speed", "unitIds": ["f1", "f2", "f3"], "targetProblems": 6 },
+        { "week": 2, "titleAr": "التعقيد والفرز والمحاكاة", "titleEn": "Complexity, Sort & Sim", "unitIds": ["f4", "f5", "f6", "f7"], "targetProblems": 7 },
+        { "week": 3, "titleAr": "الأعداد والبحث الشامل", "titleEn": "Math, Sieve & Pruning", "unitIds": ["f8", "f9", "f10"], "targetProblems": 7, "mockMode": "sprint_2h" },
+        { "week": 4, "titleAr": "البحث الثنائي والنافذة المنزلقة", "titleEn": "Binary Search & Sliding Window", "unitIds": ["c1", "c2"], "targetProblems": 6 },
+        { "week": 5, "titleAr": "المجاميع والفروق والجشع", "titleEn": "Prefix Sums & Greedy", "unitIds": ["c3", "c4"], "targetProblems": 6 },
+        { "week": 6, "titleAr": "تراكيب البيانات والضغط", "titleEn": "Stacks, Queues, Hashing", "unitIds": ["c5", "c6"], "targetProblems": 6, "mockMode": "sprint_2h" },
+        { "week": 7, "titleAr": "الأقنعة والتراجع", "titleEn": "Backtracking & Bitmasks", "unitIds": ["c7"], "targetProblems": 5 },
+        { "week": 8, "titleAr": "اجتياز الجراف والشبكات", "titleEn": "DFS & BFS on Graphs/Grids", "unitIds": ["c8"], "targetProblems": 6, "mockMode": "full_5h" },
+        { "week": 9, "titleAr": "أقصر المسارات وDSU", "titleEn": "Shortest Paths & DSU", "unitIds": ["c9", "c10"], "targetProblems": 6 },
+        { "week": 10, "titleAr": "الأشجار والقطر وLCA", "titleEn": "Trees, Diameter & LCA", "unitIds": ["c11"], "targetProblems": 5 },
+        { "week": 11, "titleAr": "البرمجة الديناميكية 1", "titleEn": "Dynamic Programming I", "unitIds": ["c12"], "targetProblems": 7 },
+        { "week": 12, "titleAr": "البرمجة الديناميكية 2", "titleEn": "Dynamic Programming II", "unitIds": ["c13"], "targetProblems": 6, "mockMode": "full_5h" },
+        { "week": 13, "titleAr": "نظرية الأعداد والنصوص", "titleEn": "ModPow, nCr & Strings", "unitIds": ["c14", "c15"], "targetProblems": 6 },
+        { "week": 14, "titleAr": "أشجار المقاطع والهندسة", "titleEn": "Segment Trees & Geometry", "unitIds": ["c16"], "targetProblems": 5 },
+        { "week": 15, "titleAr": "مهارات المسابقة والـ Stress Testing", "titleEn": "Contest Skills & TRD", "unitIds": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"], "targetProblems": 5, "mockMode": "team_one_pc" },
+        { "week": 16, "titleAr": "جاهزية الفريق ومحاكاة 5 ساعات", "titleEn": "Team Ready & 5h Final Sim", "unitIds": ["t1", "t2", "t3", "t4", "t5", "t6"], "targetProblems": 6, "mockMode": "full_5h" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "2.6",
+  "level": 2,
+  "order": 6,
+  "title": "السحر مع f-strings",
+  "estMinutes": 6,
+  "concepts": ["f-strings", "expressions", ":.2f"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يا أستاذ، تعبت من كتر \"Total: \" + str(total) + \" EGP\"! مفيش طريقة أشيك من الزائد والـ str()؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أكيد في! بايثون عندها أحلى ميزة في تنسيق النصوص واسمها f-string. بتحط حرف f قبل علامة التنصيص، وأي متغير أو عملية حسابية تحطها جوه أقواس معكوفة {}."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يعني بدل print(\"Age: \" + str(age)) أكتب print(f\"Age: {age}\") بس كده؟!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "بس كده! وكمان لو عايز رقم عشري يطبع برقمين بعد العلامة بس زي الفلوس، بتكتب جوه القوس {price:.2f}!"
+    },
+    {
+      "type": "predict_output",
+      "code": "item = \"Pen\"\nprice = 7.5\nprint(f\"{item}: {price:.2f} EGP\")",
+      "expected": "Pen: 7.50 EGP",
+      "explanation": "الـ f-string بدلت {item} بـ Pen، و {price:.2f} طبعت 7.50 برقمين عشريين."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "يلا جرب تبني سطر فاتورة أنيق باستخدام f-string وتنسيق :.2f 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "تاج السعر الاحترافي",
+      "prompt": "لديك اسم المنتج name والكمية qty وسعر القطعة unit_price. احسب total = qty * unit_price واطبع سطراً واحداً بـ f-string بالشكل: 3 x Notebook = 136.50 EGP (برقمين عشريين).",
+      "starterCode": "name = \"Notebook\"\nqty = 3\nunit_price = 45.5\n# احسب total واطبع باستخدام f-string\n",
+      "solutionCode": "name = \"Notebook\"\nqty = 3\nunit_price = 45.5\ntotal = qty * unit_price\nprint(f\"{qty} x {name} = {total:.2f} EGP\")",
+      "tests": [
+        {
+          "expectedStdout": "3 x Notebook = 136.50 EGP",
+          "description": "التحقق من تنسيق الفاتورة بـ f-string و :.2f"
+        }
+      ],
+      "hints": [
+        "احسب الإجمالي: total = qty * unit_price.",
+        "ابدأ النص بحرف f قبل علامات التنصيص: f\"...\".",
+        "اكتب {qty} x {name} = {total:.2f} EGP جوه الـ f-string."
+      ],
+      "successMsgs": [
+        "كوكو: إيه الجمال ده! الكود بقى قصير ويتقري زي الإنجليزي العادي!",
+        "الأستاذ سراج: الـ f-strings هتبقى صديقك المفضل في كل مشروع بايثون من النهاردة."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: اتأكد إنك حطيت حرف f قبل التنصيص، وإنك استخدمت :.2f مع total.",
+        "كوكو: قارن علامة x والمسافات و كلمة EGP بالمطلوب."
+      ]
+    }
+  ]
+}

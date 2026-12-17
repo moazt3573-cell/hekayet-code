@@ -1,0 +1,62 @@
+{
+  "id": "1.3",
+  "language": "sql",
+  "level": 1,
+  "order": 3,
+  "title": "LIKE و IN و NULL",
+  "estMinutes": 7,
+  "concepts": ["LIKE", "IN", "IS NULL"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "يا أستاذ! كتبت WHERE email = NULL عشان ألاقي الطلاب اللي ماسجلوش إيميلهم، وماطلعش ولا صف مع إن الجدول فيه خانات فاضية!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "دي أشهر وقعة في SQL! القيمة الفاضية NULL معناها غير معروف، ومينفعش تقارنها بـ = أبداً، لازم تقول IS NULL. وكمان عندنا IN للمقارنة بقائمة قيم، و LIKE للبحث بالنمط زي 'A%' (يبدأ بحرف A).",
+      "codeSnippet": "SELECT name FROM students WHERE email IS NULL;\nSELECT name FROM students WHERE dept IN ('ICT', 'AI');\nSELECT name FROM students WHERE name LIKE 'S%';"
+    },
+    {
+      "type": "mcq",
+      "question": "كيف نبحث عن السجلات التي لا تحتوي على قيمة في عمود phone؟",
+      "options": ["WHERE phone = NULL", "WHERE phone == ''", "WHERE phone IS NULL", "WHERE phone NULL"],
+      "correctIndex": 2,
+      "explanation": "في SQL نستخدم IS NULL أو IS NOT NULL للتحقق من القيم الفارغة."
+    },
+    {
+      "type": "code_challenge",
+      "title": "استعلام بحث مرن",
+      "prompt": "من جدول students(id, name, city, email)، اجلب عمود name للطلاب الذين لم يسجلوا بريدهم الإلكتروني (email IS NULL) ومدينتهم إما 'Cairo' أو 'Alex' باستخدام IN.",
+      "starterCode": "SELECT name FROM students\nWHERE email IS NULL;\n",
+      "solutionCode": "SELECT name FROM students WHERE email IS NULL AND city IN ('Cairo', 'Alex');",
+      "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, email TEXT); INSERT INTO students VALUES (1, 'Hana', 'Cairo', NULL), (2, 'Karim', 'Giza', NULL), (3, 'Mona', 'Alex', NULL), (4, 'Ali', 'Cairo', 'ali@tech.edu');",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["name"],
+            "expectedRows": [["Hana"], ["Mona"]],
+            "orderSensitive": false,
+            "description": "الطلاب في Cairo أو Alex بدون email"
+          }
+        }
+      ],
+      "hints": [
+        "استخدم email IS NULL للتحقق من عدم وجود بريد.",
+        "أضف AND city IN ('Cairo', 'Alex').",
+        "SELECT name FROM students WHERE email IS NULL AND city IN ('Cairo', 'Alex');"
+      ],
+      "successMsgs": [
+        "كوكو: فهمت! NULL ليها IS NULL مخصوص، و IN اختصرت OR بشكل شيك أوي!",
+        "الأستاذ سراج: ممتاز! كده أنهيت المستوى الأول من SQL بنجاح."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إنك بتجيب عمود name بس وتفحص الشرطين: email IS NULL و city IN ('Cairo', 'Alex').",
+        "الأستاذ سراج: خلي بالك من حالة الحروف في 'Cairo' و 'Alex'."
+      ]
+    }
+  ]
+}

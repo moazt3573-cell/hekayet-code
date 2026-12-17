@@ -1,0 +1,83 @@
+{
+  "id": "3.6",
+  "level": 3,
+  "order": 6,
+  "title": "مفاجأة الإدخال الفاضي: Truthiness",
+  "estMinutes": 6,
+  "concepts": ["truthy", "falsy", "nested if"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "shocked",
+      "text": "أستاذ سراج! في برنامج الترحيب بتاع المستوى التاني، المستخدم داس Enter على الفاضي فالبرنامج طبعت \"Hello \" وسكتت! شكلها وحش أوي!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "أهلاً بمفهوم عبقري في بايثون اسمه Truthiness! في بايثون، النص الفاضي \"\" والرقم 0 بيعتبروا Falsy (زي False)، وأي نص جواه كلام يعتبر Truthy (زي True)."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "يعني لو كتبت if name: من غير ما أكتب == \"\"، بايثون هتفهم إني بسأل هل name فيه كلام؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "أيوه بالظبط! وكمان نقدر نحط if جوه if (Nested if) عشان الأول نتأكد إن الاسم مش فاضي، وبعدين نتأكد من طوله أو قيمته."
+    },
+    {
+      "type": "mcq",
+      "question": "أي قيمة من القيم التالية تعتبر Falsy في بايثون؟",
+      "options": [
+        "\"0\"",
+        "\" \" (نص فيه مسافة)",
+        "\"\" (نص فاضي) و 0"
+      ],
+      "correctIndex": 2,
+      "explanation": "النص الفاضي تماماً \"\" والرقم 0 هما Falsy، أما \"0\" فده نص جواه حرف فيُعتبر Truthy!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "عدل برنامج الترحيب في المحرر عشان يرفض الإدخال الفاضي ويتحقق من السن لو الاسم موجود 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "حماية الترحيب من الإدخال الفاضي",
+      "prompt": "اقرأ name = input(). لو name غير فاضي (باستخدام if name:) اطبع Welcome <name>، وإلا اطبع Name cannot be empty.",
+      "starterCode": "name = input()\n# تحقق إن name غير فاضي بـ Truthiness\n",
+      "solutionCode": "name = input()\nif name:\n    print(f\"Welcome {name}\")\nelse:\n    print(\"Name cannot be empty\")",
+      "tests": [
+        {
+          "stdin": "Mona\n",
+          "expectedStdout": "Welcome Mona",
+          "description": "اسم صحيح يطبع Welcome Mona"
+        },
+        {
+          "stdin": "\n",
+          "expectedStdout": "Name cannot be empty",
+          "description": "اختبار خفي: إدخال فاضي يرفض بأدب"
+        }
+      ],
+      "hints": [
+        "اكتب ببساطة: if name:",
+        "تحت if اطبع Welcome مع الاسم باستخدام f-string.",
+        "في else اطبع Name cannot be empty."
+      ],
+      "successMsgs": [
+        "كوكو: خلاص مفيش ترحيب بالهواء بعد كده! البرنامج بقى واعي!",
+        "الأستاذ سراج: ممتاز! التحقق من المدخلات قبل استخدامها علامة على إنك بقيت تفكر كمهندس برمجيات."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: جرب تستخدم if name: مباشرة وتطبع في else جملة Name cannot be empty.",
+        "كوكو: راجع الإملاء بتاع الرسالتين واتأكد من المسافات."
+      ]
+    }
+  ]
+}

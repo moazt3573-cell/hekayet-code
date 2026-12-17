@@ -1,0 +1,77 @@
+{
+  "id": "2.7",
+  "level": 2,
+  "order": 7,
+  "title": "مشروع مصغر: حاسبة البقشيش والمعدل التراكمي",
+  "estMinutes": 8,
+  "concepts": ["input()", "float()", "f-strings", "arithmetic"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "celebrating",
+      "text": "وصلنا لمشروع المستوى التاني! هنجمع كل اللي اتعلمناه: الصناديق، أنواع البيانات، التحويل، input()، و f-strings."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "إحنا هنعمل إيه النهاردة؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "thinking",
+      "text": "هنعمل أداة بتساعد طلاب الجامعة في حاجتين: تقسيم فاتورة مطعم بالخدمة (Tip)، وحساب متوسط درجتين في السريع!"
+    },
+    {
+      "type": "mcq",
+      "question": "لو عايزين نقرأ رقم عشري زي 150.75 من المستخدم، نستخدم إيه؟",
+      "options": [
+        "int(input())",
+        "float(input())",
+        "str(input())"
+      ],
+      "correctIndex": 1,
+      "explanation": "ممتاز! float(input()) بتقبل الأرقام العشرية من غير خطأ."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "افتح المحرر ونفذ حاسبة الفاتورة بالبقشيش باستخدام المدخلات والـ f-strings 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "حاسبة الفاتورة والبقشيش",
+      "prompt": "اقرأ قيمة الفاتورة bill كـ float من input الأول، ونسبة الخدمة tip_percent كـ float من input التاني، وعدد الأصدقاء people كـ int من input التالت. احسب نصيب كل شخص: per_person = (bill * (1 + tip_percent / 100)) / people واطبع: Each pays: <per_person> برقمين عشريين.",
+      "starterCode": "bill = float(input())\ntip_percent = float(input())\npeople = int(input())\n\n# احسب per_person واطبع النتيجة\n",
+      "solutionCode": "bill = float(input())\ntip_percent = float(input())\npeople = int(input())\nper_person = (bill * (1 + tip_percent / 100)) / people\nprint(f\"Each pays: {per_person:.2f}\")",
+      "tests": [
+        {
+          "stdin": "200\n10\n4\n",
+          "expectedStdout": "Each pays: 55.00",
+          "description": "اختبار فاتورة 200 وخدمة 10% على 4 أشخاص"
+        },
+        {
+          "stdin": "150\n20\n3\n",
+          "expectedStdout": "Each pays: 60.00",
+          "description": "اختبار خفي: فاتورة 150 وخدمة 20% على 3 أشخاص"
+        }
+      ],
+      "hints": [
+        "قيمة البقشيش هي bill * (tip_percent / 100)، فالإجمالي هو bill * (1 + tip_percent / 100).",
+        "اقسم الإجمالي على people لتخزينه في per_person.",
+        "اطبع باستخدام f-string مع تنسيق رقمين عشريين: {per_person:.2f}."
+      ],
+      "successMsgs": [
+        "كوكو: عاش يا فريق! محدش هيختلف على الحساب بعد الخروجة تاني! 🎉",
+        "الأستاذ سراج: خلصت المستوى التاني بنجاح! جهز نفسك لاختبار الصناديق عشان تفتح المستوى التالت."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: راجع الأقواس في المعادلة الحسابية، واتأكد من تنسيق :.2f.",
+        "كوكو: تأكد إن النتيجة بتطبع Each pays: متبوعة بالرقم برقمين عشريين."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "1.3",
+  "language": "javascript",
+  "level": 1,
+  "order": 3,
+  "title": "القوالب النصية Template Literals",
+  "estMinutes": 5,
+  "concepts": ["template literals", "${}"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "في بايثون كنا بنستخدم f\"Hello {name}\" عشان ندمج متغير جوه نص. هل JS عندها حاجة شبيهة؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "أيوة طبعاً! اسمها Template Literals. بدل علامات التنصيص العادية بنستخدم Backticks (`) ونحط المتغير جوه ${}.",
+      "codeSnippet": "const name = \"Koko\";\nconsole.log(`Welcome, ${name}!`);"
+    },
+    {
+      "type": "mcq",
+      "question": "إيه الرمز الصحيح لكتابة Template Literal في JavaScript؟",
+      "options": ["'Hello ${name}'", "\"Hello ${name}\"", "`Hello ${name}`", "f\"Hello {name}\""],
+      "correctIndex": 2,
+      "explanation": "علامة الباك تيك ` (Backtick) هي المطلوبة لتفعيل ${}."
+    },
+    {
+      "type": "code_challenge",
+      "title": "بطاقة الترحيب",
+      "prompt": "المتغير student قيمته \"Omar\" و level قيمته 1. اطبع باستخدام Template Literal الجملة: Student Omar is at level 1",
+      "starterCode": "const student = \"Omar\";\nconst level = 1;\n// اطبع الجملة بـ backticks\n",
+      "solutionCode": "const student = \"Omar\";\nconst level = 1;\nconsole.log(`Student ${student} is at level ${level}`);",
+      "tests": [
+        { "expectedStdout": "Student Omar is at level 1", "description": "دمج المتغيرين في القالب النصي" }
+      ],
+      "hints": [
+        "استخدم علامة ` وليس ' أو \".",
+        "ادمج ${student} و ${level} جوه الجملة.",
+        "console.log(`Student ${student} is at level ${level}`);"
+      ],
+      "successMsgs": [
+        "كوكو: شكل الكود أنضف بكتير من علامات + الكتير!",
+        "الأستاذ سراج: ممتاز! Template Literals بتخلي النصوص في JS متعة."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إنك استخدمت علامة ` مش علامة التنصيص العادية!",
+        "الأستاذ سراج: راجع المسافات والأحرف: Student Omar is at level 1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "3.7",
+  "level": 3,
+  "order": 7,
+  "title": "مشروع مصغر: لعبة تلميحات تخمين الرقم",
+  "estMinutes": 8,
+  "concepts": ["if/elif/else", "int(input())", "comparisons"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "celebrating",
+      "text": "مبروك الوصول لنهاية المستوى التالت! النهاردة هنبني لعبة تلميحات لتخمين الرقم السري."
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "جاهز جداً! عندك رقم سري ثابت مثلاً secret = 42، واللاعب يدخل تخمينه، وإحنا نساعده بتلميح!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "thinking",
+      "text": "بالظبط! لو التخمين أصغر من السر نقوله Too low، لو أكبر نقوله Too high، ولو قدّه بالظبط نحتفل ونطبع Correct!"
+    },
+    {
+      "type": "predict_output",
+      "code": "secret = 10\nguess = 15\nif guess < secret:\n    print(\"Low\")\nelif guess > secret:\n    print(\"High\")\nelse:\n    print(\"Win\")",
+      "expected": "High",
+      "explanation": "15 أكبر من 10 فبايثون هتدخل فرع elif وتطبع High."
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "كمل اللعبة في المحرر بالرقم السري 42 عشان نختم المستوى التالت ونفتح اختباره 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "لعبة تخمين الرقم السري",
+      "prompt": "الرقم السري هو secret = 42. اقرأ تخمين اللاعب guess = int(input()). لو guess == secret اطبع Correct!، ولو guess < secret اطبع Too low، وإلا اطبع Too high.",
+      "starterCode": "secret = 42\nguess = int(input())\n# اكتب منطق التلميحات هنا\n",
+      "solutionCode": "secret = 42\nguess = int(input())\nif guess == secret:\n    print(\"Correct!\")\nelif guess < secret:\n    print(\"Too low\")\nelse:\n    print(\"Too high\")",
+      "tests": [
+        {
+          "stdin": "42\n",
+          "expectedStdout": "Correct!",
+          "description": "التخمين الصحيح 42"
+        },
+        {
+          "stdin": "25\n",
+          "expectedStdout": "Too low",
+          "description": "اختبار خفي: تخمين أقل"
+        },
+        {
+          "stdin": "90\n",
+          "expectedStdout": "Too high",
+          "description": "اختبار خفي: تخمين أعلى"
+        }
+      ],
+      "hints": [
+        "ابدأ بـ if guess == secret: print(\"Correct!\").",
+        "ضيف elif guess < secret: print(\"Too low\").",
+        "وفي else: print(\"Too high\")."
+      ],
+      "successMsgs": [
+        "كوكو: يلااا بينا! أول لعبة منطقية كاملة شغالة 100%! 🎮",
+        "الأستاذ سراج: أداء رائع في المستويات التلاتة الأولى! دلوقتي انت جاهز تماماً لاختبار المستوى التالت!"
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: راجع علامة التعجب في Correct! وحروف Too low و Too high.",
+        "كوكو: اتأكد إن المقارنة الأولى بتستخدم == مش =."
+      ]
+    }
+  ]
+}

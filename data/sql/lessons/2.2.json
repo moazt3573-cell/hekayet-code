@@ -1,0 +1,62 @@
+{
+  "id": "2.2",
+  "language": "sql",
+  "level": 2,
+  "order": 2,
+  "title": "دوال التجميع COUNT و AVG",
+  "estMinutes": 6,
+  "concepts": ["COUNT", "AVG", "SUM", "MIN", "MAX"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "لو عايز أعرف إجمالي عدد المشاريع ومتوسط التمويل في الجدول من غير ما أحسبهم بآلة حاسبة، SQL تقدر تحسبهم؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "طبعاً! SQL فيها دوال تجميع قوية جداً: COUNT(*) بتعد الصفوف، SUM() بتجمع، AVG() بتحسب المتوسط، و MIN()/MAX() لأصغر وأكبر قيمة. ونقدر نسمي الناتج باسم شيك بكلمة AS.",
+      "codeSnippet": "SELECT COUNT(*) AS total_projects, AVG(budget) AS avg_budget\nFROM projects;"
+    },
+    {
+      "type": "mcq",
+      "question": "أي دالة نستخدمها لحساب مجموع قيم عمود رقمي في SQL؟",
+      "options": ["TOTAL()", "ADD()", "SUM()", "COUNT()"],
+      "correctIndex": 2,
+      "explanation": "SUM() تجمع القيم الرقمية، بينما COUNT() تعد عدد الصفوف."
+    },
+    {
+      "type": "code_challenge",
+      "title": "إحصائية سريعة",
+      "prompt": "احسب عدد الطلبات في جدول orders باسم total_orders ومجموع عمود amount باسم total_revenue.",
+      "starterCode": "SELECT COUNT(*) AS total_orders\nFROM orders;\n",
+      "solutionCode": "SELECT COUNT(*) AS total_orders, SUM(amount) AS total_revenue FROM orders;",
+      "setupSql": "CREATE TABLE orders (id INTEGER PRIMARY KEY, student TEXT, amount INTEGER); INSERT INTO orders VALUES (1, 'Omar', 150), (2, 'Hana', 250), (3, 'Ali', 100);",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["total_orders", "total_revenue"],
+            "expectedRows": [[3, 500]],
+            "orderSensitive": false,
+            "description": "إجمالي 3 طلبات ومجموع 500"
+          }
+        }
+      ],
+      "hints": [
+        "أضف فاصلة ثم SUM(amount) AS total_revenue بعد COUNT(*) AS total_orders.",
+        "تأكد من أسماء الأعمدة المستعارة: total_orders و total_revenue.",
+        "SELECT COUNT(*) AS total_orders, SUM(amount) AS total_revenue FROM orders;"
+      ],
+      "successMsgs": [
+        "كوكو: 3 طلبات ومجموعهم 500 في سطر واحد!",
+        "الأستاذ سراج: دوال التجميع هي عصب تقارير الأعمال والبيانات."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد من كتابة SUM(amount) AS total_revenue مع COUNT(*) AS total_orders.",
+        "الأستاذ سراج: راجع أسماء الأعمدة المطلوبة بعد AS."
+      ]
+    }
+  ]
+}

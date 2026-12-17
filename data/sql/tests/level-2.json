@@ -1,0 +1,53 @@
+{
+  "level": 2,
+  "title": "اختبار المستوى الثاني — الترتيب والتجميع",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "sql_t2_1",
+      "type": "mcq",
+      "question": "أي عبارة تُرجع أول 5 صفوف فقط من الاستعلام؟",
+      "options": ["TOP 5", "LIMIT 5", "HEAD 5", "MAX 5"],
+      "correctIndex": 1,
+      "explanation": "LIMIT 5 تقص النتيجة لأول 5 صفوف."
+    },
+    {
+      "id": "sql_t2_2",
+      "type": "mcq",
+      "question": "أي عبارة تُستخدم لتصفية المجموعات الناتجة عن GROUP BY؟",
+      "options": ["WHERE", "FILTER", "HAVING", "SORT"],
+      "correctIndex": 2,
+      "explanation": "HAVING تُستخدم لتطبيق شروط على المجموعات بعد GROUP BY."
+    },
+    {
+      "id": "sql_t2_3",
+      "type": "mcq",
+      "question": "أي دالة تحسب المتوسط الحسابي لعمود رقمي؟",
+      "options": ["MEAN()", "AVG()", "MEDIAN()", "SUM()"],
+      "correctIndex": 1,
+      "explanation": "دالة AVG() تحسب المتوسط الحسابي."
+    },
+    {
+      "id": "sql_t2_4",
+      "type": "code_challenge",
+      "prompt": "من جدول sales(id, category, amount)، اعرض category ومجموع المبيعات SUM(amount) باسم total_sales لكل فئة مجموعها أكبر من 300 مرتباً تنازلياً حسب total_sales.",
+      "starterCode": "SELECT category, SUM(amount) AS total_sales\nFROM sales\n",
+      "solutionCode": "SELECT category, SUM(amount) AS total_sales FROM sales GROUP BY category HAVING SUM(amount) > 300 ORDER BY total_sales DESC;",
+      "setupSql": "CREATE TABLE sales (id INTEGER PRIMARY KEY, category TEXT, amount INTEGER); INSERT INTO sales VALUES (1, 'Books', 200), (2, 'Books', 180), (3, 'Labs', 120), (4, 'Devices', 500);",
+      "tests": [
+        {
+          "sqlAssertion": {
+            "expectedColumns": ["category", "total_sales"],
+            "expectedRows": [
+              ["Devices", 500],
+              ["Books", 380]
+            ],
+            "orderSensitive": true,
+            "description": "مجموع المبيعات أكبر من 300 مرتب تنازلياً"
+          }
+        }
+      ],
+      "explanation": "استخدم GROUP BY category HAVING SUM(amount) > 300 ORDER BY total_sales DESC."
+    }
+  ]
+}

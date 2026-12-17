@@ -1,0 +1,60 @@
+{
+  "id": "1.2",
+  "language": "htmlcss",
+  "level": 1,
+  "order": 2,
+  "title": "القوائم والروابط الذكية",
+  "estMinutes": 6,
+  "concepts": ["ul", "li", "a"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "عندي 3 مسارات في الجامعة عايز أعرضهم كقائمة نقطية وكمان أضيف رابط لموقعنا. أكتبهم إزاي في HTML؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "للقائمة غير المرتبة بنستخدم <ul> وجواها كل عنصر <li>. والرابط بنعمله بوسم <a> مع خاصية href اللي بتحدد العنوان.",
+      "codeSnippet": "<ul>\n  <li>Python</li>\n  <li>SQL</li>\n</ul>\n<a href=\"https://example.com\">More</a>"
+    },
+    {
+      "type": "mcq",
+      "question": "ما اسم الخاصية (Attribute) التي تحدد الوجهة داخل وسم <a>؟",
+      "options": ["src", "link", "href", "to"],
+      "correctIndex": 2,
+      "explanation": "الخاصية href (Hypertext Reference) تحدد عنوان الرابط."
+    },
+    {
+      "type": "code_challenge",
+      "title": "قائمة روابط متصلة",
+      "prompt": "أنشئ قائمة <ul> تحتوي على 3 عناصر <li> بالضبط، وأضف رابط <a href=\"https://hekayet.dev\"> داخل الصفحة يظهر نصه Join.",
+      "starterCode": "<ul>\n  <li>Python</li>\n</ul>\n",
+      "solutionCode": "<ul>\n  <li>Python</li>\n  <li>JavaScript</li>\n  <li>SQL</li>\n</ul>\n<a href=\"https://hekayet.dev\">Join</a>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": "ul", "exists": true, "description": "وجود قائمة <ul>" },
+            { "selector": "ul li", "count": 3, "description": "وجود 3 عناصر <li> داخل القائمة" },
+            { "selector": "a[href]", "exists": true, "textIncludes": "Join", "description": "وجود رابط يحتوي على Join وله href" }
+          ]
+        }
+      ],
+      "hints": [
+        "زود عنصرين <li> تانيين جوه <ul> عشان يبقوا 3 عناصر.",
+        "أضف وسم <a href=\"https://hekayet.dev\">Join</a> تحت القائمة.",
+        "تأكد إن عدد <li> جوه <ul> هو 3 بالضبط."
+      ],
+      "successMsgs": [
+        "كوكو: الله! القائمة اترتبت بنقط شيك والرابط ظهر أزرق تحته خط!",
+        "الأستاذ سراج: بالظبط كده، القوائم والروابط هما أساس أي قائمة تنقل على الويب."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إن عدد عناصر <li> جوه <ul> 3 بالضبط، وإن الرابط <a> فيه href ونص Join.",
+        "الأستاذ سراج: راجع وسم <a href=\"...\">Join</a>."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "2.3",
+  "language": "javascript",
+  "level": 2,
+  "order": 3,
+  "title": "الدوال السهمية Arrow Functions",
+  "estMinutes": 6,
+  "concepts": ["function", "arrow functions", "return"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "في JavaScript بنكتب الدوال إما بكلمة function أو بالأسلوب العصري المختصر Arrow Functions =>.",
+      "codeSnippet": "const square = (n) => n * n;\nconsole.log(square(4)); // 16"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "happy",
+      "text": "يااه دي سطر واحد بس! ومحتاجش أكتب return لو من غير أقواس {}؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "صح 100%! لو في سطر واحد من غير {} بتعمل Implicit Return تلقائي، ولو فتحت {} لازم تكتب return بنفسك."
+    },
+    {
+      "type": "code_challenge",
+      "title": "دالة حساب السعر بعد الخصم",
+      "prompt": "عرّف Arrow Function اسمها applyDiscount(price, discount) ترجع السعر بعد خصم النسبة (مثلاً السعر 100 والخصم 20 يرجع 80)، ثم اطبع applyDiscount(200, 15).",
+      "starterCode": "// عرّف applyDiscount هنا\n\nconsole.log(applyDiscount(200, 15));\n",
+      "solutionCode": "const applyDiscount = (price, discount) => price - (price * discount) / 100;\nconsole.log(applyDiscount(200, 15));",
+      "tests": [
+        { "expectedStdout": "170", "description": "خصم 15% من 200 يساوي 170" },
+        { "assertion": "typeof applyDiscount === 'function' && applyDiscount(100, 20) === 80", "description": "اختبار مخفي بقيم أخرى" }
+      ],
+      "hints": [
+        "const applyDiscount = (price, discount) => ...",
+        "الخصم يحسب كـ (price * discount) / 100.",
+        "const applyDiscount = (price, discount) => price - (price * discount) / 100;"
+      ],
+      "successMsgs": [
+        "كوكو: 170! واشتغلت كمان على الاختبار المخفي!",
+        "الأستاذ سراج: أداء رائع، Arrow Functions هترافقك في كل مشاريع الويب."
+      ],
+      "failMsgs": [
+        "كوكو: تأكد إن الدالة اسمها applyDiscount وبتاخد (price, discount).",
+        "الأستاذ سراج: الناتج لـ (200, 15) لازم يكون 170 و لـ (100, 20) يكون 80."
+      ]
+    }
+  ]
+}

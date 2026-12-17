@@ -1,0 +1,47 @@
+{
+  "level": 1,
+  "title": "اختبار المستوى الأول — هيكل HTML5 الدلالي",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "hc_t1_1",
+      "type": "mcq",
+      "question": "أي وسم نستخدمه لكتابة العنوان الرئيسي الأهم في الصفحة؟",
+      "options": ["<p>", "<h1>", "<head>", "<title>"],
+      "correctIndex": 1,
+      "explanation": "الوسم <h1> يحدد العنوان الرئيسي المرئي في الصفحة."
+    },
+    {
+      "id": "hc_t1_2",
+      "type": "mcq",
+      "question": "ما الخاصية المسؤولة عن النص البديل للصور عند عدم تحميلها؟",
+      "options": ["src", "title", "alt", "caption"],
+      "correctIndex": 2,
+      "explanation": "الخاصية alt تصف الصورة لقارئات الشاشة وتظهر لو تعذر تحميل الصورة."
+    },
+    {
+      "id": "hc_t1_3",
+      "type": "mcq",
+      "question": "أي وسم يحتوي على عناصر القائمة النقطية <li>؟",
+      "options": ["<ul>", "<link>", "<section>", "<header>"],
+      "correctIndex": 0,
+      "explanation": "الوسم <ul> (Unordered List) يجمع عناصر <li> في قائمة نقطية."
+    },
+    {
+      "id": "hc_t1_4",
+      "type": "code_challenge",
+      "prompt": "أنشئ <main> بداخله <h1> يحتوي النص Portfolio وقائمة <ul> فيها عنصران <li>.",
+      "starterCode": "<main>\n</main>\n",
+      "solutionCode": "<main>\n  <h1>My Portfolio</h1>\n  <ul>\n    <li>Python</li>\n    <li>SQL</li>\n  </ul>\n</main>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": "main h1", "exists": true, "textIncludes": "Portfolio", "description": "<h1> داخل <main> يحتوي Portfolio" },
+            { "selector": "main ul li", "count": 2, "description": "عنصران <li> داخل <ul>" }
+          ]
+        }
+      ],
+      "explanation": "ضع <h1>My Portfolio</h1> و <ul> بداخله عنصرين <li> داخل <main>."
+    }
+  ]
+}

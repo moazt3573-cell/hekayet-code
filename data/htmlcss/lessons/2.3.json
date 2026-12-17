@@ -1,0 +1,58 @@
+{
+  "id": "2.3",
+  "language": "htmlcss",
+  "level": 2,
+  "order": 3,
+  "title": "المحددات المتقدمة و Specificity",
+  "estMinutes": 6,
+  "concepts": ["id", "class", "specificity"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يا أستاذ! كتبت قاعدتين لنفس الزر: مرة باستهداف button ومرة بـ .primary، أيهما بيتنفذ؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "CSS بتحسمها بقواعد الأولوية (Specificity)! الترتيب من الأضعف للأقوى: الوسم (element) ثم الكلاس (.class) ثم المعرّف الفريد (#id).",
+      "codeSnippet": "p { color: gray; }       /* أضعف */\n.note { color: cyan; }   /* أقوى */\n#hero { color: gold; }   /* الأقوى */"
+    },
+    {
+      "type": "mcq",
+      "question": "أي محدد يمتلك أعلى أولوية (Specificity) لو استهدفوا نفس العنصر؟",
+      "options": ["div", ".alert", "#main-title", "*"],
+      "correctIndex": 2,
+      "explanation": "المعرّف (#id) يمتلك أولوية أعلى من الكلاس (.class) واسم الوسم."
+    },
+    {
+      "type": "code_challenge",
+      "title": "تخصيص تنسيق عنصر محدد",
+      "prompt": "في الكود التالي العنصر له id=\"featured\" و class=\"tag\". أضف قاعدة #featured تجعل لون النص color: #22d3ee لتتفوق على .tag.",
+      "starterCode": "<style>\n  .tag {\n    color: #94a3b8;\n  }\n  /* أضف قاعدة #featured هنا */\n</style>\n<span id=\"featured\" class=\"tag\">Top Student</span>\n",
+      "solutionCode": "<style>\n  .tag {\n    color: #94a3b8;\n  }\n  #featured {\n    color: #22d3ee;\n  }\n</style>\n<span id=\"featured\" class=\"tag\">Top Student</span>",
+      "tests": [
+        {
+          "domAssertions": [
+            { "selector": "#featured", "exists": true, "styleProp": "color", "styleEquals": "#22d3ee", "description": "لون النص للعنصر #featured يساوي #22d3ee" }
+          ]
+        }
+      ],
+      "hints": [
+        "المعرّف يبدأ بعلامة # ثم اسم id.",
+        "اكتب #featured { color: #22d3ee; }",
+        "تأكد إن #featured داخل وسم <style>."
+      ],
+      "successMsgs": [
+        "كوكو: فعلاً #featured غلب .tag وبقى لونه سماوي منوّر!",
+        "الأستاذ سراج: كده انتهى المستوى الثاني بنجاح! جاهز لاختبار CSS؟"
+      ],
+      "failMsgs": [
+        "كوكو: اللون لسه رمادي، تأكد إنك كتبت #featured { color: #22d3ee; }.",
+        "الأستاذ سراج: افتكر علامة # قبل featured."
+      ]
+    }
+  ]
+}

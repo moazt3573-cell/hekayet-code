@@ -1,0 +1,89 @@
+{
+  "id": "3.1",
+  "level": 3,
+  "order": 1,
+  "title": "العمليات الحسابية الكاملة",
+  "estMinutes": 6,
+  "concepts": ["+", "-", "*", "/", "//", "%", "**"],
+  "steps": [
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "confused",
+      "text": "يا أستاذ سراج! قسمنا 10 كوبايات شاي على 3 طلاب بـ 10 / 3، طلعلي 3.3333333! إحنا مش هنكسر الكوبايات!"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "ههه عندك حق! في بايثون عندنا علامتين للقسمة: العادية / اللي بتطلع كسور (float)، والقسمة الصحيحة // اللي بتطلع الرقم الصحيح بس!"
+    },
+    {
+      "type": "msg",
+      "who": "student",
+      "mood": "thinking",
+      "text": "طب والباقي من القسمة؟ يعني 10 على 3 فيها 3 لكل واحد وهيتفضل كوباية واحدة... نجيب الباقي ده إزاي؟"
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "proud",
+      "text": "بعلامة باقي القسمة % (Modulo)! مثلاً 10 % 3 تساوي 1. وكمان عندنا الأس ** يعني 2 ** 3 تساوي 8."
+    },
+    {
+      "type": "predict_output",
+      "code": "print(17 // 5)\nprint(17 % 5)\nprint(2 ** 4)",
+      "expected": "3\n2\n16",
+      "explanation": "17 فيها تلات خمسات (// -> 3)، والباقي 2 (% -> 2)، و 2 أس 4 تساوي 16."
+    },
+    {
+      "type": "koko_repeats_mistake",
+      "concept": "ZeroDivisionError",
+      "sirajIntro": "ده نفس الغلط اللي وقعت فيه قبل كده — كوكو كان هيقسم على 0 أو يتلخبط بين / و // من غير ما يتأكد!",
+      "fallbackStep": {
+        "type": "msg",
+        "who": "student",
+        "mood": "thinking",
+        "text": "لحظة يا أستاذ سراج! لو المقام 0 بايثون هيزعل، وكمان // للقسمة الصحيحة مش /!"
+      }
+    },
+    {
+      "type": "msg",
+      "who": "teacher",
+      "mood": "happy",
+      "text": "جرب بقى تحسب لآلة الفكة: لو معاك مبلغ amount بالجنيه، كم ورقة أم 50 جنيه وكم الفكة الباقية؟ 👇"
+    },
+    {
+      "type": "code_challenge",
+      "title": "حاسبة الفكة (Change Maker)",
+      "prompt": "اقرأ المبلغ amount كـ int من input(). احسب عدد أوراق الـ 50 جنيه (fifties = amount // 50) والباقي (remainder = amount % 50) واطبعهم باستخدام f-string بالشكل: 50s: <fifties>, Left: <remainder>",
+      "starterCode": "amount = int(input())\n# احسب fifties و remainder واطبع النتيجة\n",
+      "solutionCode": "amount = int(input())\nfifties = amount // 50\nremainder = amount % 50\nprint(f\"50s: {fifties}, Left: {remainder}\")",
+      "tests": [
+        {
+          "stdin": "135\n",
+          "expectedStdout": "50s: 2, Left: 35",
+          "description": "اختبار مبلغ 135 جنيه"
+        },
+        {
+          "stdin": "240\n",
+          "expectedStdout": "50s: 4, Left: 40",
+          "description": "اختبار خفي: مبلغ 240 جنيه"
+        }
+      ],
+      "hints": [
+        "استخدم القسمة الصحيحة amount // 50 عشان تعرف كام ورقة أم 50.",
+        "استخدم باقي القسمة amount % 50 عشان تعرف الباقي.",
+        "اطبع بـ f-string (زي اللي اتعلمناها في المستوى التاني): f\"50s: {fifties}, Left: {remainder}\"."
+      ],
+      "successMsgs": [
+        "كوكو: الله! بقيت مكنة فكة أوتوماتيك! الـ // و % دول سحر بجد!",
+        "الأستاذ سراج: ممتاز، والـ % بالذات هينفعنا جداً قدام في معرفة الأرقام الزوجية والفردية."
+      ],
+      "failMsgs": [
+        "الأستاذ سراج: اتأكد إنك استخدمت // مش /، لأن / هتطلعلك .0 عشري.",
+        "كوكو: راجع الفاصلة والمسافة في 50s: {fifties}, Left: {remainder}."
+      ]
+    }
+  ]
+}

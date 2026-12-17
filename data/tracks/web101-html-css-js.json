@@ -1,0 +1,34 @@
+{
+  "id": "web101-html-css-js",
+  "title": "تطوير الويب (HTML/CSS/JS) - 14 أسبوع",
+  "titleEn": "Web Development (HTML/CSS/JS) - 14 Weeks",
+  "courseName": "تطوير تطبيقات الويب التفاعلية",
+  "courseNameEn": "WEB101 — Modern Web Engineering",
+  "language": "javascript",
+  "description": "مسار 14 أسبوع يجمع بين بناء الواجهات بـ HTML & CSS وإضافة التفاعل والمنطق البرمجي بـ JavaScript.",
+  "descriptionEn": "14-week frontend web development syllabus combining semantic HTML, CSS layout, and modern JavaScript logic.",
+  "weeks": [
+    { "week": 1, "title": "بنية صفحات الويب HTML الدلالية", "titleEn": "Semantic HTML5 Foundations", "topics": ["tags", "headings", "links"], "lessonIds": ["1.1"], "arenaTaskIds": [], "lectureNotes": "مقدمة هيكل الصفحة والوسوم الدلالية." },
+    { "week": 2, "title": "القوائم والنماذج وإمكانية الوصول", "titleEn": "Forms & Accessible Markup", "topics": ["forms", "labels", "inputs"], "lessonIds": ["1.2"], "arenaTaskIds": [], "lectureNotes": "تصميم نموذج تسجيل طالب سليم دلالياً." },
+    { "week": 3, "title": "أساسيات التنسيق والألوان CSS", "titleEn": "CSS Selectors & Box Model", "topics": ["selectors", "padding", "margin"], "lessonIds": ["1.3"], "arenaTaskIds": [], "lectureNotes": "فهم Box Model وتنسيق البطاقات." },
+    { "week": 4, "title": "التخطيط المرن Flexbox و Grid", "titleEn": "Flexbox & Responsive Grids", "topics": ["flexbox", "grid", "responsive"], "lessonIds": ["2.1", "2.2"], "arenaTaskIds": [], "lectureNotes": "توزيع العناصر على الموبايل وسطح المكتب." },
+    { "week": 5, "title": "صفحة ملف شخصي جامعي متكاملة", "titleEn": "Responsive Profile Mini-Project", "topics": ["HTML+CSS integration"], "lessonIds": ["2.3"], "arenaTaskIds": [], "lectureNotes": "تطبيق عملي لبناء صفحة بورتفوليو جامعية." },
+    { "week": 6, "title": "مدخل إلى JavaScript والمتغيرات", "titleEn": "JavaScript Variables & Types", "topics": ["let", "const", "strings", "numbers"], "lessonIds": ["1.1", "1.2"], "arenaTaskIds": ["js_ar_01", "js_ar_02"], "lectureNotes": "كتابة أول سكريبت تفاعلي وتجنب var." },
+    { "week": 7, "title": "العمليات والشروط في JS", "titleEn": "Operators & Conditionals in JS", "topics": ["===", "if/else", "logic"], "lessonIds": ["1.3"], "arenaTaskIds": ["js_ar_03"], "quizId": "1", "lectureNotes": "امتحان منتصف الفصل على أساسيات JS والـ DOM." },
+    { "week": 8, "title": "الدوال والنطاق (Functions & Scope)", "titleEn": "Functions & Arrow Syntax", "topics": ["functions", "arrow functions", "scope"], "lessonIds": ["2.1"], "arenaTaskIds": ["js_ar_04", "js_ar_05"], "lectureNotes": "كتابة دوال نقية وتفادي تلوث النطاق العام." },
+    { "week": 9, "title": "المصفوفات وتكرار العناصر", "titleEn": "Arrays & Iteration Methods", "topics": ["arrays", "map", "filter"], "lessonIds": ["2.2"], "arenaTaskIds": ["js_ar_06"], "lectureNotes": "معالجة قوائم درجات الطلاب والفلترة." },
+    { "week": 10, "title": "الكائنات وبيانات JSON", "titleEn": "Objects & JSON Modeling", "topics": ["objects", "JSON", "destructuring"], "lessonIds": ["2.3"], "arenaTaskIds": ["js_ar_07"], "lectureNotes": "تمثيل استجابة API في شكل كائنات." },
+    { "week": 11, "title": "تحليل البيانات والتحقق من الحالات", "titleEn": "Data Validation & Edge Cases", "topics": ["guard clauses", "typeof"], "lessonIds": ["2.2", "2.3"], "arenaTaskIds": ["js_ar_08"], "quizId": "2", "lectureNotes": "حماية الواجهة من البيانات الناقصة أو غير المتوقعة." },
+    { "week": 12, "title": "بناء مكونات تفاعلية بدون مكتبات", "titleEn": "Interactive UI Logic", "topics": ["state", "validation", "DOM logic"], "lessonIds": ["2.1", "2.3"], "arenaTaskIds": ["js_ar_09"], "lectureNotes": "ربط منطق JS بنموذج إدخال ومعاينة حية." },
+    { "week": 13, "title": "مراجعة أخطاء الويب الشائعة", "titleEn": "Debugging Reference & Logic Bugs", "topics": ["UndefinedReference", "debugging"], "lessonIds": ["2.3"], "arenaTaskIds": ["js_ar_10"], "lectureNotes": "تتبع أخطاء ReferenceError و TypeError بسرعة." },
+    { "week": 14, "title": "مشروع الويب النهائي", "titleEn": "Web Capstone & Practical Assessment", "topics": ["full stack frontend review"], "lessonIds": ["1.3", "2.3"], "arenaTaskIds": ["js_ar_09", "js_ar_10"], "lectureNotes": "تقييم ختامي على بناء واجهة متجاوبة ومنطق نظيف." }
+  ],
+  "finalExam": {
+    "title": "الامتحان النهائي لمقرر تطوير الويب",
+    "titleEn": "WEB101 Final Practical Exam",
+    "durationMin": 50,
+    "passPercent": 70,
+    "questionCount": 6,
+    "lessonRefs": ["1.3", "2.1", "2.3"]
+  }
+}

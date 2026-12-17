@@ -1,0 +1,342 @@
+[
+  {
+    "id": "sql_ar_01",
+    "language": "sql",
+    "title": "تقرير طلاب المنحة المتفوقين",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "real_world",
+    "tags": ["SELECT", "WHERE", "ORDER BY"],
+    "scenario": "تذكرة #301: لجنة المنح محتاجة أسماء ومعدلات طلاب قسم 'AI' اللي معدلهم gpa >= 3.6 مرتبين تنازلياً حسب المعدل.",
+    "sirajIntro": "أول تذكرة SQL عملية! اختار الأعمدة المطلوبة فقط وركز على شرط القسم والمعدل والترتيب.",
+    "kokoComment": "يعني SELECT name, gpa FROM students WHERE dept = 'AI' AND gpa >= 3.6 ORDER BY gpa DESC;",
+    "examples": [{ "input": "students(id, name, dept, gpa)", "output": "name | gpa (مرتب تنازلياً)" }],
+    "constraints": ["رتّب النتائج تنازلياً حسب gpa"],
+    "starterCode": "-- اكتب الاستعلام هنا\nSELECT name, gpa FROM students;\n",
+    "solutionCode": "SELECT name, gpa FROM students WHERE dept = 'AI' AND gpa >= 3.6 ORDER BY gpa DESC;",
+    "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, gpa REAL); INSERT INTO students VALUES (1, 'Nour', 'AI', 3.9), (2, 'Tarek', 'ICT', 3.8), (3, 'Hana', 'AI', 3.6), (4, 'Ziad', 'AI', 3.2);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["name", "gpa"],
+          "expectedRows": [["Nour", 3.9], ["Hana", 3.6]],
+          "orderSensitive": true,
+          "description": "طلاب AI بمعدل >= 3.6 مرتبين تنازلياً"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "أضف WHERE dept = 'AI' AND gpa >= 3.6.",
+      "رتّب النتائج بـ ORDER BY gpa DESC.",
+      "SELECT name, gpa FROM students WHERE dept = 'AI' AND gpa >= 3.6 ORDER BY gpa DESC;"
+    ],
+    "explanation": "تحديد الأعمدة المطلوبة مع التصفية الدقيقة والترتيب يقلل حجم البيانات المنقولة من قاعدة البيانات."
+  },
+  {
+    "id": "sql_ar_02",
+    "language": "sql",
+    "title": "إصلاح خطأ مقارنة NULL في جدول المستخدمين",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "bug_hunt",
+    "tags": ["IS NULL", "WHERE"],
+    "scenario": "الاستعلام الحالي `SELECT email FROM users WHERE deleted_at = NULL;` لا يرجع أي مستخدم نشط! أصلحه ليرجع عمود email للمستخدمين غير المحذوفين (deleted_at IS NULL).",
+    "sirajIntro": "تذكرة #302: مقارنة NULL بـ = تعطي Unknown دائماً في SQL! استبدلها بـ IS NULL.",
+    "kokoComment": "أصلحتها! في SQL لازم أقول WHERE deleted_at IS NULL!",
+    "examples": [{ "input": "users(id, email, deleted_at)", "output": "email المستخدمين النشطين" }],
+    "constraints": ["أظهر عمود email فقط"],
+    "starterCode": "SELECT email FROM users WHERE deleted_at = NULL;\n",
+    "solutionCode": "SELECT email FROM users WHERE deleted_at IS NULL;",
+    "setupSql": "CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT, deleted_at TEXT); INSERT INTO users VALUES (1, 'omar@tech.edu', NULL), (2, 'old@tech.edu', '2026-01-01'), (3, 'salma@tech.edu', NULL);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["email"],
+          "expectedRows": [["omar@tech.edu"], ["salma@tech.edu"]],
+          "orderSensitive": false,
+          "description": "المستخدمون النشطون حيث deleted_at IS NULL"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "لا تستخدم علامة = مع NULL.",
+      "استبدل = NULL بـ IS NULL.",
+      "SELECT email FROM users WHERE deleted_at IS NULL;"
+    ],
+    "explanation": "في منطق SQL ثلاثي القيم، أي مقارنة حسابية مع NULL تعطي UNKNOWN، ولذلك خُصص عامل IS NULL."
+  },
+  {
+    "id": "sql_ar_03",
+    "language": "sql",
+    "title": "البحث المرن بالأنماط و IN",
+    "difficulty": "easy",
+    "minLevel": 1,
+    "category": "data_wrangling",
+    "tags": ["LIKE", "IN"],
+    "scenario": "استخرج عمود title من جدول tickets للتذاكر التي حالتها status في ('open', 'urgent') ويبدأ عنوانها بكلمة 'API'.",
+    "sirajIntro": "تذكرة #303: ادمج IN مع LIKE 'API%' في شرط WHERE.",
+    "kokoComment": "خلّي بالك إن LIKE 'API%' معناها يبدأ بـ API!",
+    "examples": [{ "input": "tickets(id, title, status)", "output": "عناوين التذاكر المطابقة" }],
+    "constraints": ["أظهر عمود title فقط"],
+    "starterCode": "SELECT title FROM tickets;\n",
+    "solutionCode": "SELECT title FROM tickets WHERE status IN ('open', 'urgent') AND title LIKE 'API%';",
+    "setupSql": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, status TEXT); INSERT INTO tickets VALUES (1, 'API timeout', 'open'), (2, 'UI typo', 'open'), (3, 'API auth bug', 'urgent'), (4, 'API old fix', 'closed');",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["title"],
+          "expectedRows": [["API timeout"], ["API auth bug"]],
+          "orderSensitive": false,
+          "description": "تذاكر API المفتوحة أو العاجلة"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "استعمل status IN ('open', 'urgent').",
+      "أضف AND title LIKE 'API%'.",
+      "SELECT title FROM tickets WHERE status IN ('open', 'urgent') AND title LIKE 'API%';"
+    ],
+    "explanation": "استخدام IN يجعل تصفية القوائم أكثر وضوحاً من تكرار OR، و LIKE 'prefix%' يستطيع الاستفادة من الفهارس."
+  },
+  {
+    "id": "sql_ar_04",
+    "language": "sql",
+    "title": "أعلى 3 مشاريع تخرج في التقييم",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "real_world",
+    "tags": ["ORDER BY", "LIMIT"],
+    "scenario": "اعرض team_name و score لأعلى 3 فرق في جدول projects مرتبة تنازلياً حسب score.",
+    "sirajIntro": "تذكرة #304: ORDER BY مع LIMIT أسرع طريقة لاستخراج لوحة الصدارة من قاعدة البيانات!",
+    "kokoComment": "ORDER BY score DESC LIMIT 3!",
+    "examples": [{ "input": "projects(id, team_name, score)", "output": "أعلى 3 فرق" }],
+    "constraints": ["3 صفوف فقط بالترتيب التنازلي"],
+    "starterCode": "SELECT team_name, score FROM projects;\n",
+    "solutionCode": "SELECT team_name, score FROM projects ORDER BY score DESC LIMIT 3;",
+    "setupSql": "CREATE TABLE projects (id INTEGER PRIMARY KEY, team_name TEXT, score INTEGER); INSERT INTO projects VALUES (1, 'Alpha', 88), (2, 'Neural', 97), (3, 'Solar', 93), (4, 'Robo', 95), (5, 'WebX', 80);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["team_name", "score"],
+          "expectedRows": [["Neural", 97], ["Robo", 95], ["Solar", 93]],
+          "orderSensitive": true,
+          "description": "أعلى 3 فرق بالترتيب"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "رتّب تنازلياً بـ ORDER BY score DESC.",
+      "حدّد العدد بـ LIMIT 3.",
+      "SELECT team_name, score FROM projects ORDER BY score DESC LIMIT 3;"
+    ],
+    "explanation": "استخدام ORDER BY متبوعاً بـ LIMIT يستخرج أفضل N صفوف دون نقل بقية الجدول."
+  },
+  {
+    "id": "sql_ar_05",
+    "language": "sql",
+    "title": "تقرير ميزانية الأقسام (GROUP BY + HAVING)",
+    "difficulty": "medium",
+    "minLevel": 2,
+    "category": "data_wrangling",
+    "tags": ["GROUP BY", "HAVING", "SUM"],
+    "scenario": "من جدول expenses(id, dept, cost)، اعرض dept وإجمالي التكلفة SUM(cost) باسم total_cost للأقسام التي تجاوز إجمالي مصروفاتها 500، مرتبة تنازلياً حسب total_cost.",
+    "sirajIntro": "تذكرة #305: اجمع التكاليف لكل قسم بـ GROUP BY ثم صفِّ المجموع بـ HAVING.",
+    "kokoComment": "لازم أستخدم HAVING SUM(cost) > 500 مش WHERE!",
+    "examples": [{ "input": "expenses(id, dept, cost)", "output": "dept | total_cost" }],
+    "constraints": ["HAVING SUM(cost) > 500"],
+    "starterCode": "SELECT dept, SUM(cost) AS total_cost\nFROM expenses\n",
+    "solutionCode": "SELECT dept, SUM(cost) AS total_cost FROM expenses GROUP BY dept HAVING SUM(cost) > 500 ORDER BY total_cost DESC;",
+    "setupSql": "CREATE TABLE expenses (id INTEGER PRIMARY KEY, dept TEXT, cost INTEGER); INSERT INTO expenses VALUES (1, 'Labs', 400), (2, 'Labs', 300), (3, 'Events', 200), (4, 'Cloud', 900);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["dept", "total_cost"],
+          "expectedRows": [["Cloud", 900], ["Labs", 700]],
+          "orderSensitive": true,
+          "description": "الأقسام بمصروفات > 500"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "أضف GROUP BY dept.",
+      "أضف HAVING SUM(cost) > 500.",
+      "اختم بـ ORDER BY total_cost DESC."
+    ],
+    "explanation": "ترتيب تنفيذ SQL: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY."
+  },
+  {
+    "id": "sql_ar_06",
+    "language": "sql",
+    "title": "تحليل متوسط درجات كل مادة",
+    "difficulty": "medium",
+    "minLevel": 2,
+    "category": "edge_cases",
+    "tags": ["ROUND", "AVG", "GROUP BY"],
+    "scenario": "احسب لكل course_id عدد الطلاب COUNT(*) باسم students_cnt ومتوسط الدرجات مقرباً لمنزلة عشرية واحدة ROUND(AVG(grade), 1) باسم avg_grade من جدول grades، مرتباً تصاعدياً حسب course_id.",
+    "sirajIntro": "تذكرة #306: دالة ROUND(AVG(...), 1) بتخلي تقاريرك نظيفة ومقروءة جداً.",
+    "kokoComment": "SELECT course_id, COUNT(*) AS students_cnt, ROUND(AVG(grade), 1) AS avg_grade!",
+    "examples": [{ "input": "grades(id, course_id, grade)", "output": "course_id | students_cnt | avg_grade" }],
+    "constraints": ["مرتب تصاعدياً حسب course_id"],
+    "starterCode": "SELECT course_id, COUNT(*) AS students_cnt, ROUND(AVG(grade), 1) AS avg_grade\nFROM grades\n",
+    "solutionCode": "SELECT course_id, COUNT(*) AS students_cnt, ROUND(AVG(grade), 1) AS avg_grade FROM grades GROUP BY course_id ORDER BY course_id ASC;",
+    "setupSql": "CREATE TABLE grades (id INTEGER PRIMARY KEY, course_id TEXT, grade REAL); INSERT INTO grades VALUES (1, 'CS101', 80), (2, 'CS101', 91), (3, 'DB201', 75), (4, 'DB201', 85);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["course_id", "students_cnt", "avg_grade"],
+          "expectedRows": [["CS101", 2, 85.5], ["DB201", 2, 80]],
+          "orderSensitive": true,
+          "description": "عدد الطلاب ومتوسط كل مادة"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "جمّع البيانات بـ GROUP BY course_id.",
+      "رتّب تصاعدياً بـ ORDER BY course_id ASC.",
+      "تأكد من أسماء الأعمدة المستعارة بدقة."
+    ],
+    "explanation": "تقريب المتوسطات داخل الاستعلام نفسه يوحد دقة العرض عبر جميع التقارير."
+  },
+  {
+    "id": "sql_ar_07",
+    "language": "sql",
+    "title": "حادث إنتاجي: حذف القيم المكررة بـ DISTINCT",
+    "difficulty": "easy",
+    "minLevel": 2,
+    "category": "production_incident",
+    "tags": ["DISTINCT", "COUNT"],
+    "scenario": "لوحة التحكم بتعد الزيارات مش المستخدمين الفريدين! من جدول logins(id, user_id)، احسب عدد المستخدمين الفريدين COUNT(DISTINCT user_id) باسم unique_users.",
+    "sirajIntro": "تذكرة #307: الفرق بين COUNT(*) و COUNT(DISTINCT col) مهم جداً في تحليلات المنتجات!",
+    "kokoComment": "DISTINCT بتمنع عد نفس المستخدم مرتين لو سجل دخول الصبح وبالليل!",
+    "examples": [{ "input": "logins(id, user_id)", "output": "unique_users" }],
+    "constraints": ["اسم العمود الناتج unique_users"],
+    "starterCode": "SELECT COUNT(*) AS unique_users FROM logins;\n",
+    "solutionCode": "SELECT COUNT(DISTINCT user_id) AS unique_users FROM logins;",
+    "setupSql": "CREATE TABLE logins (id INTEGER PRIMARY KEY, user_id INTEGER); INSERT INTO logins VALUES (1, 10), (2, 10), (3, 22), (4, 35), (5, 22);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["unique_users"],
+          "expectedRows": [[3]],
+          "orderSensitive": false,
+          "description": "3 مستخدمين فريدين من 5 عمليات دخول"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "استعمل DISTINCT داخل دالة COUNT().",
+      "SELECT COUNT(DISTINCT user_id) AS unique_users FROM logins;",
+      "لاحظ أن التكرار في user_id 10 و 22 يُحسب مرة واحدة."
+    ],
+    "explanation": "COUNT(DISTINCT col) تحسب عدد القيم الفريدة غير الفارغة داخل العمود."
+  },
+  {
+    "id": "sql_ar_08",
+    "language": "sql",
+    "title": "ربط الجداول بـ INNER JOIN",
+    "difficulty": "medium",
+    "minLevel": 3,
+    "category": "real_world",
+    "tags": ["INNER JOIN", "ON"],
+    "scenario": "اربط جدول students(id, name) مع جدول submissions(id, student_id, xp) لعرض name و xp للطلاب الذين لديهم تسليمات، مرتباً تنازلياً حسب xp.",
+    "sirajIntro": "تذكرة #308: ربط الجداول Relational JOIN هو القوة الحقيقية لقواعد البيانات العلائقية!",
+    "kokoComment": "أربط ON students.id = submissions.student_id!",
+    "examples": [{ "input": "students + submissions", "output": "name | xp" }],
+    "constraints": ["مرتب تنازلياً حسب xp"],
+    "starterCode": "SELECT s.name, sub.xp\nFROM students s\n",
+    "solutionCode": "SELECT s.name, sub.xp FROM students s INNER JOIN submissions sub ON s.id = sub.student_id ORDER BY sub.xp DESC;",
+    "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE submissions (id INTEGER PRIMARY KEY, student_id INTEGER, xp INTEGER); INSERT INTO students VALUES (1, 'Omar'), (2, 'Salma'), (3, 'Ali'); INSERT INTO submissions VALUES (1, 1, 120), (2, 2, 200);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["name", "xp"],
+          "expectedRows": [["Salma", 200], ["Omar", 120]],
+          "orderSensitive": true,
+          "description": "ربط الطلاب بتسليماتهم"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "استعمل INNER JOIN submissions sub ON s.id = sub.student_id.",
+      "رتّب تنازلياً بـ ORDER BY sub.xp DESC.",
+      "Ali ليس لديه تسليمات فلن يظهر مع INNER JOIN."
+    ],
+    "explanation": "INNER JOIN تُرجع فقط الصفوف المتطابقة بين الجدولين بناءً على شرط الربط ON."
+  },
+  {
+    "id": "sql_ar_09",
+    "language": "sql",
+    "title": "كشف الطلاب بدون أي تسليم (LEFT JOIN)",
+    "difficulty": "hard",
+    "minLevel": 3,
+    "category": "bug_hunt",
+    "tags": ["LEFT JOIN", "IS NULL"],
+    "scenario": "المرشد الأكاديمي يحتاج قائمة أسماء الطلاب name من جدول students الذين لم يرفعوا أي مشروع في جدول submissions بعد (مرتبين أبجدياً حسب name).",
+    "sirajIntro": "تذكرة #309: هنا INNER JOIN هتفشل! لازم LEFT JOIN مع فحص IS NULL.",
+    "kokoComment": "لما نعمل LEFT JOIN، اللي مالوش تسليم هيبقى sub.id بتاعه NULL!",
+    "examples": [{ "input": "students LEFT JOIN submissions", "output": "الطلاب المتغيبون" }],
+    "constraints": ["مرتب تصاعدياً حسب name"],
+    "starterCode": "SELECT s.name\nFROM students s\n",
+    "solutionCode": "SELECT s.name FROM students s LEFT JOIN submissions sub ON s.id = sub.student_id WHERE sub.id IS NULL ORDER BY s.name ASC;",
+    "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE submissions (id INTEGER PRIMARY KEY, student_id INTEGER); INSERT INTO students VALUES (1, 'Omar'), (2, 'Ali'), (3, 'Ziad'); INSERT INTO submissions VALUES (1, 1);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["name"],
+          "expectedRows": [["Ali"], ["Ziad"]],
+          "orderSensitive": true,
+          "description": "الطلاب بدون أي تسليم"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "ابدأ بـ LEFT JOIN submissions sub ON s.id = sub.student_id.",
+      "أضف شرط WHERE sub.id IS NULL.",
+      "رتّب بـ ORDER BY s.name ASC."
+    ],
+    "explanation": "نمط Anti-Join عبر LEFT JOIN + WHERE right.id IS NULL هو الطريقة القياسية لاكتشاف السجلات اليتيمة أو غير المشاركة."
+  },
+  {
+    "id": "sql_ar_10",
+    "language": "sql",
+    "title": "الطلاب الأعلى من متوسط الجامعة (Subquery)",
+    "difficulty": "hard",
+    "minLevel": 4,
+    "category": "algorithms",
+    "tags": ["Subquery", "AVG", "ORDER BY"],
+    "scenario": "اجلب name و gpa للطلاب الذين معدلهم gpa أكبر من متوسط معدل جميع الطلاب في جدول students، مرتبين تنازلياً حسب gpa.",
+    "sirajIntro": "تذكرة #310: لا ينفع وضع AVG(gpa) داخل WHERE مباشرة! استعمل Subquery.",
+    "kokoComment": "WHERE gpa > (SELECT AVG(gpa) FROM students)!",
+    "examples": [{ "input": "students(id, name, gpa)", "output": "الأعلى من المتوسط العام" }],
+    "constraints": ["رتّب تنازلياً حسب gpa"],
+    "starterCode": "SELECT name, gpa FROM students;\n",
+    "solutionCode": "SELECT name, gpa FROM students WHERE gpa > (SELECT AVG(gpa) FROM students) ORDER BY gpa DESC;",
+    "setupSql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, gpa REAL); INSERT INTO students VALUES (1, 'Omar', 3.0), (2, 'Salma', 3.9), (3, 'Hana', 3.5), (4, 'Ali', 2.8);",
+    "visibleTests": [
+      {
+        "sqlAssertion": {
+          "expectedColumns": ["name", "gpa"],
+          "expectedRows": [["Salma", 3.9], ["Hana", 3.5]],
+          "orderSensitive": true,
+          "description": "الطلاب فوق المتوسط (3.3)"
+        }
+      }
+    ],
+    "hiddenTests": [],
+    "hints": [
+      "اكتب استعلاماً فرعياً يحسب المتوسط: (SELECT AVG(gpa) FROM students).",
+      "قارنه بـ WHERE gpa > (...).",
+      "رتّب تنازلياً بـ ORDER BY gpa DESC."
+    ],
+    "explanation": "الاستعلام الفرعي العددي (Scalar Subquery) يحسب قيمة مرجعية ديناميكية مثل المتوسط العام لاستخدامها داخل WHERE."
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "level": 2,
+  "title": "اختبار المستوى الثاني: الصناديق والأنواع",
+  "passPercent": 70,
+  "questions": [
+    {
+      "id": "l2-q1",
+      "type": "mcq",
+      "question": "أنهي اسم متغير صحيح حسب قواعد بايثون؟",
+      "options": [
+        "user-age",
+        "2users",
+        "user_age",
+        "user age"
+      ],
+      "correctIndex": 2,
+      "explanation": "user_age يتبع snake_case ولا يبدأ برقم أو يحتوي مسافات."
+    },
+    {
+      "id": "l2-q2",
+      "type": "mcq",
+      "question": "ما نوع القيمة التي ترجعها دالة input() دائماً؟",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "correctIndex": 2,
+      "explanation": "input() ترجع نصاً (str) دائماً مهما كتب المستخدم."
+    },
+    {
+      "id": "l2-q3",
+      "type": "predict_output",
+      "prompt": "توقع ناتج تشغيل الكود التالي:",
+      "code": "x = 4\nx = x + 3\nprint(x)",
+      "expected": "7",
+      "explanation": "x كانت 4، ثم أُعيد تخزين 4 + 3 بداخلها فأصبحت 7."
+    },
+    {
+      "id": "l2-q4",
+      "type": "predict_output",
+      "prompt": "ما الذي سيُطبع على الشاشة؟",
+      "code": "a = \"3\"\nb = \"4\"\nprint(a + b)",
+      "expected": "34",
+      "explanation": "الجمع بين نصين يلصقهم ببعضهم (concatenation)، لذا \"3\" + \"4\" تساوي \"34\"."
+    },
+    {
+      "id": "l2-q5",
+      "type": "predict_output",
+      "prompt": "توقع المخرجات الدقيقة:",
+      "code": "gpa = 3.5\nprint(f\"GPA: {gpa:.2f}\")",
+      "expected": "GPA: 3.50",
+      "explanation": "التنسيق :.2f يعرض رقمين بعد العلامة العشرية."
+    },
+    {
+      "id": "l2-q6",
+      "type": "mcq",
+      "question": "ما نوع المتغير flag في السطر flag = False؟",
+      "options": [
+        "str",
+        "bool",
+        "int"
+      ],
+      "correctIndex": 1,
+      "explanation": "False و True بدون علامات تنصيص نوعهما bool."
+    },
+    {
+      "id": "l2-q7",
+      "type": "code_challenge",
+      "prompt": "اقرأ رقمين صحيحين من المستخدم (سطرين input) واطبع مجموعهما باستخدام f-string بالشكل: Sum = <result>.",
+      "starterCode": "n1 = input()\nn2 = input()\n# أصلح التحويل واطبع المجموع\n",
+      "solutionCode": "n1 = int(input())\nn2 = int(input())\nprint(f\"Sum = {n1 + n2}\")",
+      "tests": [
+        {
+          "stdin": "7\n8\n",
+          "expectedStdout": "Sum = 15",
+          "description": "جمع 7 و 8"
+        },
+        {
+          "stdin": "12\n-2\n",
+          "expectedStdout": "Sum = 10",
+          "description": "اختبار خفي: جمع 12 و -2"
+        }
+      ],
+      "explanation": "نحول المدخلات بـ int() قبل الجمع ثم نطبع بـ f-string."
+    },
+    {
+      "id": "l2-q8",
+      "type": "code_challenge",
+      "prompt": "قم بتبديل قيمتي x و y ثم اطبع x في السطر الأول و y في السطر الثاني.",
+      "starterCode": "x = 100\ny = 200\n# بدّل القيمتين هنا\nprint(x)\nprint(y)\n",
+      "solutionCode": "x = 100\ny = 200\nx, y = y, x\nprint(x)\nprint(y)",
+      "tests": [
+        {
+          "expectedStdout": "200\n100",
+          "description": "التحقق من تبديل x و y"
+        }
+      ],
+      "explanation": "يمكن التبديل بمتغير مؤقت أو بـ x, y = y, x."
+    }
+  ]
+}

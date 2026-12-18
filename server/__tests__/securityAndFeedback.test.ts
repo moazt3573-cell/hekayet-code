@@ -166,24 +166,35 @@ test('Search routes enforce verified Firebase ID token, ignore spoofed X-Forward
   }
 });
 
-test('POST /api/feedback returns comingSoon when unconfigured, enforces auth + 5/min/uid limit, forwards X-N8N-Secret, and never leaks secret', async () => {
+test('POST /api/feedback returns structured JSON errors (auth_failed, missing_env, n8n_failed), logs via console.error without secrets, and enforces 5/min/uid limit', async () => {
   const n8nSecret = 'super_secret_n8n_token_xyz';
-  let webhookConfigured = false;
+  let webhookUrlValue = '';
+  let secretValue = n8nSecret;
+  let n8nStatus = 200;
   let capturedSecretHeader: string | null = null;
   let capturedBody: Record<string, unknown> | null = null;
+
+  const loggedErrors: unknown[][] = [];
+  const origConsoleError = console.error;
+  console.error = (...args: unknown[]) => {
+    loggedErrors.push(args);
+  };
 
   const app = express();
   app.use(express.json());
   app.use(
     createFeedbackRouter({
       tokenVerifier: mockVerifier,
-      webhookUrlProvider: () => (webhookConfigured ? 'https://n8n.example.com/webhook/siraj' : ''),
-      secretProvider: () => (webhookConfigured ? n8nSecret : ''),
+      webhookUrlProvider: () => webhookUrlValue,
+      secretProvider: () => secretValue,
       rateLimiter: new SlidingWindowRateLimiter(5, 60_000),
       fetcher: async (_url, init) => {
         const hdrs = (init?.headers ?? {}) as Record<string, string>;
         capturedSecretHeader = hdrs['X-N8N-Secret'] ?? null;
         capturedBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+        if (n8nStatus !== 200) {
+          return new Response('Upstream error', { status: n8nStatus });
+        }
         return new Response(
           JSON.stringify({
             feedback: 'حاول استخدام حلقة for بدلاً من تكرار print ثلاث مرات.',
@@ -203,16 +214,28 @@ test('POST /api/feedback returns comingSoon when unconfigured, enforces auth + 5
     assert.ok(addr && typeof addr === 'object');
     const base = `http://127.0.0.1:${addr.port}`;
 
-    // Unauthenticated -> 401
+    // Missing/invalid token -> 401 {"error":"auth_failed"}
     const unauth = await fetch(`${base}/api/feedback`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemTitle: 'Hello', language: 'python', code: 'print(1)' }),
     });
     assert.equal(unauth.status, 401);
+    assert.deepEqual(await unauth.json(), { error: 'auth_failed' });
 
-    // Unconfigured N8N env vars -> comingSoon: true
-    const comingSoonRes = await fetch(`${base}/api/feedback`, {
+    const badTokenRes = await fetch(`${base}/api/feedback`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer invalid_jwt_secret_123',
+      },
+      body: JSON.stringify({ problemTitle: 'Hello', language: 'python', code: 'print(1)' }),
+    });
+    assert.equal(badTokenRes.status, 401);
+    assert.deepEqual(await badTokenRes.json(), { error: 'auth_failed' });
+
+    // Missing N8N_WEBHOOK_URL -> {"error":"missing_env","missing":["N8N_WEBHOOK_URL"]}
+    const missingEnvRes = await fetch(`${base}/api/feedback`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -220,16 +243,31 @@ test('POST /api/feedback returns comingSoon when unconfigured, enforces auth + 5
       },
       body: JSON.stringify({ problemTitle: 'Hello', language: 'python', code: 'print(1)' }),
     });
-    assert.equal(comingSoonRes.status, 200);
-    const comingSoonJson = (await comingSoonRes.json()) as {
-      available: boolean;
-      comingSoon: boolean;
-    };
-    assert.equal(comingSoonJson.available, false);
-    assert.equal(comingSoonJson.comingSoon, true);
+    assert.equal(missingEnvRes.status, 500);
+    assert.deepEqual(await missingEnvRes.json(), {
+      error: 'missing_env',
+      missing: ['N8N_WEBHOOK_URL'],
+    });
 
-    // Configured -> forwards secret header & returns advice only
-    webhookConfigured = true;
+    // Configured webhook returning error -> {"error":"n8n_failed","status":503}
+    webhookUrlValue = 'https://n8n.example.com/webhook/siraj';
+    n8nStatus = 503;
+    const n8nErrRes = await fetch(`${base}/api/feedback`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer token_u1',
+      },
+      body: JSON.stringify({ problemTitle: 'Hello', language: 'python', code: 'print(1)' }),
+    });
+    assert.equal(n8nErrRes.status, 502);
+    assert.deepEqual(await n8nErrRes.json(), {
+      error: 'n8n_failed',
+      status: 503,
+    });
+
+    // Configured & healthy -> forwards secret header & returns advice only
+    n8nStatus = 200;
     const okRes = await fetch(`${base}/api/feedback`, {
       method: 'POST',
       headers: {
@@ -256,8 +294,16 @@ test('POST /api/feedback returns comingSoon when unconfigured, enforces auth + 5
       code: 'print(1+2)',
     });
 
-    // Hit 5/min/uid limit (2 calls already made by token_u1 -> 3 more succeed, 6th returns 429)
-    for (let i = 0; i < 3; i++) {
+    // Verify console.error logged structured details without leaking secret or token
+    const serializedLogs = JSON.stringify(loggedErrors);
+    assert.ok(serializedLogs.includes('auth_failed'));
+    assert.ok(serializedLogs.includes('missing_env'));
+    assert.ok(serializedLogs.includes('n8n_failed'));
+    assert.ok(!serializedLogs.includes(n8nSecret));
+    assert.ok(!serializedLogs.includes('invalid_jwt_secret_123'));
+
+    // Hit 5/min/uid limit (3 authenticated calls already made by token_u1 -> 2 more succeed, 6th returns 429)
+    for (let i = 0; i < 2; i++) {
       const r = await fetch(`${base}/api/feedback`, {
         method: 'POST',
         headers: {
@@ -280,6 +326,7 @@ test('POST /api/feedback returns comingSoon when unconfigured, enforces auth + 5
     assert.equal(rateLimited.status, 429);
     assert.ok(rateLimited.headers.get('retry-after'));
   } finally {
+    console.error = origConsoleError;
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });

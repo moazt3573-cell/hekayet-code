@@ -1,6 +1,7 @@
 import express, { type Response, type Router } from 'express';
 import {
-  createFirebaseAuthMiddleware,
+  extractBearerToken,
+  verifyFirebaseIdToken,
   type AuthenticatedRequest,
   type FirebaseTokenVerifier,
 } from './firebaseAuth.js';
@@ -41,6 +42,8 @@ export class FeedbackServiceError extends Error {
   readonly messageAr: string;
   readonly messageEn: string;
   readonly retryAfterSec?: number;
+  readonly missing?: string[];
+  readonly upstreamStatus?: number;
 
   constructor(
     code: string,
@@ -48,6 +51,7 @@ export class FeedbackServiceError extends Error {
     messageEn: string,
     messageAr: string,
     retryAfterSec?: number,
+    extra?: { missing?: string[]; upstreamStatus?: number },
   ) {
     super(messageEn);
     this.name = 'FeedbackServiceError';
@@ -56,6 +60,8 @@ export class FeedbackServiceError extends Error {
     this.messageEn = messageEn;
     this.messageAr = messageAr;
     this.retryAfterSec = retryAfterSec;
+    this.missing = extra?.missing;
+    this.upstreamStatus = extra?.upstreamStatus;
   }
 }
 
@@ -133,27 +139,32 @@ export function createFeedbackService(options: FeedbackServiceOptions = {}) {
     const webhookUrl = webhookUrlProvider()?.trim() ?? '';
     const secret = secretProvider()?.trim() ?? '';
 
-    if (
-      !webhookUrl ||
-      !secret ||
-      webhookUrl === 'YOUR_N8N_WEBHOOK_URL' ||
-      secret === 'YOUR_N8N_SECRET'
-    ) {
-      return {
-        available: false,
-        comingSoon: true,
-        message: 'قريباً — خدمة المراجعة الذكية غير مفعّلة حالياً.',
-        messageAr: 'قريباً — التغذية الراجعة الذكية من الأستاذ سراج قيد التفعيل.',
-        messageEn: 'Coming soon — Prof. Siraj AI code feedback will be enabled shortly.',
-      };
+    const missing: string[] = [];
+    if (!webhookUrl || webhookUrl === 'YOUR_N8N_WEBHOOK_URL') {
+      missing.push('N8N_WEBHOOK_URL');
+    }
+    if (!secret || secret === 'YOUR_N8N_SECRET') {
+      missing.push('N8N_SECRET');
+    }
+    if (missing.length > 0) {
+      throw new FeedbackServiceError(
+        'missing_env',
+        500,
+        `Missing required environment variables: ${missing.join(', ')}`,
+        'متغيرات البيئة المطلوبة غير مضبوطة.',
+        undefined,
+        { missing },
+      );
     }
 
     if (!isAllowedWebhookUrl(webhookUrl)) {
       throw new FeedbackServiceError(
-        'CONFIG_ERROR',
-        503,
-        'AI feedback service is not properly configured right now.',
-        'خدمة المراجعة الذكية غير مضبوطة بشكل صحيح حالياً.',
+        'n8n_failed',
+        502,
+        'Invalid N8N_WEBHOOK_URL format.',
+        'صيغة رابط n8n غير صالحة.',
+        undefined,
+        { upstreamStatus: 500 },
       );
     }
 
@@ -179,32 +190,29 @@ export function createFeedbackService(options: FeedbackServiceOptions = {}) {
           err.name === 'AbortError' ||
           err.message.toLowerCase().includes('timeout') ||
           err.message.toLowerCase().includes('abort'));
-      if (isTimeout) {
-        throw new FeedbackServiceError(
-          'UPSTREAM_TIMEOUT',
-          504,
-          'Prof. Siraj took too long to respond (20s timeout). Please try again.',
-          'استغرق الأستاذ سراج وقتاً أطول من 20 ثانية للرد. حاول مرة أخرى.',
-        );
-      }
+      const upstreamStatus = isTimeout ? 504 : 502;
       throw new FeedbackServiceError(
-        'UPSTREAM_ERROR',
-        502,
-        'Could not reach AI feedback service right now.',
-        'تعذر الاتصال بخدمة التغذية الراجعة حالياً.',
+        'n8n_failed',
+        upstreamStatus,
+        isTimeout
+          ? 'Prof. Siraj took too long to respond (20s timeout). Please try again.'
+          : 'Could not reach AI feedback service right now.',
+        isTimeout
+          ? 'استغرق الأستاذ سراج وقتاً أطول من 20 ثانية للرد. حاول مرة أخرى.'
+          : 'تعذر الاتصال بخدمة التغذية الراجعة حالياً.',
+        undefined,
+        { upstreamStatus },
       );
     }
 
     if (!resp.ok) {
       throw new FeedbackServiceError(
-        'UPSTREAM_ERROR',
-        resp.status === 429 ? 429 : 502,
-        resp.status === 429
-          ? 'AI feedback service is busy right now. Please try again shortly.'
-          : 'AI feedback service could not review your code right now.',
-        resp.status === 429
-          ? 'خدمة المراجعة الذكية مشغولة حالياً. حاول بعد لحظات.'
-          : 'تعذر الحصول على مراجعة الكود حالياً. حاول مرة أخرى.',
+        'n8n_failed',
+        502,
+        `AI feedback webhook responded with status ${resp.status}.`,
+        'تعذر الحصول على مراجعة الكود حالياً. حاول مرة أخرى.',
+        undefined,
+        { upstreamStatus: resp.status },
       );
     }
 
@@ -224,10 +232,12 @@ export function createFeedbackService(options: FeedbackServiceOptions = {}) {
 
     if (!feedbackText) {
       throw new FeedbackServiceError(
-        'UPSTREAM_ERROR',
+        'n8n_failed',
         502,
         'Prof. Siraj did not return feedback text. Please try again.',
         'لم يصل نص المراجعة من الأستاذ سراج. حاول مرة أخرى.',
+        undefined,
+        { upstreamStatus: 502 },
       );
     }
 
@@ -244,51 +254,85 @@ export function createFeedbackService(options: FeedbackServiceOptions = {}) {
 export function createFeedbackRouter(options: FeedbackServiceOptions = {}): Router {
   const router = express.Router();
   const service = createFeedbackService(options);
-  const authMiddleware = createFirebaseAuthMiddleware({
-    verifier: options.tokenVerifier,
-    requireEmailVerified: true,
-  });
+  const verify = options.tokenVerifier ?? verifyFirebaseIdToken;
   // Phase 4 requirement: rate limit 5 requests per user per minute
   const rateLimiter = options.rateLimiter ?? new SlidingWindowRateLimiter(5, 60_000);
 
   router.post(
     '/api/feedback',
-    authMiddleware,
     async (req: AuthenticatedRequest, res: Response) => {
-      const uid = req.authUser?.uid;
-      if (!uid) {
-        res.status(401).json({
-          available: false,
-          code: 'AUTH_REQUIRED',
-          error: 'Sign in required.',
-          errorAr: 'يرجى تسجيل الدخول.',
-          errorEn: 'Sign in required.',
-        });
-        return;
-      }
-
-      const rate = rateLimiter.consume(uid);
-      if (!rate.allowed) {
-        res.setHeader('Retry-After', String(rate.retryAfterSec));
-        res.status(429).json({
-          available: false,
-          code: 'RATE_LIMIT',
-          error: `Too many feedback requests. Please wait ${rate.retryAfterSec}s.`,
-          errorAr: `طلبت مراجعات كثيرة في وقت قصير. انتظر ${rate.retryAfterSec} ثانية ثم حاول مجدداً.`,
-          errorEn: `You reached the 5/min feedback limit. Please wait ${rate.retryAfterSec}s and try again.`,
-          retryAfterSec: rate.retryAfterSec,
-        });
-        return;
-      }
-
       try {
+        const token = extractBearerToken(req);
+        if (!token) {
+          const payload = { error: 'auth_failed' as const };
+          console.error('[api/feedback]', payload);
+          res.status(401).json(payload);
+          return;
+        }
+
+        let uid = '';
+        let email: string | null = null;
+        let emailVerified = false;
+        try {
+          const decoded = await verify(token);
+          if (!decoded || typeof decoded.uid !== 'string' || !decoded.uid || !decoded.email_verified) {
+            const payload = { error: 'auth_failed' as const };
+            console.error('[api/feedback]', payload);
+            res.status(401).json(payload);
+            return;
+          }
+          uid = decoded.uid;
+          email = typeof decoded.email === 'string' ? decoded.email : null;
+          emailVerified = Boolean(decoded.email_verified);
+        } catch {
+          const payload = { error: 'auth_failed' as const };
+          console.error('[api/feedback]', payload);
+          res.status(401).json(payload);
+          return;
+        }
+
+        req.authUser = { uid, email, emailVerified };
+
+        const rate = rateLimiter.consume(uid);
+        if (!rate.allowed) {
+          res.setHeader('Retry-After', String(rate.retryAfterSec));
+          res.status(429).json({
+            available: false,
+            code: 'RATE_LIMIT',
+            error: `Too many feedback requests. Please wait ${rate.retryAfterSec}s.`,
+            errorAr: `طلبت مراجعات كثيرة في وقت قصير. انتظر ${rate.retryAfterSec} ثانية ثم حاول مجدداً.`,
+            errorEn: `You reached the 5/min feedback limit. Please wait ${rate.retryAfterSec}s and try again.`,
+            retryAfterSec: rate.retryAfterSec,
+          });
+          return;
+        }
+
         const result = await service.requestFeedback(req.body);
         res.json(result);
       } catch (err) {
         if (err instanceof FeedbackServiceError) {
+          if (err.code === 'missing_env') {
+            const payload = {
+              error: 'missing_env' as const,
+              missing: err.missing ?? [],
+            };
+            console.error('[api/feedback]', payload);
+            res.status(500).json(payload);
+            return;
+          }
+          if (err.code === 'n8n_failed') {
+            const payload = {
+              error: 'n8n_failed' as const,
+              status: err.upstreamStatus ?? 502,
+            };
+            console.error('[api/feedback]', payload);
+            res.status(err.status).json(payload);
+            return;
+          }
           if (err.retryAfterSec) {
             res.setHeader('Retry-After', String(err.retryAfterSec));
           }
+          console.error('[api/feedback]', { error: err.code, status: err.status });
           res.status(err.status).json({
             available: false,
             code: err.code,
@@ -299,13 +343,10 @@ export function createFeedbackRouter(options: FeedbackServiceOptions = {}): Rout
           });
           return;
         }
-        res.status(502).json({
-          available: false,
-          code: 'UPSTREAM_ERROR',
-          error: 'Could not reach AI feedback service right now.',
-          errorAr: 'تعذر الاتصال بخدمة التغذية الراجعة حالياً.',
-          errorEn: 'Could not reach AI feedback service right now.',
-        });
+
+        const payload = { error: 'n8n_failed' as const, status: 500 };
+        console.error('[api/feedback]', payload);
+        res.status(500).json(payload);
       }
     },
   );

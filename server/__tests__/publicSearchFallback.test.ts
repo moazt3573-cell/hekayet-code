@@ -11,8 +11,10 @@ import {
   SlidingWindowRateLimiter,
 } from '../serpApiService';
 import { createResearchService } from '../researchService';
+import http from 'node:http';
 import { createSearchRouter } from '../searchRoutes';
 import { resolveFirebaseProjectId } from '../firebaseAuth';
+import vercelHandler, { normalizeVercelRequestUrl } from '../vercelHandler';
 
 test('stripHtmlAndDecode and buildSearchKeywordVariants extract clean CS terms from Arabic queries', () => {
   assert.equal(
@@ -249,4 +251,43 @@ test('resolveFirebaseProjectId ignores conflicting FIREBASE_PROJECT_ID in favor 
     VITE_FIREBASE_PROJECT_ID: '',
   });
   assert.equal(fromBundledOrFile, 'plucky-tractor-s3kqt');
+});
+
+test('normalizeVercelRequestUrl and vercelHandler route rewritten /api/* URLs without 404', async () => {
+  assert.equal(
+    normalizeVercelRequestUrl('/api/handler?__vercel_path=search/youtube'),
+    '/api/search/youtube',
+  );
+  assert.equal(
+    normalizeVercelRequestUrl('/api/handler?__vercel_path=search/google&q=python&lang=en'),
+    '/api/search/google?q=python&lang=en',
+  );
+  assert.equal(normalizeVercelRequestUrl('/search/youtube'), '/api/search/youtube');
+  assert.equal(normalizeVercelRequestUrl('/api/health'), '/api/health');
+
+  const server = http.createServer((req, res) => vercelHandler(req, res));
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+
+  try {
+    const addr = server.address();
+    assert.ok(addr && typeof addr === 'object');
+    const base = `http://127.0.0.1:${addr.port}`;
+
+    const healthResp = await fetch(`${base}/api/handler?__vercel_path=health`);
+    assert.equal(healthResp.status, 200);
+    const healthJson = (await healthResp.json()) as { ok?: boolean };
+    assert.equal(healthJson.ok, true);
+
+    const ytResp = await fetch(`${base}/api/handler?__vercel_path=search/youtube`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: 'bfs dfs', lang: 'ar' }),
+    });
+    // Must reach the Express search router (401 AUTH_REQUIRED), NOT 404!
+    assert.equal(ytResp.status, 401);
+    const ytJson = (await ytResp.json()) as { code?: string };
+    assert.equal(ytJson.code, 'AUTH_REQUIRED');
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
 });

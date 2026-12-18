@@ -6,7 +6,7 @@ import { createSerpApiService, type SerpApiService } from './serpApiService.js';
 import { createResearchService, type ResearchService } from './researchService.js';
 import { createSearchRouter, type SearchRouterOptions } from './searchRoutes.js';
 import { createFeedbackRouter, type FeedbackServiceOptions } from './feedbackService.js';
-import type { FirebaseTokenVerifier } from './firebaseAuth.js';
+import { resolveFirebaseProjectId, type FirebaseTokenVerifier } from './firebaseAuth.js';
 
 interface AskSirajBody {
   question?: string;
@@ -97,6 +97,29 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
   const app = express();
   app.use((req, _res, next) => {
     if (req.body !== undefined && !('_body' in req)) {
+      if (typeof req.body === 'string') {
+        const trimmed = req.body.trim();
+        if (trimmed) {
+          try {
+            req.body = JSON.parse(trimmed);
+          } catch {
+            // keep raw body
+          }
+        } else {
+          req.body = {};
+        }
+      } else if (Buffer.isBuffer(req.body)) {
+        const trimmed = req.body.toString('utf8').trim();
+        if (trimmed) {
+          try {
+            req.body = JSON.parse(trimmed);
+          } catch {
+            // keep buffer body
+          }
+        } else {
+          req.body = {};
+        }
+      }
       (req as Request & { _body?: boolean })._body = true;
     }
     next();
@@ -124,7 +147,22 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
   );
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true });
+    const n8nUrl = process.env.N8N_WEBHOOK_URL?.trim();
+    const n8nSecret = process.env.N8N_SECRET?.trim();
+    res.json({
+      ok: true,
+      services: {
+        gemini: Boolean(getGeminiClient()),
+        serpapi: Boolean(process.env.SERPAPI_KEY?.trim()),
+        n8nFeedback: Boolean(
+          n8nUrl &&
+            n8nSecret &&
+            n8nUrl !== 'YOUR_N8N_WEBHOOK_URL' &&
+            n8nSecret !== 'YOUR_N8N_SECRET',
+        ),
+        firebaseProject: Boolean(resolveFirebaseProjectId()),
+      },
+    });
   });
 
   // Contextual Ask Siraj Tutor (strictly scoped to current lesson & code)

@@ -4,7 +4,8 @@
   "outputDirectory": "dist",
   "functions": {
     "api/*.ts": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "firebase-applet-config.json"
     }
   },
   "headers": [
@@ -24,7 +25,7 @@
   ],
   "rewrites": [
     {
-      "source": "/api/(.*)",
+      "source": "/api/((?!handler$|index$).*)",
       "destination": "/api/handler?__vercel_path=$1"
     },
     {

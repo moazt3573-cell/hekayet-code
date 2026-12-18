@@ -164,18 +164,21 @@ export function ResourcesPage() {
 
   const [webData, setWebData] = useState<{
     query: string;
+    lang: SearchLang;
     cached: boolean;
     results: WebSearchResult[];
   } | null>(null);
 
   const [youtubeData, setYoutubeData] = useState<{
     query: string;
+    lang: SearchLang;
     cached: boolean;
     results: YouTubeSearchResult[];
   } | null>(null);
 
   const [researchData, setResearchData] = useState<ResearchApiResponse | null>(null);
   const lastAutoRunKeyRef = useRef<string>('');
+  const requestSeqRef = useRef<number>(0);
 
   const mapFriendlyError = useCallback(
     (err: unknown) => {
@@ -236,6 +239,14 @@ export function ResourcesPage() {
             message: dict.resources.errors.invalidQuery,
           };
         }
+        if (err.code === 'UPSTREAM_TIMEOUT') {
+          return {
+            code: err.code,
+            message:
+              (isEn ? err.messageEn : err.messageAr) ||
+              dict.resources.errors.upstreamFailed,
+          };
+        }
         return {
           code: err.code,
           message: dict.resources.errors.upstreamFailed,
@@ -274,23 +285,40 @@ export function ResourcesPage() {
         return;
       }
 
+      const seq = ++requestSeqRef.current;
       setLoading(true);
       setErrorState(null);
       try {
         if (targetTab === 'resources') {
           const resp = await searchGoogleResources(cleaned, searchLang, 8);
-          setWebData({ query: resp.query, cached: resp.cached, results: resp.results });
+          if (seq !== requestSeqRef.current) return;
+          setWebData({
+            query: resp.query,
+            lang: resp.lang,
+            cached: resp.cached,
+            results: resp.results,
+          });
         } else if (targetTab === 'youtube') {
           const resp = await searchYouTubeLessons(cleaned, searchLang, 8);
-          setYoutubeData({ query: resp.query, cached: resp.cached, results: resp.results });
+          if (seq !== requestSeqRef.current) return;
+          setYoutubeData({
+            query: resp.query,
+            lang: resp.lang,
+            cached: resp.cached,
+            results: resp.results,
+          });
         } else {
           const resp = await runAiResearch(cleaned, searchLang, true);
+          if (seq !== requestSeqRef.current) return;
           setResearchData(resp);
         }
       } catch (err) {
+        if (seq !== requestSeqRef.current) return;
         setErrorState(mapFriendlyError(err));
       } finally {
-        setLoading(false);
+        if (seq === requestSeqRef.current) {
+          setLoading(false);
+        }
       }
     },
     [dict.resources.errors.authRequired, dict.resources.errors.invalidQuery, dict.resources.errors.verifyEmail, isEmailVerified, mapFriendlyError, user],
@@ -307,13 +335,13 @@ export function ResourcesPage() {
     setActiveTab(paramTab);
     if (paramQ) {
       setQuery(paramQ);
-      const runKey = `${paramTab}:${paramQ}:${paramLang || effectiveLang}`;
+      const langToUse =
+        paramLang === 'ar' || paramLang === 'en' || paramLang === 'both'
+          ? paramLang
+          : effectiveLang;
+      const runKey = `${paramTab}:${paramQ}:${langToUse}`;
       if (lastAutoRunKeyRef.current !== runKey) {
         lastAutoRunKeyRef.current = runKey;
-        const langToUse =
-          paramLang === 'ar' || paramLang === 'en' || paramLang === 'both'
-            ? paramLang
-            : effectiveLang;
         void executeSearch(paramTab, paramQ, langToUse);
       }
     }
@@ -322,6 +350,12 @@ export function ResourcesPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = query.trim();
+    if (!user) {
+      setAuthModalOpen(true);
+    }
+    if (trimmed) {
+      lastAutoRunKeyRef.current = `${activeTab}:${trimmed}:${effectiveLang}`;
+    }
     const nextParams: Record<string, string> = { tab: activeTab };
     if (trimmed) nextParams.q = trimmed;
     if (langOverride) nextParams.lang = langOverride;
@@ -333,6 +367,10 @@ export function ResourcesPage() {
     const pickedQuery =
       effectiveLang === 'en' ? starter.queryEn : starter.queryAr;
     setQuery(pickedQuery);
+    if (!user) {
+      setAuthModalOpen(true);
+    }
+    lastAutoRunKeyRef.current = `${activeTab}:${pickedQuery}:${effectiveLang}`;
     const nextParams: Record<string, string> = {
       tab: activeTab,
       q: pickedQuery,
@@ -345,10 +383,32 @@ export function ResourcesPage() {
   const handleTabChange = (nextTab: ResourcesTab) => {
     setActiveTab(nextTab);
     setErrorState(null);
+    const trimmed = query.trim();
+    if (trimmed) {
+      lastAutoRunKeyRef.current = `${nextTab}:${trimmed}:${effectiveLang}`;
+    }
     const nextParams: Record<string, string> = { tab: nextTab };
-    if (query.trim()) nextParams.q = query.trim();
+    if (trimmed) nextParams.q = trimmed;
     if (langOverride) nextParams.lang = langOverride;
     setSearchParams(nextParams, { replace: true });
+
+    if (user && isEmailVerified && trimmed.length >= 2) {
+      const normalized = trimmed.toLowerCase();
+      const alreadyLoaded =
+        (nextTab === 'resources' &&
+          webData?.query.toLowerCase() === normalized &&
+          webData.lang === effectiveLang) ||
+        (nextTab === 'youtube' &&
+          youtubeData?.query.toLowerCase() === normalized &&
+          youtubeData.lang === effectiveLang) ||
+        (nextTab === 'research' &&
+          researchData?.query.toLowerCase() === normalized &&
+          researchData.lang === effectiveLang);
+
+      if (!alreadyLoaded) {
+        void executeSearch(nextTab, trimmed, effectiveLang);
+      }
+    }
   };
 
   const starters = useMemo(() => STARTER_TOPICS[activeTab], [activeTab]);

@@ -1,4 +1,5 @@
 import { getJson, type BaseResponse, type EngineParameters } from 'serpapi';
+import { searchPublicWeb, searchPublicYouTube } from './publicSearchFallback';
 
 export type SearchLang = 'ar' | 'en' | 'both';
 export type SearchEngineType = 'google' | 'youtube';
@@ -94,6 +95,17 @@ export interface SerpApiServiceOptions {
   cacheTtlMs?: number;
   maxCacheEntries?: number;
   timeoutMs?: number;
+  allowPublicFallback?: boolean;
+  publicWebFallback?: (
+    query: string,
+    lang: SearchLang,
+    limit: number,
+  ) => Promise<WebSearchResult[]>;
+  publicYouTubeFallback?: (
+    query: string,
+    lang: SearchLang,
+    limit: number,
+  ) => Promise<YouTubeSearchResult[]>;
 }
 
 export interface SearchExecutionOptions {
@@ -522,15 +534,27 @@ function defaultSerpApiFetcher(engine: string, params: EngineParameters): Promis
 export function createSerpApiService(options: SerpApiServiceOptions = {}) {
   const apiKeyProvider = options.apiKeyProvider ?? (() => process.env.SERPAPI_KEY);
   const fetcher = options.fetcher ?? defaultSerpApiFetcher;
+  const allowPublicFallback =
+    options.allowPublicFallback ?? (!options.apiKeyProvider && !options.fetcher);
+  const runPublicWebFallback = options.publicWebFallback ?? searchPublicWeb;
+  const runPublicYouTubeFallback = options.publicYouTubeFallback ?? searchPublicYouTube;
   const cache = new TtlCache<WebSearchResult[] | YouTubeSearchResult[]>(
     options.cacheTtlMs ?? resolveDefaultCacheTtlMs(),
     options.maxCacheEntries ?? DEFAULT_MAX_CACHE_ENTRIES,
   );
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
-  function requireApiKey(): string {
+  function getApiKeyOrNull(): string | null {
     const key = apiKeyProvider()?.trim();
     if (!key || key === 'MY_SERPAPI_KEY') {
+      return null;
+    }
+    return key;
+  }
+
+  function requireApiKey(): string {
+    const key = getApiKeyOrNull();
+    if (!key) {
       throw new SerpApiServiceError(
         'SerpApi is not configured on the server (missing SERPAPI_KEY).',
         'NOT_CONFIGURED',
@@ -615,7 +639,26 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
       };
     }
 
-    const apiKey = requireApiKey();
+    const apiKey = getApiKeyOrNull();
+    if (!apiKey) {
+      if (!allowPublicFallback) {
+        requireApiKey();
+      }
+      execOptions.beforeUpstreamCall?.();
+      const results = await runPublicWebFallback(query, lang, limit);
+      if (results.length > 0) {
+        cache.set(cacheKey, results);
+      }
+      return {
+        available: true,
+        engine: 'google',
+        query,
+        lang,
+        cached: false,
+        results,
+      };
+    }
+
     execOptions.beforeUpstreamCall?.();
     const { hl, gl } = getLocaleParams(lang);
     try {
@@ -631,6 +674,20 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
         apiKey,
       );
       const results = normalizeGoogleResults(raw, lang, limit);
+      if (results.length === 0 && allowPublicFallback) {
+        const fallbackResults = await runPublicWebFallback(query, lang, limit);
+        if (fallbackResults.length > 0) {
+          cache.set(cacheKey, fallbackResults);
+          return {
+            available: true,
+            engine: 'google',
+            query,
+            lang,
+            cached: false,
+            results: fallbackResults,
+          };
+        }
+      }
       cache.set(cacheKey, results);
       return {
         available: true,
@@ -641,7 +698,28 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
         results,
       };
     } catch (err) {
-      throw mapUpstreamError(err, apiKey);
+      const mapped = mapUpstreamError(err, apiKey);
+      if (
+        allowPublicFallback &&
+        (mapped.code === 'UPSTREAM_RATE_LIMIT' ||
+          mapped.code === 'UPSTREAM_AUTH_ERROR' ||
+          mapped.code === 'UPSTREAM_TIMEOUT' ||
+          mapped.code === 'UPSTREAM_ERROR')
+      ) {
+        const fallbackResults = await runPublicWebFallback(query, lang, limit);
+        if (fallbackResults.length > 0) {
+          cache.set(cacheKey, fallbackResults);
+        }
+        return {
+          available: true,
+          engine: 'google',
+          query,
+          lang,
+          cached: false,
+          results: fallbackResults,
+        };
+      }
+      throw mapped;
     }
   }
 
@@ -663,7 +741,26 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
       };
     }
 
-    const apiKey = requireApiKey();
+    const apiKey = getApiKeyOrNull();
+    if (!apiKey) {
+      if (!allowPublicFallback) {
+        requireApiKey();
+      }
+      execOptions.beforeUpstreamCall?.();
+      const results = await runPublicYouTubeFallback(query, lang, limit);
+      if (results.length > 0) {
+        cache.set(cacheKey, results);
+      }
+      return {
+        available: true,
+        engine: 'youtube',
+        query,
+        lang,
+        cached: false,
+        results,
+      };
+    }
+
     execOptions.beforeUpstreamCall?.();
     const { hl, gl } = getLocaleParams(lang);
     try {
@@ -677,6 +774,20 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
         apiKey,
       );
       const results = normalizeYouTubeResults(raw, lang, limit);
+      if (results.length === 0 && allowPublicFallback) {
+        const fallbackResults = await runPublicYouTubeFallback(query, lang, limit);
+        if (fallbackResults.length > 0) {
+          cache.set(cacheKey, fallbackResults);
+          return {
+            available: true,
+            engine: 'youtube',
+            query,
+            lang,
+            cached: false,
+            results: fallbackResults,
+          };
+        }
+      }
       cache.set(cacheKey, results);
       return {
         available: true,
@@ -687,7 +798,28 @@ export function createSerpApiService(options: SerpApiServiceOptions = {}) {
         results,
       };
     } catch (err) {
-      throw mapUpstreamError(err, apiKey);
+      const mapped = mapUpstreamError(err, apiKey);
+      if (
+        allowPublicFallback &&
+        (mapped.code === 'UPSTREAM_RATE_LIMIT' ||
+          mapped.code === 'UPSTREAM_AUTH_ERROR' ||
+          mapped.code === 'UPSTREAM_TIMEOUT' ||
+          mapped.code === 'UPSTREAM_ERROR')
+      ) {
+        const fallbackResults = await runPublicYouTubeFallback(query, lang, limit);
+        if (fallbackResults.length > 0) {
+          cache.set(cacheKey, fallbackResults);
+        }
+        return {
+          available: true,
+          engine: 'youtube',
+          query,
+          lang,
+          cached: false,
+          results: fallbackResults,
+        };
+      }
+      throw mapped;
     }
   }
 

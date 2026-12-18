@@ -64,7 +64,6 @@ export interface ResearchServiceOptions {
 }
 
 const DEFAULT_RESEARCH_CACHE_MAX = 120;
-let hydrogenCooldownUntil = 0;
 
 function getGeminiClientFromKey(apiKey: string | undefined): GoogleGenAI | null {
   const key = apiKey?.trim();
@@ -238,38 +237,24 @@ ${sourcesContext || '(No external sources returned)'}`;
       });
 
     let interaction;
-    const now = Date.now();
-    const skipPrimary = now < hydrogenCooldownUntil;
-
-    if (skipPrimary) {
+    try {
       interaction = await callInteraction('gemini-3.5-flash-lite', false);
-    } else {
-      try {
-        interaction = await callInteraction('gemini-4-hydrogen', true);
-      } catch (firstErr) {
-        const msg = firstErr instanceof Error ? firstErr.message : String(firstErr);
-        const isQuota =
-          msg.includes('429') ||
-          msg.includes('too_many_requests') ||
-          msg.includes('RESOURCE_EXHAUSTED') ||
-          msg.includes('Rate limit');
-        const isUnavailable =
-          msg.includes('503') || msg.includes('service_unavailable');
+    } catch (firstErr) {
+      const msg = firstErr instanceof Error ? firstErr.message : String(firstErr);
+      const lowerMsg = msg.toLowerCase();
+      const isTransient =
+        lowerMsg.includes('429') ||
+        lowerMsg.includes('503') ||
+        lowerMsg.includes('too_many_requests') ||
+        lowerMsg.includes('resource_exhausted') ||
+        lowerMsg.includes('quota') ||
+        lowerMsg.includes('rate limit') ||
+        lowerMsg.includes('service_unavailable');
 
-        if (isQuota) {
-          hydrogenCooldownUntil = Date.now() + 5 * 60 * 1000;
-          interaction = await callInteraction('gemini-3.5-flash-lite', false);
-        } else if (isUnavailable) {
-          await new Promise((r) => setTimeout(r, 600));
-          try {
-            interaction = await callInteraction('gemini-4-hydrogen', true);
-          } catch {
-            hydrogenCooldownUntil = Date.now() + 60 * 1000;
-            interaction = await callInteraction('gemini-3.5-flash-lite', false);
-          }
-        } else {
-          throw firstErr;
-        }
+      if (!isTransient) {
+        interaction = await callInteraction('gemini-4-hydrogen', true);
+      } else {
+        throw firstErr;
       }
     }
 
@@ -395,7 +380,12 @@ export function createResearchService(options: ResearchServiceOptions) {
       return response;
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      const isQuota = msg.includes('RESOURCE_EXHAUSTED') || msg.includes('429');
+      const lowerMsg = msg.toLowerCase();
+      const isQuota =
+        lowerMsg.includes('resource_exhausted') ||
+        lowerMsg.includes('429') ||
+        lowerMsg.includes('too_many_requests') ||
+        lowerMsg.includes('quota');
       const isMissingKey =
         err instanceof SerpApiServiceError && err.code === 'NOT_CONFIGURED';
 
@@ -403,10 +393,10 @@ export function createResearchService(options: ResearchServiceOptions) {
         available: true,
         aiAvailable: false,
         aiError: isMissingKey
-          ? 'GEMINI_API_KEY is not configured on the server; showing verified SerpApi sources.'
+          ? 'GEMINI_API_KEY is not configured on the server; showing verified search sources.'
           : isQuota
-          ? 'AI synthesis rate limit reached temporarily; showing verified SerpApi sources.'
-          : 'AI synthesis is temporarily unavailable; showing verified SerpApi sources.',
+          ? 'AI synthesis rate limit reached temporarily; showing verified search sources.'
+          : 'AI synthesis is temporarily unavailable; showing verified search sources.',
         query,
         lang,
         cached: false,

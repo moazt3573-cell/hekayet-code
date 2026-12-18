@@ -160,14 +160,35 @@ async function getVerifiedIdTokenOrThrow(): Promise<string> {
 async function postJson<T>(url: string, body: Record<string, unknown>): Promise<T> {
   const idToken = await getVerifiedIdTokenOrThrow();
 
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${idToken}`,
-    },
-    body: JSON.stringify(body),
-  });
+  let resp: Response;
+  try {
+    resp = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
+    });
+  } catch (err) {
+    const isTimeout =
+      err instanceof Error &&
+      (err.name === 'TimeoutError' || err.name === 'AbortError');
+    if (isTimeout) {
+      throw new ResearchClientError(
+        'Search request timed out. Please try again.',
+        'UPSTREAM_TIMEOUT',
+        504,
+        undefined,
+        {
+          ar: 'استغرق البحث وقتاً أطول من المعتاد. يرجى المحاولة مرة أخرى.',
+          en: 'Search request timed out. Please try again.',
+        },
+      );
+    }
+    throw err;
+  }
 
   let payload: Record<string, unknown> = {};
   try {

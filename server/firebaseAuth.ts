@@ -1,8 +1,9 @@
-import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
+import bundledFirebaseConfig from '../firebase-applet-config.json';
 
 export interface VerifiedAuthUser {
   uid: string;
@@ -21,12 +22,22 @@ export interface FirebaseAuthMiddlewareOptions {
   requireEmailVerified?: boolean;
 }
 
-function resolveFirebaseProjectId(): string | undefined {
-  const envId =
-    process.env.FIREBASE_PROJECT_ID?.trim() ||
-    process.env.VITE_FIREBASE_PROJECT_ID?.trim() ||
-    process.env.GOOGLE_CLOUD_PROJECT?.trim();
-  if (envId) return envId;
+const ADMIN_APP_NAME = 'hekayet-id-token-verifier';
+
+function normalizeProjectId(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === 'remixed-project-id') return undefined;
+  return trimmed;
+}
+
+export function resolveFirebaseProjectId(
+  env: NodeJS.ProcessEnv = process.env,
+): string | undefined {
+  // Match src/lib/firebase.ts precedence so ID tokens minted by the browser
+  // are verified against the exact same Firebase Auth project.
+  const viteProjectId = normalizeProjectId(env.VITE_FIREBASE_PROJECT_ID);
+  if (viteProjectId) return viteProjectId;
 
   try {
     const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
@@ -34,22 +45,31 @@ function resolveFirebaseProjectId(): string | undefined {
       const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
         projectId?: string;
       };
-      if (typeof parsed.projectId === 'string' && parsed.projectId.trim()) {
-        return parsed.projectId.trim();
-      }
+      const fileProjectId = normalizeProjectId(parsed.projectId);
+      if (fileProjectId) return fileProjectId;
     }
   } catch {
     // Ignore optional config file parse errors
   }
-  return undefined;
+
+  const bundledProjectId = normalizeProjectId(bundledFirebaseConfig?.projectId);
+  if (bundledProjectId) return bundledProjectId;
+
+  return (
+    normalizeProjectId(env.FIREBASE_PROJECT_ID) ||
+    normalizeProjectId(env.GOOGLE_CLOUD_PROJECT)
+  );
 }
 
 function ensureFirebaseAdminApp() {
-  if (getApps().length > 0) {
-    return getApp();
+  const existing = getApps().find((app) => app.name === ADMIN_APP_NAME);
+  if (existing) {
+    return existing;
   }
   const projectId = resolveFirebaseProjectId();
-  return projectId ? initializeApp({ projectId }) : initializeApp();
+  return projectId
+    ? initializeApp({ projectId }, ADMIN_APP_NAME)
+    : initializeApp(undefined, ADMIN_APP_NAME);
 }
 
 export async function verifyFirebaseIdToken(idToken: string): Promise<DecodedIdToken> {
@@ -116,7 +136,10 @@ export function createFirebaseAuthMiddleware(
         emailVerified,
       };
       next();
-    } catch {
+    } catch (err) {
+      const errCode = (err as { code?: string })?.code;
+      const errMsg = err instanceof Error ? err.message : String(err);
+      console.warn('[auth] verifyIdToken failed:', errCode || 'unknown', errMsg);
       res.status(401).json({
         available: false,
         code: 'AUTH_REQUIRED',

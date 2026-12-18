@@ -71,6 +71,7 @@ function getGeminiClientFromKey(apiKey: string | undefined): GoogleGenAI | null 
   return new GoogleGenAI({
     apiKey: key,
     httpOptions: {
+      timeout: 14_000,
       headers: {
         'User-Agent': 'aistudio-build',
       },
@@ -351,11 +352,23 @@ export function createResearchService(options: ResearchServiceOptions) {
     const fallbackCitations = buildFallbackCitations(webResults, videoResults);
 
     try {
-      const synthesis = await synthesizer({
-        query,
-        lang,
-        webResults,
-        videoResults,
+      const AI_SYNTHESIS_TIMEOUT_MS = 15_000;
+      let timerId: ReturnType<typeof setTimeout> | undefined;
+      const synthesis = await Promise.race([
+        synthesizer({
+          query,
+          lang,
+          webResults,
+          videoResults,
+        }),
+        new Promise<never>((_resolve, reject) => {
+          timerId = setTimeout(
+            () => reject(new Error('AI synthesis timed out')),
+            AI_SYNTHESIS_TIMEOUT_MS,
+          );
+        }),
+      ]).finally(() => {
+        if (timerId !== undefined) clearTimeout(timerId);
       });
 
       const grounded = groundCitations(synthesis.citations, webResults, videoResults);

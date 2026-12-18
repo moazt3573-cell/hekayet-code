@@ -12,6 +12,7 @@ import {
 } from '../serpApiService';
 import { createResearchService } from '../researchService';
 import { createSearchRouter } from '../searchRoutes';
+import { resolveFirebaseProjectId } from '../firebaseAuth';
 
 test('stripHtmlAndDecode and buildSearchKeywordVariants extract clean CS terms from Arabic queries', () => {
   assert.equal(
@@ -234,4 +235,18 @@ test('Express search & research endpoints work with fallback enabled and still e
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
+});
+
+test('resolveFirebaseProjectId ignores conflicting FIREBASE_PROJECT_ID in favor of client config', () => {
+  const fromViteEnv = resolveFirebaseProjectId({
+    FIREBASE_PROJECT_ID: 'hekayet-code',
+    VITE_FIREBASE_PROJECT_ID: 'plucky-tractor-s3kqt',
+  });
+  assert.equal(fromViteEnv, 'plucky-tractor-s3kqt');
+
+  const fromBundledOrFile = resolveFirebaseProjectId({
+    FIREBASE_PROJECT_ID: 'hekayet-code',
+    VITE_FIREBASE_PROJECT_ID: '',
+  });
+  assert.equal(fromBundledOrFile, 'plucky-tractor-s3kqt');
 });

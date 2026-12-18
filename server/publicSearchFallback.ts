@@ -96,6 +96,7 @@ export function stripHtmlAndDecode(raw: string): string {
 
 export function buildSearchKeywordVariants(query: string): {
   arabicKeywords: string;
+  pureArabicKeywords: string;
   englishKeywords: string;
 } {
   const arabicWords = query
@@ -104,7 +105,9 @@ export function buildSearchKeywordVariants(query: string): {
     .map((w) => w.trim())
     .filter((w) => w.length >= 2 && !ARABIC_STOPWORDS.has(w));
 
+  const pureArabicWords = arabicWords.filter((w) => /[\u0600-\u06FF]/.test(w));
   const arabicKeywords = arabicWords.join(' ').trim() || query.trim();
+  const pureArabicKeywords = pureArabicWords.join(' ').trim() || arabicKeywords;
 
   const asciiTokens = query.match(/[A-Za-z0-9_+#.-]+/g) ?? [];
   let translated = query;
@@ -118,7 +121,7 @@ export function buildSearchKeywordVariants(query: string): {
   );
   const englishKeywords = merged.join(' ').trim() || query.trim();
 
-  return { arabicKeywords, englishKeywords };
+  return { arabicKeywords, pureArabicKeywords, englishKeywords };
 }
 
 async function fetchJsonWithTimeout<T>(url: string, headers?: Record<string, string>, timeoutMs = 7000): Promise<T | null> {
@@ -305,12 +308,12 @@ export async function searchPublicWeb(
   lang: SearchLang,
   limit = 6,
 ): Promise<WebSearchResult[]> {
-  const { arabicKeywords, englishKeywords } = buildSearchKeywordVariants(query);
+  const { pureArabicKeywords, englishKeywords } = buildSearchKeywordVariants(query);
   const hasArabic = /[\u0600-\u06FF]/.test(query);
   const includeArabicWiki = lang === 'ar' || lang === 'both' || hasArabic;
 
   const [arWiki, soResults, enWiki, mdnResults, ghResults] = await Promise.all([
-    includeArabicWiki ? searchWikipedia('ar', arabicKeywords, lang, 4) : Promise.resolve([]),
+    includeArabicWiki ? searchWikipedia('ar', pureArabicKeywords, lang, 3) : Promise.resolve([]),
     searchStackOverflow(englishKeywords, lang, 4),
     searchWikipedia('en', englishKeywords, lang, 3),
     searchMdnDocs(englishKeywords, lang, 3),
@@ -319,7 +322,7 @@ export async function searchPublicWeb(
 
   const buckets =
     lang === 'ar'
-      ? [arWiki, mdnResults, soResults, enWiki, ghResults]
+      ? [mdnResults, soResults, arWiki, enWiki, ghResults]
       : [mdnResults, soResults, enWiki, ghResults, arWiki];
 
   const merged: WebSearchResult[] = [];
@@ -361,7 +364,7 @@ function extractRunsText(node: unknown): string {
 }
 
 function collectVideoRenderers(node: unknown, out: Array<Record<string, unknown>>, depth = 0): void {
-  if (!node || typeof node !== 'object' || depth > 14 || out.length >= 25) return;
+  if (!node || typeof node !== 'object' || depth > 24 || out.length >= 25) return;
   if (Array.isArray(node)) {
     for (const item of node) {
       collectVideoRenderers(item, out, depth + 1);
@@ -381,15 +384,64 @@ function collectVideoRenderers(node: unknown, out: Array<Record<string, unknown>
   }
 }
 
-export async function searchPublicYouTube(
-  query: string,
+function extractYtInitialDataJson(html: string): unknown | null {
+  const markers = ['var ytInitialData = ', 'window["ytInitialData"] = '];
+  for (const marker of markers) {
+    const idx = html.indexOf(marker);
+    if (idx < 0) continue;
+    const jsonStart = html.indexOf('{', idx + marker.length);
+    if (jsonStart < 0) continue;
+    const endMarker = html.indexOf(';</script>', jsonStart);
+    if (endMarker > jsonStart) {
+      try {
+        return JSON.parse(html.slice(jsonStart, endMarker));
+      } catch {
+        // try balanced brace scan fallback below
+      }
+    }
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    for (let i = jsonStart; i < html.length; i++) {
+      const ch = html[i];
+      if (inString) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch === '\\') {
+          escaped = true;
+        } else if (ch === '"') {
+          inString = false;
+        }
+        continue;
+      }
+      if (ch === '"') {
+        inString = true;
+      } else if (ch === '{') {
+        depth += 1;
+      } else if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) {
+          try {
+            return JSON.parse(html.slice(jsonStart, i + 1));
+          } catch {
+            break;
+          }
+        }
+      }
+    }
+  }
+  return null;
+}
+
+async function fetchYouTubeVideosOnce(
+  searchQuery: string,
   lang: SearchLang,
-  limit = 6,
+  limit: number,
 ): Promise<YouTubeSearchResult[]> {
   const hl = lang === 'ar' ? 'ar' : 'en';
   const gl = lang === 'ar' ? 'EG' : 'US';
   const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-    query,
+    searchQuery,
   )}&hl=${hl}&gl=${gl}`;
 
   let html = '';
@@ -407,17 +459,8 @@ export async function searchPublicYouTube(
     return [];
   }
 
-  const markerMatch =
-    html.match(/var ytInitialData = (\{[\s\S]*?\});\s*<\/script>/) ??
-    html.match(/window\["ytInitialData"\] = (\{[\s\S]*?\});/);
-  if (!markerMatch?.[1]) return [];
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(markerMatch[1]);
-  } catch {
-    return [];
-  }
+  const parsed = extractYtInitialDataJson(html);
+  if (!parsed) return [];
 
   const renderers: Array<Record<string, unknown>> = [];
   collectVideoRenderers(parsed, renderers);
@@ -479,4 +522,19 @@ export async function searchPublicYouTube(
   }
 
   return results;
+}
+
+export async function searchPublicYouTube(
+  query: string,
+  lang: SearchLang,
+  limit = 6,
+): Promise<YouTubeSearchResult[]> {
+  const primary = await fetchYouTubeVideosOnce(query, lang, limit);
+  if (primary.length > 0) return primary;
+
+  const { englishKeywords } = buildSearchKeywordVariants(query);
+  if (englishKeywords && englishKeywords.toLowerCase() !== query.trim().toLowerCase()) {
+    return fetchYouTubeVideosOnce(englishKeywords, lang, limit);
+  }
+  return primary;
 }

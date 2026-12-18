@@ -10,25 +10,23 @@ import {
   persistentMultipleTabManager,
 } from 'firebase/firestore';
 import bundledConfig from '../../firebase-applet-config.json';
+import { resolveFirebaseClientConfig } from './firebaseConfig';
 
-const hasCustomEnvProject = Boolean(import.meta.env.VITE_FIREBASE_PROJECT_ID);
+const firebaseConfig = resolveFirebaseClientConfig(
+  {
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
+    firestoreDatabaseId: import.meta.env.VITE_FIREBASE_DATABASE_ID,
+  },
+  bundledConfig,
+);
 
-export const FIREBASE_PROJECT_ID =
-  import.meta.env.VITE_FIREBASE_PROJECT_ID || bundledConfig.projectId;
-export const FIRESTORE_DATABASE_ID =
-  import.meta.env.VITE_FIREBASE_DATABASE_ID ||
-  (hasCustomEnvProject ? '(default)' : bundledConfig.firestoreDatabaseId || '(default)');
-
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || bundledConfig.apiKey,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || bundledConfig.authDomain,
-  projectId: FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || bundledConfig.storageBucket,
-  messagingSenderId:
-    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || bundledConfig.messagingSenderId,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || bundledConfig.appId,
-  firestoreDatabaseId: FIRESTORE_DATABASE_ID,
-};
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
+export const FIRESTORE_DATABASE_ID = firebaseConfig.firestoreDatabaseId;
 
 export const FIRESTORE_UPGRADE_URL = `https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}/firestore/databases/${FIRESTORE_DATABASE_ID}/data?openUpgradeDialog=true`;
 

@@ -184,6 +184,14 @@ function mapFirebaseAuthError(err: unknown, locale: 'ar' | 'en'): string {
       return isEn
         ? 'Too many attempts. Please wait a moment and try again.'
         : 'محاولات كثيرة متتالية. انتظر قليلاً ثم حاول مجدداً.';
+    case 'auth/unauthorized-domain':
+      return isEn
+        ? 'Google sign-in popup is not authorized for this preview domain yet. Please use Email & Password sign-in below.'
+        : 'دخول Google غير مفعّل لهذا النطاق حالياً — يمكنك تسجيل الدخول بالبريد وكلمة المرور بالأسفل.';
+    case 'auth/network-request-failed':
+      return isEn
+        ? 'Network error while reaching Firebase Auth. Check your connection and try again.'
+        : 'تعذر الاتصال بخدمة الدخول. تحقق من الإنترنت وحاول مجدداً.';
     default:
       return isEn ? 'Authentication failed. Please try again.' : 'تعذر إتمام تسجيل الدخول. حاول مرة أخرى.';
   }
@@ -891,7 +899,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     try {
       await reload(auth.currentUser);
       const refreshed = auth.currentUser;
-      setUser(refreshed ? ({ ...refreshed } as User) : null);
+      setUser(refreshed);
       return Boolean(refreshed?.emailVerified);
     } finally {
       setAuthBusy(false);

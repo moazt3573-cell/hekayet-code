@@ -158,36 +158,44 @@ async function getVerifiedIdTokenOrThrow(): Promise<string> {
 }
 
 async function postJson<T>(url: string, body: Record<string, unknown>): Promise<T> {
-  const idToken = await getVerifiedIdTokenOrThrow();
+  const sendWithToken = async (forceRefresh: boolean): Promise<Response> => {
+    const idToken = forceRefresh && auth?.currentUser
+      ? await auth.currentUser.getIdToken(true)
+      : await getVerifiedIdTokenOrThrow();
 
-  let resp: Response;
-  try {
-    resp = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${idToken}`,
-      },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(30_000),
-    });
-  } catch (err) {
-    const isTimeout =
-      err instanceof Error &&
-      (err.name === 'TimeoutError' || err.name === 'AbortError');
-    if (isTimeout) {
-      throw new ResearchClientError(
-        'Search request timed out. Please try again.',
-        'UPSTREAM_TIMEOUT',
-        504,
-        undefined,
-        {
-          ar: 'استغرق البحث وقتاً أطول من المعتاد. يرجى المحاولة مرة أخرى.',
-          en: 'Search request timed out. Please try again.',
+    try {
+      return await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
         },
-      );
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(45_000),
+      });
+    } catch (err) {
+      const isTimeout =
+        err instanceof Error &&
+        (err.name === 'TimeoutError' || err.name === 'AbortError');
+      if (isTimeout) {
+        throw new ResearchClientError(
+          'Search request timed out. Please try again.',
+          'UPSTREAM_TIMEOUT',
+          504,
+          undefined,
+          {
+            ar: 'استغرق البحث وقتاً أطول من المعتاد. يرجى المحاولة مرة أخرى.',
+            en: 'Search request timed out. Please try again.',
+          },
+        );
+      }
+      throw err;
     }
-    throw err;
+  };
+
+  let resp = await sendWithToken(false);
+  if (resp.status === 401 && auth?.currentUser) {
+    resp = await sendWithToken(true);
   }
 
   let payload: Record<string, unknown> = {};

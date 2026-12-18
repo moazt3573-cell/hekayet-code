@@ -249,7 +249,10 @@ export function ResourcesPage() {
         }
         return {
           code: err.code,
-          message: dict.resources.errors.upstreamFailed,
+          message:
+            (isEn ? err.messageEn : err.messageAr) ||
+            err.message ||
+            dict.resources.errors.upstreamFailed,
         };
       }
       return {
@@ -540,6 +543,26 @@ export function ResourcesPage() {
           })}
         </div>
 
+        {/* Inline Auth Prompt inside search card so it's immediately visible */}
+        {(!user || !isEmailVerified) && (
+          <div className="rounded-2xl p-3.5 bg-cyan-500/10 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <p className="font-semibold text-[var(--hc-text)]">
+              {!user
+                ? dict.resources.errors.authRequired
+                : dict.resources.errors.verifyEmail}
+            </p>
+            {!user && (
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(true)}
+                className="px-4 py-2 rounded-xl hc-gradient-bg font-extrabold text-xs shrink-0"
+              >
+                {dict.nav.signIn}
+              </button>
+            )}
+          </div>
+        )}
+
         {/* Unified Search Form */}
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
@@ -598,26 +621,6 @@ export function ResourcesPage() {
           ))}
         </div>
       </motion.section>
-
-      {/* Sign-in / Verification Prompt for Protected Search */}
-      {(!user || !isEmailVerified) && (
-        <div className="rounded-2xl p-4 bg-cyan-500/10 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <p className="font-semibold text-[var(--hc-text)]">
-            {!user
-              ? dict.resources.errors.authRequired
-              : dict.resources.errors.verifyEmail}
-          </p>
-          {!user && (
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="px-4 py-2 rounded-xl hc-gradient-bg font-extrabold text-xs shrink-0"
-            >
-              {dict.nav.signIn}
-            </button>
-          )}
-        </div>
-      )}
 
       {/* Error Banner (Dual-Coded: Icon + Label) */}
       {errorState && (

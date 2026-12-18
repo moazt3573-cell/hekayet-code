@@ -1,12 +1,11 @@
-import 'dotenv/config';
 import express, { type Express, type Request, type Response } from 'express';
-import { GoogleGenAI } from '@google/genai';
+import type { GoogleGenAI } from '@google/genai';
 import { SERVER_ICPC_HIDDEN_TESTS } from './icpcHiddenTests.js';
 import { createSerpApiService, type SerpApiService } from './serpApiService.js';
 import { createResearchService, type ResearchService } from './researchService.js';
 import { createSearchRouter, type SearchRouterOptions } from './searchRoutes.js';
 import { createFeedbackRouter, type FeedbackServiceOptions } from './feedbackService.js';
-import { resolveFirebaseProjectId, type FirebaseTokenVerifier } from './firebaseAuth.js';
+import type { FirebaseTokenVerifier } from './firebaseAuth.js';
 
 interface AskSirajBody {
   question?: string;
@@ -40,19 +39,28 @@ export interface CreateApiAppOptions {
   tokenVerifier?: FirebaseTokenVerifier;
 }
 
-function getGeminiClient(): GoogleGenAI | null {
+async function getGeminiClient(): Promise<GoogleGenAI | null> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     return null;
   }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
+  try {
+    const { GoogleGenAI: GenAIClient } = await import('@google/genai');
+    return new GenAIClient({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
       },
-    },
-  });
+    });
+  } catch (err) {
+    console.error(
+      '[gemini] client init failed:',
+      err instanceof Error ? err.name : 'UnknownError',
+    );
+    return null;
+  }
 }
 
 async function runJudge0Submission(
@@ -147,20 +155,27 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
   );
 
   app.get('/api/health', (_req: Request, res: Response) => {
+    const geminiKey = process.env.GEMINI_API_KEY?.trim();
+    const serpapiKey = process.env.SERPAPI_KEY?.trim();
     const n8nUrl = process.env.N8N_WEBHOOK_URL?.trim();
     const n8nSecret = process.env.N8N_SECRET?.trim();
+    const fbProject =
+      process.env.VITE_FIREBASE_PROJECT_ID?.trim() ||
+      process.env.FIREBASE_PROJECT_ID?.trim() ||
+      process.env.GOOGLE_CLOUD_PROJECT?.trim();
+
     res.json({
       ok: true,
       services: {
-        gemini: Boolean(getGeminiClient()),
-        serpapi: Boolean(process.env.SERPAPI_KEY?.trim()),
+        gemini: Boolean(geminiKey && geminiKey !== 'MY_GEMINI_API_KEY'),
+        serpapi: Boolean(serpapiKey),
         n8nFeedback: Boolean(
           n8nUrl &&
             n8nSecret &&
             n8nUrl !== 'YOUR_N8N_WEBHOOK_URL' &&
             n8nSecret !== 'YOUR_N8N_SECRET',
         ),
-        firebaseProject: Boolean(resolveFirebaseProjectId()),
+        firebaseProject: Boolean(fbProject && fbProject !== 'remixed-project-id'),
       },
     });
   });
@@ -178,7 +193,7 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
       return;
     }
 
-    const ai = getGeminiClient();
+    const ai = await getGeminiClient();
     if (!ai) {
       res.status(200).json({
         available: false,

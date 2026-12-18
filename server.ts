@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -11,9 +10,12 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
+  if (!process.env.VERCEL) {
+    await import('dotenv/config');
+  }
   const app = createApiApp();
 
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -91,4 +93,6 @@ if (typeof customElements !== 'undefined' && !customElements.get('vite-error-ove
   });
 }
 
-void startServer();
+if (!process.env.VERCEL) {
+  void startServer();
+}

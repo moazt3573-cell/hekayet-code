@@ -1,4 +1,4 @@
-import { getJson, type BaseResponse, type EngineParameters } from 'serpapi';
+import type { BaseResponse, EngineParameters } from 'serpapi';
 import { searchPublicWeb, searchPublicYouTube } from './publicSearchFallback.js';
 
 export type SearchLang = 'ar' | 'en' | 'both';
@@ -527,7 +527,11 @@ export function normalizeYouTubeResults(
   return results;
 }
 
-function defaultSerpApiFetcher(engine: string, params: EngineParameters): Promise<BaseResponse> {
+async function defaultSerpApiFetcher(
+  engine: string,
+  params: EngineParameters,
+): Promise<BaseResponse> {
+  const { getJson } = await import('serpapi');
   return getJson(engine, params);
 }
 

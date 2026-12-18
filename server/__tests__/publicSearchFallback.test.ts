@@ -275,8 +275,15 @@ test('normalizeVercelRequestUrl and vercelHandler route rewritten /api/* URLs wi
 
     const healthResp = await fetch(`${base}/api/handler?__vercel_path=health`);
     assert.equal(healthResp.status, 200);
-    const healthJson = (await healthResp.json()) as { ok?: boolean };
+    const healthJson = (await healthResp.json()) as {
+      ok?: boolean;
+      services?: Record<string, unknown>;
+    };
     assert.equal(healthJson.ok, true);
+    assert.equal(typeof healthJson.services?.gemini, 'boolean');
+    assert.equal(typeof healthJson.services?.serpapi, 'boolean');
+    assert.equal(typeof healthJson.services?.n8nFeedback, 'boolean');
+    assert.equal(typeof healthJson.services?.firebaseProject, 'boolean');
 
     const ytResp = await fetch(`${base}/api/handler?__vercel_path=search/youtube`, {
       method: 'POST',

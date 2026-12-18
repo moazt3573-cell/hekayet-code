@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import type { GoogleGenAI } from '@google/genai';
 import {
   resolveDefaultCacheTtlMs,
   sanitizeHttpUrl,
@@ -65,18 +65,27 @@ export interface ResearchServiceOptions {
 
 const DEFAULT_RESEARCH_CACHE_MAX = 120;
 
-function getGeminiClientFromKey(apiKey: string | undefined): GoogleGenAI | null {
+async function getGeminiClientFromKey(apiKey: string | undefined): Promise<GoogleGenAI | null> {
   const key = apiKey?.trim();
   if (!key || key === 'MY_GEMINI_API_KEY') return null;
-  return new GoogleGenAI({
-    apiKey: key,
-    httpOptions: {
-      timeout: 14_000,
-      headers: {
-        'User-Agent': 'aistudio-build',
+  try {
+    const { GoogleGenAI: GenAIClient } = await import('@google/genai');
+    return new GenAIClient({
+      apiKey: key,
+      httpOptions: {
+        timeout: 14_000,
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
       },
-    },
-  });
+    });
+  } catch (err) {
+    console.error(
+      '[research] Gemini client init failed:',
+      err instanceof Error ? err.name : 'UnknownError',
+    );
+    return null;
+  }
 }
 
 function buildFallbackCitations(
@@ -142,7 +151,7 @@ export function createDefaultGeminiSynthesizer(
   geminiKeyProvider: () => string | undefined = () => process.env.GEMINI_API_KEY,
 ): GeminiResearchSynthesizer {
   return async ({ query, lang, webResults, videoResults }) => {
-    const ai = getGeminiClientFromKey(geminiKeyProvider());
+    const ai = await getGeminiClientFromKey(geminiKeyProvider());
     if (!ai) {
       throw new SerpApiServiceError(
         'Gemini AI is not configured on the server (missing GEMINI_API_KEY).',

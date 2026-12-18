@@ -1,11 +1,8 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
+import type { DecodedIdToken } from 'firebase-admin/auth';
 import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-
-const __authModuleDir = path.dirname(fileURLToPath(import.meta.url));
 
 export interface VerifiedAuthUser {
   uid: string;
@@ -33,6 +30,17 @@ function normalizeProjectId(value: unknown): string | undefined {
   return trimmed;
 }
 
+function getAuthModuleDir(): string | undefined {
+  try {
+    if (typeof import.meta !== 'undefined' && typeof import.meta.url === 'string') {
+      return path.dirname(fileURLToPath(import.meta.url));
+    }
+  } catch {
+    // Ignore in environments without import.meta.url
+  }
+  return undefined;
+}
+
 function readProjectIdFromConfigFile(configPath: string): string | undefined {
   try {
     if (!fs.existsSync(configPath)) return undefined;
@@ -58,10 +66,13 @@ export function resolveFirebaseProjectId(
   );
   if (cwdProjectId) return cwdProjectId;
 
-  const moduleRelativeProjectId = readProjectIdFromConfigFile(
-    path.resolve(__authModuleDir, '../firebase-applet-config.json'),
-  );
-  if (moduleRelativeProjectId) return moduleRelativeProjectId;
+  const moduleDir = getAuthModuleDir();
+  if (moduleDir) {
+    const moduleRelativeProjectId = readProjectIdFromConfigFile(
+      path.resolve(moduleDir, '../firebase-applet-config.json'),
+    );
+    if (moduleRelativeProjectId) return moduleRelativeProjectId;
+  }
 
   return (
     normalizeProjectId(env.FIREBASE_PROJECT_ID) ||
@@ -69,20 +80,26 @@ export function resolveFirebaseProjectId(
   );
 }
 
-function ensureFirebaseAdminApp() {
-  const existing = getApps().find((app) => app.name === ADMIN_APP_NAME);
-  if (existing) {
-    return existing;
-  }
-  const projectId = resolveFirebaseProjectId();
-  return projectId
-    ? initializeApp({ projectId }, ADMIN_APP_NAME)
-    : initializeApp(undefined, ADMIN_APP_NAME);
-}
-
 export async function verifyFirebaseIdToken(idToken: string): Promise<DecodedIdToken> {
-  const app = ensureFirebaseAdminApp();
-  return getAuth(app).verifyIdToken(idToken);
+  try {
+    const [{ getApps, initializeApp }, { getAuth }] = await Promise.all([
+      import('firebase-admin/app'),
+      import('firebase-admin/auth'),
+    ]);
+    const existing = getApps().find((app) => app.name === ADMIN_APP_NAME);
+    const projectId = resolveFirebaseProjectId();
+    const app =
+      existing ??
+      (projectId
+        ? initializeApp({ projectId }, ADMIN_APP_NAME)
+        : initializeApp(undefined, ADMIN_APP_NAME));
+    return await getAuth(app).verifyIdToken(idToken);
+  } catch (err) {
+    const errCode = (err as { code?: string })?.code;
+    const errName = err instanceof Error ? err.name : 'AuthError';
+    console.error('[auth] verifyFirebaseIdToken failed:', errCode || errName);
+    throw err;
+  }
 }
 
 export function extractBearerToken(req: Request): string | null {

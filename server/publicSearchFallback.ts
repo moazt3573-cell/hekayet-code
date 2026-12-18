@@ -2,7 +2,7 @@ import type {
   SearchLang,
   WebSearchResult,
   YouTubeSearchResult,
-} from './serpApiService';
+} from './serpApiService.js';
 
 function sanitizeHttpUrl(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;

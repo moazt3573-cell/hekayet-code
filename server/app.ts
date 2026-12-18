@@ -1,12 +1,12 @@
 import 'dotenv/config';
 import express, { type Express, type Request, type Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
-import { SERVER_ICPC_HIDDEN_TESTS } from './icpcHiddenTests';
-import { createSerpApiService, type SerpApiService } from './serpApiService';
-import { createResearchService, type ResearchService } from './researchService';
-import { createSearchRouter, type SearchRouterOptions } from './searchRoutes';
-import { createFeedbackRouter, type FeedbackServiceOptions } from './feedbackService';
-import type { FirebaseTokenVerifier } from './firebaseAuth';
+import { SERVER_ICPC_HIDDEN_TESTS } from './icpcHiddenTests.js';
+import { createSerpApiService, type SerpApiService } from './serpApiService.js';
+import { createResearchService, type ResearchService } from './researchService.js';
+import { createSearchRouter, type SearchRouterOptions } from './searchRoutes.js';
+import { createFeedbackRouter, type FeedbackServiceOptions } from './feedbackService.js';
+import type { FirebaseTokenVerifier } from './firebaseAuth.js';
 
 interface AskSirajBody {
   question?: string;

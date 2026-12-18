@@ -1,5 +1,5 @@
 import { getJson, type BaseResponse, type EngineParameters } from 'serpapi';
-import { searchPublicWeb, searchPublicYouTube } from './publicSearchFallback';
+import { searchPublicWeb, searchPublicYouTube } from './publicSearchFallback.js';
 
 export type SearchLang = 'ar' | 'en' | 'both';
 export type SearchEngineType = 'google' | 'youtube';

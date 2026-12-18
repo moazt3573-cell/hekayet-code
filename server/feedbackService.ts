@@ -3,8 +3,8 @@ import {
   createFirebaseAuthMiddleware,
   type AuthenticatedRequest,
   type FirebaseTokenVerifier,
-} from './firebaseAuth';
-import { SlidingWindowRateLimiter } from './serpApiService';
+} from './firebaseAuth.js';
+import { SlidingWindowRateLimiter } from './serpApiService.js';
 
 export interface FeedbackRequestPayload {
   problemTitle: string;

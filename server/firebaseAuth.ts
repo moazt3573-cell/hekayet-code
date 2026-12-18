@@ -3,7 +3,9 @@ import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
-import bundledFirebaseConfig from '../firebase-applet-config.json';
+import { fileURLToPath } from 'url';
+
+const __authModuleDir = path.dirname(fileURLToPath(import.meta.url));
 
 export interface VerifiedAuthUser {
   uid: string;
@@ -31,6 +33,18 @@ function normalizeProjectId(value: unknown): string | undefined {
   return trimmed;
 }
 
+function readProjectIdFromConfigFile(configPath: string): string | undefined {
+  try {
+    if (!fs.existsSync(configPath)) return undefined;
+    const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
+      projectId?: string;
+    };
+    return normalizeProjectId(parsed.projectId);
+  } catch {
+    return undefined;
+  }
+}
+
 export function resolveFirebaseProjectId(
   env: NodeJS.ProcessEnv = process.env,
 ): string | undefined {
@@ -39,21 +53,15 @@ export function resolveFirebaseProjectId(
   const viteProjectId = normalizeProjectId(env.VITE_FIREBASE_PROJECT_ID);
   if (viteProjectId) return viteProjectId;
 
-  try {
-    const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-    if (fs.existsSync(configPath)) {
-      const parsed = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
-        projectId?: string;
-      };
-      const fileProjectId = normalizeProjectId(parsed.projectId);
-      if (fileProjectId) return fileProjectId;
-    }
-  } catch {
-    // Ignore optional config file parse errors
-  }
+  const cwdProjectId = readProjectIdFromConfigFile(
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+  );
+  if (cwdProjectId) return cwdProjectId;
 
-  const bundledProjectId = normalizeProjectId(bundledFirebaseConfig?.projectId);
-  if (bundledProjectId) return bundledProjectId;
+  const moduleRelativeProjectId = readProjectIdFromConfigFile(
+    path.resolve(__authModuleDir, '../firebase-applet-config.json'),
+  );
+  if (moduleRelativeProjectId) return moduleRelativeProjectId;
 
   return (
     normalizeProjectId(env.FIREBASE_PROJECT_ID) ||

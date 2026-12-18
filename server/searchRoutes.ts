@@ -3,14 +3,14 @@ import {
   createFirebaseAuthMiddleware,
   type AuthenticatedRequest,
   type FirebaseTokenVerifier,
-} from './firebaseAuth';
-import { ResearchService } from './researchService';
+} from './firebaseAuth.js';
+import { ResearchService } from './researchService.js';
 import {
   DailySearchQuotaTracker,
   SerpApiService,
   SerpApiServiceError,
   SlidingWindowRateLimiter,
-} from './serpApiService';
+} from './serpApiService.js';
 
 export interface SearchRouterOptions {
   serpApiService: SerpApiService;

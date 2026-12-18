@@ -10,7 +10,7 @@ import {
   validateSearchInput,
   WebSearchResult,
   YouTubeSearchResult,
-} from './serpApiService';
+} from './serpApiService.js';
 
 export interface ResearchCitation {
   title: string;

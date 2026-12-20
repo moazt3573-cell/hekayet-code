@@ -403,6 +403,62 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "langId", "interested", "createdAt", "updatedAt"]
+    },
+    "AgentboxdThread": {
+      "title": "AgentboxdThread",
+      "description": "Conversation reference metadata for Agentboxd email threads (admin/teacher-only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "inboxId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["support", "competition", "instructor", "agent"] },
+        "status": { "type": "string", "enum": ["open", "draft_ready", "awaiting_approval", "sent", "closed"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "senderEmail": { "type": "string", "maxLength": 200 },
+        "latestSummary": { "type": "string", "maxLength": 1000 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "inboxId", "category", "status", "subject", "latestSummary", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "AgentboxdDraft": {
+      "title": "AgentboxdDraft",
+      "description": "AI-generated or instructor-prepared email draft awaiting human approval before Agentboxd send.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "threadId": { "type": "string", "maxLength": 128 },
+        "inboxId": { "type": "string", "maxLength": 128 },
+        "recipientEmails": { "type": "array", "maxItems": 20, "items": { "type": "string" } },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "bodyText": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "category": { "type": "string", "enum": ["support", "competition", "instructor_report", "agent"] },
+        "requiresApproval": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["draft", "approved", "rejected", "sent"] },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "approvalReason": { "type": "string", "maxLength": 400 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientEmails", "subject", "bodyText", "category", "requiresApproval", "approvalStatus", "authorUid", "createdAt", "updatedAt"]
+    },
+    "AgentboxdAuditLog": {
+      "title": "AgentboxdAuditLog",
+      "description": "Append-only admin-readable audit log of Agentboxd email actions and approvals.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "resourceId": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["ok", "denied", "error", "approval_required"] },
+        "approvalRequired": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "actorUid", "status", "approvalRequired", "createdAt"]
     }
   },
   "firestore": {
@@ -435,6 +491,9 @@
     "/icpcTrdDocs/{userId}": { "schema": { "$ref": "#/entities/IcpcAcademyProgress" }, "description": "Personal/team TRD reference snippets." },
     "/icpcCoachGroups/{groupId}": { "schema": { "$ref": "#/entities/ClassRoom" }, "description": "Coach training groups." },
     "/icpcCoachGroupInvites/{joinCode}": { "schema": { "$ref": "#/entities/ClassInvite" }, "description": "Coach group invite lookup." },
-    "/icpcCoachGroups/{groupId}/members/{memberId}": { "schema": { "$ref": "#/entities/ClassMember" }, "description": "Consented group member metrics for coaches." }
+    "/icpcCoachGroups/{groupId}/members/{memberId}": { "schema": { "$ref": "#/entities/ClassMember" }, "description": "Consented group member metrics for coaches." },
+    "/agentboxdThreads/{threadId}": { "schema": { "$ref": "#/entities/AgentboxdThread" }, "description": "Admin/teacher-only Agentboxd email thread references." },
+    "/agentboxdDrafts/{draftId}": { "schema": { "$ref": "#/entities/AgentboxdDraft" }, "description": "Draft emails with admin human-approval workflow." },
+    "/agentboxdAuditLogs/{logId}": { "schema": { "$ref": "#/entities/AgentboxdAuditLog" }, "description": "Append-only admin-readable Agentboxd audit trail." }
   }
 }

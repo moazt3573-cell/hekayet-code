@@ -17,6 +17,7 @@ import {
   setManualUserRoleAdmin,
 } from '../../lib/teacherService';
 import { TeacherRequestDoc, UserRole } from '../../types/academic';
+import { AgentboxdPanel } from './AgentboxdPanel';
 
 export function AdminPage() {
   const { user, isAdmin, settings, refreshRole } = useApp();
@@ -304,6 +305,8 @@ export function AdminPage() {
           </button>
         </form>
       </section>
+
+      <AgentboxdPanel adminUid={user.uid} isEn={isEn} />
     </div>
   );
 }

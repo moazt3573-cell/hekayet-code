@@ -24,6 +24,7 @@
         "@types/canvas-confetti": "^1.9.0",
         "@types/qrcode": "^1.5.6",
         "@vitejs/plugin-react": "^6.1.1",
+        "agentboxd": "^0.4.0",
         "canvas-confetti": "^1.9.4",
         "clsx": "^2.1.1",
         "dotenv": "^17.2.3",
@@ -806,6 +807,8 @@
     "acorn-jsx": ["acorn-jsx@5.3.2", "", { "peerDependencies": { "acorn": "^6.0.0 || ^7.0.0 || ^8.0.0" } }, "sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ=="],
 
     "agent-base": ["agent-base@7.1.4", "", {}, "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ=="],
+
+    "agentboxd": ["agentboxd@0.4.0", "", { "peerDependencies": { "canonicalize": "^2.1.0", "jose": "^6.0.0" }, "optionalPeers": ["canonicalize", "jose"], "bin": { "agentboxd": "dist/esm/cli/main.js" } }, "sha512-Axwlw4+3ec4t4VUezIlgEQ8/h10oIwkuM26NaGG9HnCsBwCtpj2EWnpMUdeEXKhIvRwkxEC9x/sTJRI+Wa7j+w=="],
 
     "ajv": ["ajv@6.15.0", "", { "dependencies": { "fast-deep-equal": "^3.1.1", "fast-json-stable-stringify": "^2.0.0", "json-schema-traverse": "^0.4.1", "uri-js": "^4.2.2" } }, "sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw=="],
 

@@ -58,6 +58,7 @@ vercelApp.get('/api/health', (_req: Request, res: Response) => {
     const serpapiKey = process.env.SERPAPI_KEY?.trim();
     const n8nUrl = process.env.N8N_WEBHOOK_URL?.trim();
     const n8nSecret = process.env.N8N_SECRET?.trim();
+    const agentboxdKey = process.env.AGENTBOXD_API_KEY?.trim();
     const fbProject =
       process.env.VITE_FIREBASE_PROJECT_ID?.trim() ||
       process.env.FIREBASE_PROJECT_ID?.trim() ||
@@ -75,6 +76,7 @@ vercelApp.get('/api/health', (_req: Request, res: Response) => {
             n8nSecret !== 'YOUR_N8N_SECRET',
         ),
         firebaseProject: Boolean(fbProject && fbProject !== 'remixed-project-id'),
+        agentboxd: Boolean(agentboxdKey),
       },
     });
   } catch (err) {

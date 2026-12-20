@@ -1416,5 +1416,136 @@ service cloud.firestore {
         );
       }
     }
+
+    // --- Agentboxd AI Email Infrastructure (admin/teacher RBAC, PII isolated, append-only audit log) ---
+    function isValidAgentboxdThread(data) {
+      return data.keys().hasAll([
+          'id', 'inboxId', 'category', 'status', 'subject',
+          'latestSummary', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'inboxId', 'category', 'status', 'subject',
+          'senderEmail', 'latestSummary', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id)
+        && data.inboxId is string && data.inboxId.size() >= 1 && data.inboxId.size() <= 128
+        && data.category in ['support', 'competition', 'instructor', 'agent']
+        && data.status in ['open', 'draft_ready', 'awaiting_approval', 'sent', 'closed']
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 240
+        && (!('senderEmail' in data) || (data.senderEmail is string && data.senderEmail.size() <= 200))
+        && data.latestSummary is string && data.latestSummary.size() <= 1000
+        && data.updatedBy is string && isValidId(data.updatedBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAgentboxdDraft(data) {
+      return data.keys().hasAll([
+          'id', 'recipientEmails', 'subject', 'bodyText', 'category',
+          'requiresApproval', 'approvalStatus', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'threadId', 'inboxId', 'recipientEmails', 'subject', 'bodyText',
+          'category', 'requiresApproval', 'approvalStatus', 'approvedBy',
+          'approvalReason', 'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && isValidId(data.id)
+        && (!('threadId' in data) || (data.threadId is string && data.threadId.size() <= 128))
+        && (!('inboxId' in data) || (data.inboxId is string && data.inboxId.size() <= 128))
+        && data.recipientEmails is list && data.recipientEmails.size() <= 20
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 240
+        && data.bodyText is string && data.bodyText.size() >= 1 && data.bodyText.size() <= 12000
+        && data.category in ['support', 'competition', 'instructor_report', 'agent']
+        && data.requiresApproval is bool
+        && data.approvalStatus in ['draft', 'approved', 'rejected', 'sent']
+        && (!('approvedBy' in data) || (data.approvedBy is string && isValidId(data.approvedBy)))
+        && (!('approvalReason' in data) || (data.approvalReason is string && data.approvalReason.size() <= 400))
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAgentboxdAuditLog(data) {
+      return data.keys().hasAll([
+          'id', 'action', 'actorUid', 'status', 'approvalRequired', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'action', 'actorUid', 'resourceId', 'status',
+          'approvalRequired', 'note', 'createdAt'
+        ])
+        && data.id is string && isValidId(data.id)
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.actorUid is string && isValidId(data.actorUid)
+        && (!('resourceId' in data) || (data.resourceId is string && data.resourceId.size() <= 160))
+        && data.status in ['ok', 'denied', 'error', 'approval_required']
+        && data.approvalRequired is bool
+        && (!('note' in data) || (data.note is string && data.note.size() <= 400))
+        && data.createdAt is timestamp;
+    }
+
+    match /agentboxdThreads/{threadId} {
+      allow get, list: if isAdmin() || isTeacherRole();
+      allow create: if isVerifiedUser()
+        && (isAdmin() || isTeacherRole())
+        && isValidId(threadId)
+        && isValidAgentboxdThread(incoming())
+        && incoming().id == threadId
+        && incoming().updatedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && (isAdmin() || isTeacherRole())
+        && isValidId(threadId)
+        && isValidAgentboxdThread(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(threadId);
+    }
+
+    match /agentboxdDrafts/{draftId} {
+      allow get, list: if isAdmin() || isTeacherRole();
+      allow create: if isVerifiedUser()
+        && (isAdmin() || isTeacherRole())
+        && isValidId(draftId)
+        && isValidAgentboxdDraft(incoming())
+        && incoming().id == draftId
+        && incoming().authorUid == request.auth.uid
+        && incoming().approvalStatus == 'draft'
+        && !('approvedBy' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(draftId)
+        && isValidAgentboxdDraft(incoming())
+        && incoming().id == existing().id
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && (
+            (incoming().approvalStatus in ['approved', 'rejected'] && incoming().approvedBy == request.auth.uid) ||
+            incoming().approvalStatus == 'sent' ||
+            incoming().approvalStatus == existing().approvalStatus
+          )) ||
+          (isTeacherRole() && existing().authorUid == request.auth.uid && existing().approvalStatus == 'draft' && incoming().approvalStatus == 'draft' && !('approvedBy' in incoming()))
+        );
+      allow delete: if isVerifiedUser() && isValidId(draftId) && (
+        isAdmin() || (isTeacherRole() && existing().authorUid == request.auth.uid && existing().approvalStatus == 'draft')
+      );
+    }
+
+    match /agentboxdAuditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && (isAdmin() || isTeacherRole())
+        && isValidId(logId)
+        && isValidAgentboxdAuditLog(incoming())
+        && incoming().id == logId
+        && incoming().actorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
   }
 }

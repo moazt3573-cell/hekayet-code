@@ -5,6 +5,11 @@ import { createSerpApiService, type SerpApiService } from './serpApiService.js';
 import { createResearchService, type ResearchService } from './researchService.js';
 import { createSearchRouter, type SearchRouterOptions } from './searchRoutes.js';
 import { createFeedbackRouter, type FeedbackServiceOptions } from './feedbackService.js';
+import {
+  createAgentboxdRouter,
+  type AgentboxdRequest,
+  type AgentboxdRouterOptions,
+} from './agentboxdRoutes.js';
 import type { FirebaseTokenVerifier } from './firebaseAuth.js';
 
 interface AskSirajBody {
@@ -36,6 +41,7 @@ export interface CreateApiAppOptions {
   researchService?: ResearchService;
   searchOptions?: Partial<SearchRouterOptions>;
   feedbackOptions?: FeedbackServiceOptions;
+  agentboxdOptions?: AgentboxdRouterOptions;
   tokenVerifier?: FirebaseTokenVerifier;
 }
 
@@ -106,6 +112,7 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
   app.use((req, _res, next) => {
     if (req.body !== undefined && !('_body' in req)) {
       if (typeof req.body === 'string') {
+        (req as AgentboxdRequest).rawBody = Buffer.from(req.body, 'utf8');
         const trimmed = req.body.trim();
         if (trimmed) {
           try {
@@ -117,6 +124,7 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
           req.body = {};
         }
       } else if (Buffer.isBuffer(req.body)) {
+        (req as AgentboxdRequest).rawBody = Buffer.from(req.body);
         const trimmed = req.body.toString('utf8').trim();
         if (trimmed) {
           try {
@@ -132,7 +140,16 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
     }
     next();
   });
-  app.use(express.json({ limit: '1mb' }));
+  app.use(
+    express.json({
+      limit: '1mb',
+      verify: (req, _res, buf) => {
+        if (buf && buf.length > 0) {
+          (req as AgentboxdRequest).rawBody = Buffer.from(buf);
+        }
+      },
+    }),
+  );
 
   const serpApiService = options.serpApiService ?? createSerpApiService();
   const researchService =
@@ -154,11 +171,19 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
     }),
   );
 
+  app.use(
+    createAgentboxdRouter({
+      tokenVerifier: options.tokenVerifier,
+      ...options.agentboxdOptions,
+    }),
+  );
+
   app.get('/api/health', (_req: Request, res: Response) => {
     const geminiKey = process.env.GEMINI_API_KEY?.trim();
     const serpapiKey = process.env.SERPAPI_KEY?.trim();
     const n8nUrl = process.env.N8N_WEBHOOK_URL?.trim();
     const n8nSecret = process.env.N8N_SECRET?.trim();
+    const agentboxdKey = process.env.AGENTBOXD_API_KEY?.trim();
     const fbProject =
       process.env.VITE_FIREBASE_PROJECT_ID?.trim() ||
       process.env.FIREBASE_PROJECT_ID?.trim() ||
@@ -176,6 +201,7 @@ export function createApiApp(options: CreateApiAppOptions = {}): Express {
             n8nSecret !== 'YOUR_N8N_SECRET',
         ),
         firebaseProject: Boolean(fbProject && fbProject !== 'remixed-project-id'),
+        agentboxd: Boolean(agentboxdKey),
       },
     });
   });
